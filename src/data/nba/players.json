@@ -329480,11 +329480,42 @@
     "normalizedName": "dejounte murray",
     "league": "nba",
     "aliases": [],
-    "referenceTypes": [],
-    "sourceReferences": [],
-    "relationshipReferences": [],
-    "tradeIds": [],
-    "tradeSlugs": [],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261203-green-murray-phx-nop",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "assetId": "live-20261203-01",
+        "assetType": "player",
+        "tradeDate": "2026-12-03",
+        "displayText": "Dejounte Murray"
+      }
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY:live-20261203-01",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261203-green-murray-phx-nop",
+        "canonicalTradeId": "nba-trade-20261203-green-murray-phx-nop",
+        "tradeSlug": "jalen-green-dejounte-murray-suns-pelicans-trade-2026-12-03",
+        "assetId": "live-20261203-01",
+        "assetReference": "live-20261203-01",
+        "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-01",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "sourceTeam": "phoenix-suns",
+        "privateOnly": true
+      }
+    ],
+    "tradeIds": [
+      "nba-trade-20261203-green-murray-phx-nop"
+    ],
+    "tradeSlugs": [
+      "jalen-green-dejounte-murray-suns-pelicans-trade-2026-12-03"
+    ],
     "privateOnly": true,
     "publishStatus": "private",
     "reviewStatus": "manual-review",
@@ -335917,5 +335948,61 @@
     },
     "createdAt": "2026-10-22T17:18:09.290Z",
     "updatedAt": "2026-10-22T17:18:09.290Z"
+  },
+  {
+    "id": "nba-player-jalen-green",
+    "playerId": "nba-player-jalen-green",
+    "name": "Jalen Green",
+    "displayName": "Jalen Green",
+    "fullName": "Jalen Green",
+    "slug": "jalen-green",
+    "playerName": "Jalen Green",
+    "normalizedName": "jalen green",
+    "league": "nba",
+    "aliases": [],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261203-green-murray-phx-nop",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "assetId": "live-20261203-04",
+        "assetType": "player",
+        "tradeDate": "2026-12-03",
+        "displayText": "Jalen Green"
+      }
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY:live-20261203-04",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261203-green-murray-phx-nop",
+        "canonicalTradeId": "nba-trade-20261203-green-murray-phx-nop",
+        "tradeSlug": "jalen-green-dejounte-murray-suns-pelicans-trade-2026-12-03",
+        "assetId": "live-20261203-04",
+        "assetReference": "live-20261203-04",
+        "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-04",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "sourceTeam": "new-orleans-pelicans",
+        "privateOnly": true
+      }
+    ],
+    "tradeIds": [
+      "nba-trade-20261203-green-murray-phx-nop"
+    ],
+    "tradeSlugs": [
+      "jalen-green-dejounte-murray-suns-pelicans-trade-2026-12-03"
+    ],
+    "privateOnly": true,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "publicationReady": false,
+    "indexEligible": false,
+    "adEligible": false,
+    "createdAt": "2026-12-07T14:15:00.000Z",
+    "updatedAt": "2026-12-07T14:15:00.000Z"
   }
 ]

@@ -1204403,5 +1204403,688 @@
     "searchKey": "2026 11 08 oklahoma city thunder sacramento kings nique clifford 2028 second round pick utah 2030 second round pick minnesota",
     "createdAt": "2026-11-09T16:30:00.000Z",
     "updatedAt": "2026-11-09T16:30:00.000Z"
+  },
+  {
+    "id": "nba-trade-20261203-green-murray-phx-nop",
+    "tradeId": "nba-trade-20261203-green-murray-phx-nop",
+    "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+    "canonicalKey": "2026-12-03|new-orleans-pelicans|phoenix-suns|green|murray|2033-second|2032-second-swap|cash",
+    "canonicalKeyVersion": "live-20261203-v1",
+    "dateTeamsKey": "2026-12-03|new-orleans-pelicans|phoenix-suns",
+    "slug": "jalen-green-dejounte-murray-suns-pelicans-trade-2026-12-03",
+    "league": "nba",
+    "sourceLeague": "nba",
+    "tradeDate": "2026-12-03",
+    "date": "2026-12-03",
+    "datePrecision": "Exact official transaction date",
+    "season": 2027,
+    "seasonLabel": "2026-27",
+    "teams": [
+      "phoenix-suns",
+      "new-orleans-pelicans"
+    ],
+    "sourceTeams": [
+      "phoenix-suns",
+      "new-orleans-pelicans"
+    ],
+    "sourceTeamSlugs": [
+      "phoenix-suns",
+      "new-orleans-pelicans"
+    ],
+    "sourceTeamLabels": [
+      "Phoenix Suns",
+      "New Orleans Pelicans"
+    ],
+    "tradeType": "two-team",
+    "routingRequired": false,
+    "routingCompleteness": "complete",
+    "routingNotes": "Both teams confirm direction; NBA.com reports years and cash amount. No unreported protections or swap mechanics inferred.",
+    "unresolvedAssetRouting": [],
+    "assetsReceived": {
+      "phoenix-suns": [
+        {
+          "assetId": "live-20261203-01",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-01",
+          "type": "player",
+          "displayText": "Dejounte Murray",
+          "asset": "Dejounte Murray",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "playerName": "Dejounte Murray",
+          "playerId": "nba-player-dejounte-murray",
+          "playerIds": [
+            "nba-player-dejounte-murray"
+          ],
+          "playerAliases": [],
+          "playerRelationshipRole": "direct_player"
+        },
+        {
+          "assetId": "live-20261203-02",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-02",
+          "type": "draft_pick",
+          "displayText": "2033 second-round pick",
+          "asset": "2033 second-round pick",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "draftYear": 2033,
+          "declaredDraftYear": 2033,
+          "possibleDraftYears": [
+            2033
+          ],
+          "round": 2,
+          "declaredRound": 2,
+          "possibleRounds": [
+            2
+          ],
+          "conditional": false
+        },
+        {
+          "assetId": "live-20261203-03",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-03",
+          "type": "pick_swap",
+          "displayText": "2032 second-round pick swap",
+          "asset": "2032 second-round pick swap",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "draftYear": 2032,
+          "declaredDraftYear": 2032,
+          "possibleDraftYears": [
+            2032
+          ],
+          "round": 2,
+          "declaredRound": 2,
+          "possibleRounds": [
+            2
+          ],
+          "conditional": true
+        }
+      ],
+      "new-orleans-pelicans": [
+        {
+          "assetId": "live-20261203-04",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-04",
+          "type": "player",
+          "displayText": "Jalen Green",
+          "asset": "Jalen Green",
+          "fromTeam": "phoenix-suns",
+          "toTeam": "new-orleans-pelicans",
+          "direction": "received",
+          "sourceTeam": "new-orleans-pelicans",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "playerName": "Jalen Green",
+          "playerId": "nba-player-jalen-green",
+          "playerIds": [
+            "nba-player-jalen-green"
+          ],
+          "playerAliases": [],
+          "playerRelationshipRole": "direct_player"
+        },
+        {
+          "assetId": "live-20261203-05",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-05",
+          "type": "cash",
+          "displayText": "$3 million cash considerations",
+          "asset": "$3 million cash considerations",
+          "fromTeam": "phoenix-suns",
+          "toTeam": "new-orleans-pelicans",
+          "direction": "received",
+          "sourceTeam": "new-orleans-pelicans",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true
+        }
+      ]
+    },
+    "assetsSent": {
+      "phoenix-suns": [
+        {
+          "assetId": "live-20261203-04",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-04",
+          "type": "player",
+          "displayText": "Jalen Green",
+          "asset": "Jalen Green",
+          "fromTeam": "phoenix-suns",
+          "toTeam": "new-orleans-pelicans",
+          "direction": "received",
+          "sourceTeam": "new-orleans-pelicans",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "playerName": "Jalen Green",
+          "playerId": "nba-player-jalen-green",
+          "playerIds": [
+            "nba-player-jalen-green"
+          ],
+          "playerAliases": [],
+          "playerRelationshipRole": "direct_player"
+        },
+        {
+          "assetId": "live-20261203-05",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-05",
+          "type": "cash",
+          "displayText": "$3 million cash considerations",
+          "asset": "$3 million cash considerations",
+          "fromTeam": "phoenix-suns",
+          "toTeam": "new-orleans-pelicans",
+          "direction": "received",
+          "sourceTeam": "new-orleans-pelicans",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true
+        }
+      ],
+      "new-orleans-pelicans": [
+        {
+          "assetId": "live-20261203-01",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-01",
+          "type": "player",
+          "displayText": "Dejounte Murray",
+          "asset": "Dejounte Murray",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "playerName": "Dejounte Murray",
+          "playerId": "nba-player-dejounte-murray",
+          "playerIds": [
+            "nba-player-dejounte-murray"
+          ],
+          "playerAliases": [],
+          "playerRelationshipRole": "direct_player"
+        },
+        {
+          "assetId": "live-20261203-02",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-02",
+          "type": "draft_pick",
+          "displayText": "2033 second-round pick",
+          "asset": "2033 second-round pick",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "draftYear": 2033,
+          "declaredDraftYear": 2033,
+          "possibleDraftYears": [
+            2033
+          ],
+          "round": 2,
+          "declaredRound": 2,
+          "possibleRounds": [
+            2
+          ],
+          "conditional": false
+        },
+        {
+          "assetId": "live-20261203-03",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-03",
+          "type": "pick_swap",
+          "displayText": "2032 second-round pick swap",
+          "asset": "2032 second-round pick swap",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "draftYear": 2032,
+          "declaredDraftYear": 2032,
+          "possibleDraftYears": [
+            2032
+          ],
+          "round": 2,
+          "declaredRound": 2,
+          "possibleRounds": [
+            2
+          ],
+          "conditional": true
+        }
+      ]
+    },
+    "assetsSentByTeam": {
+      "phoenix-suns": [
+        {
+          "assetId": "live-20261203-04",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-04",
+          "type": "player",
+          "displayText": "Jalen Green",
+          "asset": "Jalen Green",
+          "fromTeam": "phoenix-suns",
+          "toTeam": "new-orleans-pelicans",
+          "direction": "received",
+          "sourceTeam": "new-orleans-pelicans",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "playerName": "Jalen Green",
+          "playerId": "nba-player-jalen-green",
+          "playerIds": [
+            "nba-player-jalen-green"
+          ],
+          "playerAliases": [],
+          "playerRelationshipRole": "direct_player"
+        },
+        {
+          "assetId": "live-20261203-05",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-05",
+          "type": "cash",
+          "displayText": "$3 million cash considerations",
+          "asset": "$3 million cash considerations",
+          "fromTeam": "phoenix-suns",
+          "toTeam": "new-orleans-pelicans",
+          "direction": "received",
+          "sourceTeam": "new-orleans-pelicans",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true
+        }
+      ],
+      "new-orleans-pelicans": [
+        {
+          "assetId": "live-20261203-01",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-01",
+          "type": "player",
+          "displayText": "Dejounte Murray",
+          "asset": "Dejounte Murray",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "playerName": "Dejounte Murray",
+          "playerId": "nba-player-dejounte-murray",
+          "playerIds": [
+            "nba-player-dejounte-murray"
+          ],
+          "playerAliases": [],
+          "playerRelationshipRole": "direct_player"
+        },
+        {
+          "assetId": "live-20261203-02",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-02",
+          "type": "draft_pick",
+          "displayText": "2033 second-round pick",
+          "asset": "2033 second-round pick",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "draftYear": 2033,
+          "declaredDraftYear": 2033,
+          "possibleDraftYears": [
+            2033
+          ],
+          "round": 2,
+          "declaredRound": 2,
+          "possibleRounds": [
+            2
+          ],
+          "conditional": false
+        },
+        {
+          "assetId": "live-20261203-03",
+          "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-03",
+          "type": "pick_swap",
+          "displayText": "2032 second-round pick swap",
+          "asset": "2032 second-round pick swap",
+          "fromTeam": "new-orleans-pelicans",
+          "toTeam": "phoenix-suns",
+          "direction": "received",
+          "sourceTeam": "phoenix-suns",
+          "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+          "status": "official-audited",
+          "routingStatus": "resolved",
+          "routingMethod": "direct-final-routing",
+          "canonicalWriteAuthorized": true,
+          "privateOnly": true,
+          "draftYear": 2032,
+          "declaredDraftYear": 2032,
+          "possibleDraftYears": [
+            2032
+          ],
+          "round": 2,
+          "declaredRound": 2,
+          "possibleRounds": [
+            2
+          ],
+          "conditional": true
+        }
+      ]
+    },
+    "assetLedger": [
+      {
+        "assetId": "live-20261203-01",
+        "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-01",
+        "type": "player",
+        "displayText": "Dejounte Murray",
+        "asset": "Dejounte Murray",
+        "fromTeam": "new-orleans-pelicans",
+        "toTeam": "phoenix-suns",
+        "direction": "received",
+        "sourceTeam": "phoenix-suns",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "status": "official-audited",
+        "routingStatus": "resolved",
+        "routingMethod": "direct-final-routing",
+        "canonicalWriteAuthorized": true,
+        "privateOnly": true,
+        "playerName": "Dejounte Murray",
+        "playerId": "nba-player-dejounte-murray",
+        "playerIds": [
+          "nba-player-dejounte-murray"
+        ],
+        "playerAliases": [],
+        "playerRelationshipRole": "direct_player"
+      },
+      {
+        "assetId": "live-20261203-02",
+        "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-02",
+        "type": "draft_pick",
+        "displayText": "2033 second-round pick",
+        "asset": "2033 second-round pick",
+        "fromTeam": "new-orleans-pelicans",
+        "toTeam": "phoenix-suns",
+        "direction": "received",
+        "sourceTeam": "phoenix-suns",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "status": "official-audited",
+        "routingStatus": "resolved",
+        "routingMethod": "direct-final-routing",
+        "canonicalWriteAuthorized": true,
+        "privateOnly": true,
+        "draftYear": 2033,
+        "declaredDraftYear": 2033,
+        "possibleDraftYears": [
+          2033
+        ],
+        "round": 2,
+        "declaredRound": 2,
+        "possibleRounds": [
+          2
+        ],
+        "conditional": false
+      },
+      {
+        "assetId": "live-20261203-03",
+        "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-03",
+        "type": "pick_swap",
+        "displayText": "2032 second-round pick swap",
+        "asset": "2032 second-round pick swap",
+        "fromTeam": "new-orleans-pelicans",
+        "toTeam": "phoenix-suns",
+        "direction": "received",
+        "sourceTeam": "phoenix-suns",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "status": "official-audited",
+        "routingStatus": "resolved",
+        "routingMethod": "direct-final-routing",
+        "canonicalWriteAuthorized": true,
+        "privateOnly": true,
+        "draftYear": 2032,
+        "declaredDraftYear": 2032,
+        "possibleDraftYears": [
+          2032
+        ],
+        "round": 2,
+        "declaredRound": 2,
+        "possibleRounds": [
+          2
+        ],
+        "conditional": true
+      },
+      {
+        "assetId": "live-20261203-04",
+        "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-04",
+        "type": "player",
+        "displayText": "Jalen Green",
+        "asset": "Jalen Green",
+        "fromTeam": "phoenix-suns",
+        "toTeam": "new-orleans-pelicans",
+        "direction": "received",
+        "sourceTeam": "new-orleans-pelicans",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "status": "official-audited",
+        "routingStatus": "resolved",
+        "routingMethod": "direct-final-routing",
+        "canonicalWriteAuthorized": true,
+        "privateOnly": true,
+        "playerName": "Jalen Green",
+        "playerId": "nba-player-jalen-green",
+        "playerIds": [
+          "nba-player-jalen-green"
+        ],
+        "playerAliases": [],
+        "playerRelationshipRole": "direct_player"
+      },
+      {
+        "assetId": "live-20261203-05",
+        "sourceAssetId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY-05",
+        "type": "cash",
+        "displayText": "$3 million cash considerations",
+        "asset": "$3 million cash considerations",
+        "fromTeam": "phoenix-suns",
+        "toTeam": "new-orleans-pelicans",
+        "direction": "received",
+        "sourceTeam": "new-orleans-pelicans",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "status": "official-audited",
+        "routingStatus": "resolved",
+        "routingMethod": "direct-final-routing",
+        "canonicalWriteAuthorized": true,
+        "privateOnly": true
+      }
+    ],
+    "summary": "The Suns traded Jalen Green and cash to the Pelicans on December 3, 2026, for Dejounte Murray, a 2033 second-round pick and a 2032 second-round swap.",
+    "analysis": "Phoenix Trades Jalen Green for a True Point Guard\n\nPhoenix and New Orleans completed their trade on December 3, 2026. The Suns received Dejounte Murray, a 2033 second-round selection and the right to swap second-round picks in 2032. New Orleans received Jalen Green and cash, reported at $3 million. Phoenix had tried to pair Green with Devin Booker, but both guards are most effective attacking as scorers. Murray offers a different skill set: he can organize possessions and distribute the ball, allowing Booker to spend more time attacking without having to initiate every set. Phoenix is paying for a better backcourt fit rather than simply exchanging one scorer for another.\n\nMurray Offers Playmaking, but His Health Sets the Ceiling\n\nMurray averaged 13.4 points and 4.4 assists in nine New Orleans starts before the trade. His best seasons provide a reason for optimism: he earned an All-Star selection with San Antonio in 2021-22, averaging 21.1 points and 9.2 assists, and later scored 22.5 per game for Atlanta in 2023-24. He also made the All-Defensive Second Team earlier in his career. Those accomplishments belong to his previous teams, not Phoenix. At age 30, following an Achilles injury and a limited start to this season, Murray cannot be assumed to reproduce his peak. The Suns need him healthy enough to handle regular point-guard duties.\n\nNew Orleans Buys a Younger Scorer\n\nGreen, 24, arrived after averaging 13.1 points through 20 starts for Phoenix this season. The former No. 2 overall pick had averaged 19.5 points over his NBA career at the time of the deal, which illustrates why New Orleans might see room for improvement in a different role. Rather than asking Green to organize the offense, the Pelicans can use him as an attacking shooting guard alongside developing lead guard Jeremiah Fears. His ability to score off the dribble offers upside, but the team must find enough touches and efficient shots alongside its existing scorers. The change of scenery does not guarantee a return to his Houston scoring levels.\n\nThe Draft Compensation Gives Phoenix a Narrow Advantage\n\nThe two second-round rights are distinct: Phoenix receives a 2033 pick and a 2032 swap, not two guaranteed additional selections. Neither has produced a player, and the swap's eventual benefit depends on the relevant draft positions. New Orleans receives cash and moves on from a veteran who had requested a trade, while obtaining a guard six years younger. Phoenix's immediate roster need and the extra draft rights justify a small advantage at the time of the deal, but Murray's health and Green's development could easily reverse it. This is an initial assessment of the December 3 transaction, not a judgment based on completed post-trade seasons.\n\nFinal Verdict\n\nSlight Suns Edge. Phoenix earns a B+ for acquiring a more natural lead guard beside Booker and adding two separate future draft rights. New Orleans receives a B for securing a younger scorer and cash while moving Murray. Both clubs address a legitimate roster need. The grades are provisional because Murray's availability, Green's development and the distant draft rights remain unresolved.",
+    "verdict": "Slight Suns Edge",
+    "winner": "phoenix-suns",
+    "grades": {
+      "phoenix-suns": "B+",
+      "new-orleans-pelicans": "B"
+    },
+    "aggregatePartnerGrade": null,
+    "outcomeScore": 1,
+    "outcomeBucket": "Win",
+    "confidence": "Low",
+    "tier": "standard",
+    "tradeTier": "notable",
+    "perspectives": {
+      "phoenix-suns": {
+        "sourceTeam": "phoenix-suns",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "sourcePerspectiveKey": "phoenix-suns:LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "editorialStatus": "official-provisional-grade",
+        "grade": "B+",
+        "grades": {
+          "phoenix-suns": "B+",
+          "new-orleans-pelicans": "B"
+        },
+        "partnerAggregateGrade": null,
+        "verdict": "Slight Suns Edge",
+        "winner": "phoenix-suns",
+        "outcomeScore": 1,
+        "summary": "The Suns traded Jalen Green and cash to the Pelicans on December 3, 2026, for Dejounte Murray, a 2033 second-round pick and a 2032 second-round swap.",
+        "analysis": "Phoenix Trades Jalen Green for a True Point Guard\n\nPhoenix and New Orleans completed their trade on December 3, 2026. The Suns received Dejounte Murray, a 2033 second-round selection and the right to swap second-round picks in 2032. New Orleans received Jalen Green and cash, reported at $3 million. Phoenix had tried to pair Green with Devin Booker, but both guards are most effective attacking as scorers. Murray offers a different skill set: he can organize possessions and distribute the ball, allowing Booker to spend more time attacking without having to initiate every set. Phoenix is paying for a better backcourt fit rather than simply exchanging one scorer for another.\n\nMurray Offers Playmaking, but His Health Sets the Ceiling\n\nMurray averaged 13.4 points and 4.4 assists in nine New Orleans starts before the trade. His best seasons provide a reason for optimism: he earned an All-Star selection with San Antonio in 2021-22, averaging 21.1 points and 9.2 assists, and later scored 22.5 per game for Atlanta in 2023-24. He also made the All-Defensive Second Team earlier in his career. Those accomplishments belong to his previous teams, not Phoenix. At age 30, following an Achilles injury and a limited start to this season, Murray cannot be assumed to reproduce his peak. The Suns need him healthy enough to handle regular point-guard duties.\n\nNew Orleans Buys a Younger Scorer\n\nGreen, 24, arrived after averaging 13.1 points through 20 starts for Phoenix this season. The former No. 2 overall pick had averaged 19.5 points over his NBA career at the time of the deal, which illustrates why New Orleans might see room for improvement in a different role. Rather than asking Green to organize the offense, the Pelicans can use him as an attacking shooting guard alongside developing lead guard Jeremiah Fears. His ability to score off the dribble offers upside, but the team must find enough touches and efficient shots alongside its existing scorers. The change of scenery does not guarantee a return to his Houston scoring levels.\n\nThe Draft Compensation Gives Phoenix a Narrow Advantage\n\nThe two second-round rights are distinct: Phoenix receives a 2033 pick and a 2032 swap, not two guaranteed additional selections. Neither has produced a player, and the swap's eventual benefit depends on the relevant draft positions. New Orleans receives cash and moves on from a veteran who had requested a trade, while obtaining a guard six years younger. Phoenix's immediate roster need and the extra draft rights justify a small advantage at the time of the deal, but Murray's health and Green's development could easily reverse it. This is an initial assessment of the December 3 transaction, not a judgment based on completed post-trade seasons.\n\nFinal Verdict\n\nSlight Suns Edge. Phoenix earns a B+ for acquiring a more natural lead guard beside Booker and adding two separate future draft rights. New Orleans receives a B for securing a younger scorer and cash while moving Murray. Both clubs address a legitimate roster need. The grades are provisional because Murray's availability, Green's development and the distant draft rights remain unresolved.",
+        "confidence": "Low",
+        "reviewStatus": "Official trade - provisional outcome grade",
+        "tradeTier": "notable",
+        "contentClass": "Public Candidate",
+        "lowValueRisk": "Low",
+        "privateOnly": true,
+        "publishStatus": "private",
+        "indexEligible": false,
+        "adEligible": false,
+        "publicationReady": false,
+        "sourceImportAuthorized": true
+      },
+      "new-orleans-pelicans": {
+        "sourceTeam": "new-orleans-pelicans",
+        "sourceTradeId": "LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "sourcePerspectiveKey": "new-orleans-pelicans:LIVE-NBA-2026-12-03-PHX-NOP-GREEN-MURRAY",
+        "editorialStatus": "official-provisional-grade",
+        "grade": "B",
+        "grades": {
+          "phoenix-suns": "B+",
+          "new-orleans-pelicans": "B"
+        },
+        "partnerAggregateGrade": null,
+        "verdict": "Slight Suns Edge",
+        "winner": "phoenix-suns",
+        "outcomeScore": -1,
+        "summary": "The Suns traded Jalen Green and cash to the Pelicans on December 3, 2026, for Dejounte Murray, a 2033 second-round pick and a 2032 second-round swap.",
+        "analysis": "Phoenix Trades Jalen Green for a True Point Guard\n\nPhoenix and New Orleans completed their trade on December 3, 2026. The Suns received Dejounte Murray, a 2033 second-round selection and the right to swap second-round picks in 2032. New Orleans received Jalen Green and cash, reported at $3 million. Phoenix had tried to pair Green with Devin Booker, but both guards are most effective attacking as scorers. Murray offers a different skill set: he can organize possessions and distribute the ball, allowing Booker to spend more time attacking without having to initiate every set. Phoenix is paying for a better backcourt fit rather than simply exchanging one scorer for another.\n\nMurray Offers Playmaking, but His Health Sets the Ceiling\n\nMurray averaged 13.4 points and 4.4 assists in nine New Orleans starts before the trade. His best seasons provide a reason for optimism: he earned an All-Star selection with San Antonio in 2021-22, averaging 21.1 points and 9.2 assists, and later scored 22.5 per game for Atlanta in 2023-24. He also made the All-Defensive Second Team earlier in his career. Those accomplishments belong to his previous teams, not Phoenix. At age 30, following an Achilles injury and a limited start to this season, Murray cannot be assumed to reproduce his peak. The Suns need him healthy enough to handle regular point-guard duties.\n\nNew Orleans Buys a Younger Scorer\n\nGreen, 24, arrived after averaging 13.1 points through 20 starts for Phoenix this season. The former No. 2 overall pick had averaged 19.5 points over his NBA career at the time of the deal, which illustrates why New Orleans might see room for improvement in a different role. Rather than asking Green to organize the offense, the Pelicans can use him as an attacking shooting guard alongside developing lead guard Jeremiah Fears. His ability to score off the dribble offers upside, but the team must find enough touches and efficient shots alongside its existing scorers. The change of scenery does not guarantee a return to his Houston scoring levels.\n\nThe Draft Compensation Gives Phoenix a Narrow Advantage\n\nThe two second-round rights are distinct: Phoenix receives a 2033 pick and a 2032 swap, not two guaranteed additional selections. Neither has produced a player, and the swap's eventual benefit depends on the relevant draft positions. New Orleans receives cash and moves on from a veteran who had requested a trade, while obtaining a guard six years younger. Phoenix's immediate roster need and the extra draft rights justify a small advantage at the time of the deal, but Murray's health and Green's development could easily reverse it. This is an initial assessment of the December 3 transaction, not a judgment based on completed post-trade seasons.\n\nFinal Verdict\n\nSlight Suns Edge. Phoenix earns a B+ for acquiring a more natural lead guard beside Booker and adding two separate future draft rights. New Orleans receives a B for securing a younger scorer and cash while moving Murray. Both clubs address a legitimate roster need. The grades are provisional because Murray's availability, Green's development and the distant draft rights remain unresolved.",
+        "confidence": "Low",
+        "reviewStatus": "Official trade - provisional outcome grade",
+        "tradeTier": "notable",
+        "contentClass": "Public Candidate",
+        "lowValueRisk": "Low",
+        "privateOnly": true,
+        "publishStatus": "private",
+        "indexEligible": false,
+        "adEligible": false,
+        "publicationReady": false,
+        "sourceImportAuthorized": true
+      }
+    },
+    "sources": [
+      {
+        "sourceType": "official_release",
+        "label": "Phoenix Suns - Official trade announcement",
+        "url": "https://www.nba.com/suns/news/suns-add-guard-dejounte-murray-in-trade-with-new-orleans",
+        "privateOnly": true
+      },
+      {
+        "sourceType": "official_release",
+        "label": "New Orleans Pelicans - Official trade announcement and pretrade statistics",
+        "url": "https://www.nba.com/pelicans/news/jalen-green-trade-new-orleans-pelicans-phoenix-suns-12-3-2026",
+        "privateOnly": true
+      },
+      {
+        "sourceType": "external_reference",
+        "label": "NBA.com / Yahoo Sports - Trade compensation and lineup context",
+        "url": "https://www.nba.com/news/nba-fantasy-dejounte-murray-jalen-green-trade-takeaways",
+        "privateOnly": true
+      },
+      {
+        "sourceType": "external_reference",
+        "label": "Sports Illustrated - Phoenix roster fit and health risk",
+        "url": "https://www.si.com/nba/suns/onsi/3-big-things-we-learned-phoenix-suns-dejounte-murray-jalen-green-trade",
+        "privateOnly": true
+      },
+      {
+        "sourceType": "external_reference",
+        "label": "Sports Illustrated - Official completion and team comments",
+        "url": "https://www.si.com/nba/suns/onsi/phoenix-suns-finalize-dejounte-murray-trade-what-they-said-about-him-jalen-green",
+        "privateOnly": true
+      }
+    ],
+    "canonicalAction": "live-official-canonical-addition",
+    "candidateAction": "create-live-official-canonical",
+    "candidateId": "nba-candidate-20261203-green-murray",
+    "canonicalDataReady": true,
+    "importAuthorized": true,
+    "phaseImportAuthorized": true,
+    "sourceImportAuthorized": true,
+    "canonicalImportPerformed": true,
+    "automaticMerge": false,
+    "auditResolution": "2026-12-07-owner-authorized-current-release",
+    "auditMetadata": {
+      "phase": "live-2026-12-03-green-murray",
+      "transactionStatus": "official-announced",
+      "gradingPolicy": "provisional trade-day grade; revisit after meaningful outcome evidence"
+    },
+    "importMetadata": {
+      "phase": "live-2026-12-03-green-murray",
+      "batchId": "live-2026-12-03-green-murray",
+      "importedAt": "2026-12-07T14:15:00.000Z",
+      "visibilityPolicy": "private-store record with launch-eligibility-controlled public route",
+      "routingPolicy": "official final-destination routing"
+    },
+    "importBatchId": "live-2026-12-03-green-murray",
+    "importReviewStatus": "live-official-provisional-grade",
+    "publishStatus": "private",
+    "reviewStatus": "live-official-provisional-grade",
+    "contentClass": "Public Candidate",
+    "lowValueRisk": "Low",
+    "recentProvisional": true,
+    "privateOnly": true,
+    "previewOnly": true,
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "searchKey": "2026 12 03 phoenix suns new orleans pelicans jalen green dejounte murray second round pick swap cash",
+    "seoTitle": "Jalen Green–Dejounte Murray Trade Grades | Suns and Pelicans",
+    "createdAt": "2026-12-07T14:15:00.000Z",
+    "updatedAt": "2026-12-07T14:15:00.000Z"
   }
 ]

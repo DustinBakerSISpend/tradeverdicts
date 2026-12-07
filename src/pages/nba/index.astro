@@ -18,7 +18,7 @@ const activeTrades = trades;
 const rawTradeBySlug = new Map(trades.map(trade => [trade.slug, trade]));
 const logoTradeSeason = (trade, teamSlug) => { const raw = rawTradeBySlug.get(trade?.slug); return raw?.teams?.includes(teamSlug) ? getTeamLogoSeason(raw) : undefined; };
 const hasFeaturedLogo = (trade, teamSlug) => Object.hasOwn(logoLaunchLedger.tradeRoutes, trade?.slug) && Boolean(resolveTeamLogo({ league: "nba", teamSlug, season: logoTradeSeason(trade, teamSlug) }));
-const featuredTrade = homepage.recentVerdicts?.[0] || homepage.featuredTrade;
+const featuredTrade = homepage.featuredTrade || homepage.recentVerdicts?.[0];
 const recentVerdicts = [homepage.featuredTrade, ...homepage.recentVerdicts]
   .filter(Boolean)
   .filter((item, index, all) =>

@@ -440,7 +440,7 @@ function playerNote(player, count) {
 }
 
 const FEATURED_TRADE_SLUG =
-  "boston-celtics-2026-07-06-80b6858fc2d0";
+  "jalen-green-dejounte-murray-suns-pelicans-trade-2026-12-03";
 
 function chooseFeaturedTrade(items) {
   const selected = items.find(
@@ -449,16 +449,16 @@ function chooseFeaturedTrade(items) {
 
   if (!selected) {
     throw new Error(
-      `The exact Celtics-76ers blockbuster ${FEATURED_TRADE_SLUG} was not found in the displayable trade pool.`,
+      `The exact featured NBA trade ${FEATURED_TRADE_SLUG} was not found in the displayable trade pool.`,
     );
   }
 
   selected.title =
-    "Jaylen Brown to Philadelphia for Paul George and Four Picks";
-  selected.featuredEyebrow = "Blockbuster \u00b7 2026";
+    "Jalen Green for Dejounte Murray: Suns–Pelicans Trade Grades";
+  selected.featuredEyebrow = "Latest \u00b7 2026";
   selected.featuredContext =
-    "Philadelphia landed Jaylen Brown while Boston exchanged its younger star for Paul George and four future draft assets.";
-  selected.featuredVerdictLabel = "76ers Win";
+    "Phoenix adds a lead guard and future draft rights; New Orleans gets a younger scorer and cash.";
+  selected.featuredVerdictLabel = "Slight Suns Edge";
   selected.sourceRecognized = true;
 
   return selected;

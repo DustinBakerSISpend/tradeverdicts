@@ -182,7 +182,7 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
       routeType: "trade_detail",
       path: tradePath(trade),
       title:
-        (tradeTitleCounts.get(titleKey) ?? 0) > 1
+        trade.seoTitle ? trade.seoTitle : (tradeTitleCounts.get(titleKey) ?? 0) > 1
           ? `${baseTradeTitle} (${titleDisambiguator})`
           : baseTradeTitle,
       description: summaryDescription(
