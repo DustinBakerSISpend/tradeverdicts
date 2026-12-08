@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { splitNflAnalysis, groupAnalysisBlocks } from "../../utils/tradeAnalysisCards.mjs";
+import "../../utils/tradeAnalysisCards.css";
 import Mb042NflLineagePilot from "../../components/nfl/Mb042NflLineagePilot.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
 import { resolveTeamLogo } from "../../utils/teamLogos.mjs";
@@ -243,6 +245,7 @@ const showTradeSummary =
   normalizePublicCopy(trade.summary) !== normalizePublicCopy(heroSummary);
 
 const showTradeAnalysis = Boolean(trade.analysis);
+const analysisCards = groupAnalysisBlocks(splitNflAnalysis(trade.analysis));
 // Raw trade identity and numeric season only; never remap historical slugs for artwork.
 const hasTeamLogo = (teamSlug) => Boolean(resolveTeamLogo({ league: "nfl", teamSlug, season: trade.season }));
 
@@ -578,7 +581,7 @@ const teamPairPath =
     </section>
 
     {(showTradeSummary || showTradeAnalysis) && (
-      <section class="analysis">
+      <section class="analysis tv-analysis-card-panel" data-tv-analysis-layout="cards">
         {showTradeSummary && (
           <>
             <h2>Trade Summary</h2>
@@ -588,48 +591,18 @@ const teamPairPath =
 
         {showTradeAnalysis && (
           <>
-            <h2>Trade Analysis</h2>
-            <div class="analysis-sections">
-              {String(trade.analysis || "")
-                .split(/\r?\n\s*\r?\n/)
-                .map((block) => block.trim())
-                .filter(Boolean)
-                .map((block) => {
-                  const lines = block
-                    .split(/\r?\n/)
-                    .map((line) => line.trim())
-                    .filter(Boolean);
-
-                  const firstLine = lines[0] || "";
-                  const hasInlineHeading =
-                    lines.length > 1 &&
-                    firstLine.length <= 140 &&
-                    !/[.!?]$/.test(firstLine);
-
-                  const isStandaloneHeading =
-                    lines.length === 1 &&
-                    firstLine.length <= 140 &&
-                    !/[.!?]$/.test(firstLine);
-
-                  const heading =
-                    hasInlineHeading || isStandaloneHeading
-                      ? firstLine
-                      : "";
-
-                  const body =
-                    hasInlineHeading
-                      ? lines.slice(1).join(" ")
-                      : isStandaloneHeading
-                        ? ""
-                        : lines.join(" ");
-
-                  return (
-                    <div class="analysis-section">
-                      {heading && <h3 class="analysis-subhead">{heading}</h3>}
-                      {body && <p>{body}</p>}
-                    </div>
-                  );
-                })}
+            <div class="tv-analysis-heading">
+              <h2>Trade Analysis</h2>
+              {trade.verdict && <strong class="tv-analysis-badge">{trade.verdict}</strong>}
+            </div>
+            <div class="analysis-sections tv-analysis-grid">
+              {analysisCards.map(card => (
+                <div class:list={["analysis-section", "tv-analysis-card", {"tv-analysis-card--verdict": card.verdict}]}>
+                  {card.blocks.map(block => block.type === "heading"
+                    ? <h3 class="analysis-subhead">{block.text}</h3>
+                    : <p>{block.text}</p>)}
+                </div>
+              ))}
             </div>
           </>
         )}
@@ -639,44 +612,18 @@ const teamPairPath =
     {showMb042NflLocalPilot && <Mb042NflLineagePilot caseSlug={trade.slug} />}
 
     {sourceLinks.length > 0 && (
-      override?.sections?.length > 0 ? (
-        <details class="analysis sources source-dropdown">
-          <summary>
-            <span>Sources</span>
-            <small>{sourceLinks.length} references</small>
-          </summary>
-          <ul>
-            {sourceLinks.map((source, index) => (
-              <li>
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {source.label}{sourceLinks.length > 1 ? ` — Source ${index + 1}` : ""}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : (
-        <section class="analysis sources">
-          <h2>Sources</h2>
-          <ul>
-            {sourceLinks.map((source, index) => (
-              <li>
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {source.label}{sourceLinks.length > 1 ? ` — Source ${index + 1}` : ""}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
+      <details class="analysis sources source-dropdown tv-analysis-sources">
+        <summary>Research sources ({sourceLinks.length})</summary>
+        <ul>
+          {sourceLinks.map((source, index) => (
+            <li>
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.label}{sourceLinks.length > 1 ? ` — Source ${index + 1}` : ""}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     )}
 
     {override?.sections?.length > 0 && (

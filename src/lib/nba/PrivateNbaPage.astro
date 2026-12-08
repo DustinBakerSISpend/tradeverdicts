@@ -4,6 +4,8 @@ import teamEditorialCoverage from "../../data/nba/team-editorial-coverage.json";
 import tradeEditorialCoverage from "../../data/nba/trade-editorial-coverage.json";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import { buildPrivateTradeDetailView } from "./build-private-trade-detail-view.mjs";
+import { groupNbaAnalysisSections } from "../../utils/tradeAnalysisCards.mjs";
+import "../../utils/tradeAnalysisCards.css";
 import TeamLogo from "../../components/TeamLogo.astro";
 import { resolveTeamLogo, teamLogoRegistry } from "../../utils/teamLogos.mjs";
 
@@ -472,11 +474,14 @@ const showFilter = renderedLinks.length > 16;
               class="trade-editorial-coverage"
               data-source-led-analysis={canonicalTrade?.reviewStatus}
             >
-              <section class="analysis">
-                <h2>Trade Analysis</h2>
-                <div class="analysis-sections">
-                  {tradeView.analysisSections.map((section) => (
-                    <section class="analysis-perspective">
+              <section class="analysis tv-analysis-card-panel" data-tv-analysis-layout="cards">
+                <div class="tv-analysis-heading">
+                  <h2>Trade Analysis</h2>
+                  {tradeView.heroTitle && <strong class="tv-analysis-badge">{tradeView.heroTitle}</strong>}
+                </div>
+                <div class="analysis-sections tv-analysis-grid">
+                  {groupNbaAnalysisSections(tradeView.analysisSections).map((section) => (
+                    <section class:list={["analysis-perspective", "tv-analysis-card", {"tv-analysis-card--verdict": section.verdict}]}>
                       {section.heading && (
                         <h3 class="analysis-perspective-title">
                           {section.heading}
@@ -495,9 +500,9 @@ const showFilter = renderedLinks.length > 16;
               </section>
 
               {canonicalTradeSources.length > 0 && (
-                <details class="analysis trade-editorial-sources">
+                <details class="analysis trade-editorial-sources tv-analysis-sources">
                   <summary>
-                    Sources ({canonicalTradeSources.length})
+                    Research sources ({canonicalTradeSources.length})
                   </summary>
                   <ul>
                     {canonicalTradeSources.map((source) => (
@@ -520,18 +525,21 @@ const showFilter = renderedLinks.length > 16;
               class="trade-editorial-coverage"
               data-trade-editorial={tradeEditorial.tradeSlug}
             >
-              <section class="analysis trade-editorial-analysis">
-                <h2>Trade Analysis</h2>
+              <section class="analysis trade-editorial-analysis tv-analysis-card-panel" data-tv-analysis-layout="cards">
+                <div class="tv-analysis-heading">
+                  <h2>Trade Analysis</h2>
+                  {tradeView.heroTitle && <strong class="tv-analysis-badge">{tradeView.heroTitle}</strong>}
+                </div>
 
-                <div class="trade-editorial-sections">
+                <div class="trade-editorial-sections tv-analysis-grid">
                   {tradeEditorial.tradeAnalysis.sections.map((section) => (
-                    <article>
+                    <article class="tv-analysis-card">
                       <h3>{section.heading}</h3>
                       <p>{section.body}</p>
                     </article>
                   ))}
 
-                  <article class="trade-editorial-verdict">
+                  <article class="trade-editorial-verdict tv-analysis-card tv-analysis-card--verdict">
                     <h3>{tradeEditorial.tradeAnalysis.finalVerdict.heading}</h3>
                     <p>{tradeEditorial.tradeAnalysis.finalVerdict.body}</p>
                   </article>
@@ -560,7 +568,7 @@ const showFilter = renderedLinks.length > 16;
                 </section>
               )}
 
-              <details class="analysis trade-editorial-sources">
+              <details class="analysis trade-editorial-sources tv-analysis-sources">
                 <summary>
                   Research sources ({tradeEditorial.sources.length})
                 </summary>
@@ -581,11 +589,14 @@ const showFilter = renderedLinks.length > 16;
             </section>
           ) : (
             tradeView.analysisSections.length > 0 && (
-              <section class="analysis">
-                <h2>Trade Analysis</h2>
-                <div class="analysis-sections">
-                  {tradeView.analysisSections.map((section) => (
-                    <section class="analysis-perspective">
+              <section class="analysis tv-analysis-card-panel" data-tv-analysis-layout="cards">
+                <div class="tv-analysis-heading">
+                  <h2>Trade Analysis</h2>
+                  {tradeView.heroTitle && <strong class="tv-analysis-badge">{tradeView.heroTitle}</strong>}
+                </div>
+                <div class="analysis-sections tv-analysis-grid">
+                  {groupNbaAnalysisSections(tradeView.analysisSections).map((section) => (
+                    <section class:list={["analysis-perspective", "tv-analysis-card", {"tv-analysis-card--verdict": section.verdict}]}>
                       {section.heading && (
                         <h3 class="analysis-perspective-title">
                           {section.heading}

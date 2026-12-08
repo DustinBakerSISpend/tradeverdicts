@@ -1,0 +1,116 @@
+/* Shared presentation for NFL and NBA trade-detail analysis only.
+   Existing featured layout is not modified. No fixed card heights or hidden prose. */
+main .tv-analysis-card-panel {
+  min-width: 0;
+  border: 1px solid #40566b;
+  border-radius: 14px;
+  padding: clamp(14px, 2.2vw, 20px);
+  background: linear-gradient(180deg, rgba(215,170,62,.045), transparent 180px), #101923;
+}
+main .tv-analysis-card-panel .tv-analysis-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 0 0 16px;
+}
+main .tv-analysis-card-panel .tv-analysis-heading h2 {
+  margin: 0;
+}
+main .tv-analysis-card-panel .tv-analysis-badge {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border: 1px solid #6b5420;
+  border-radius: 999px;
+  padding: 6px 11px;
+  background: rgba(215,170,62,.10);
+  color: #f0cd72;
+  font-size: .82rem;
+  font-weight: 800;
+}
+main .tv-analysis-card-panel .tv-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #344557;
+  border-radius: 12px;
+  padding: 15px;
+  background: rgba(8,13,18,.5);
+  overflow-wrap: anywhere;
+}
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card:last-child:nth-child(odd),
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card--verdict {
+  grid-column: 1 / -1;
+}
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card--verdict {
+  border: 0;
+  border-top: 1px solid #40566b;
+  border-radius: 0;
+  padding: 16px 0 0;
+  background: transparent;
+}
+main .tv-analysis-card-panel .tv-analysis-card h3,
+main .tv-analysis-card-panel .tv-analysis-card h4 {
+  margin: 0 0 10px;
+  color: #f0cd72;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-weight: 800;
+}
+main .tv-analysis-card-panel .tv-analysis-card p {
+  margin: 0;
+  color: #dce5ed;
+  line-height: 1.67;
+}
+main .tv-analysis-card-panel .tv-analysis-card p + p,
+main .tv-analysis-card-panel .tv-analysis-card p + h3,
+main .tv-analysis-card-panel .tv-analysis-card p + h4 {
+  margin-top: 12px;
+}
+main .tv-analysis-card-panel .tv-analysis-card h3:last-child,
+main .tv-analysis-card-panel .tv-analysis-card h4:last-child {
+  margin-bottom: 0;
+}
+main details.tv-analysis-sources {
+  border: 1px solid #344557;
+  border-radius: 12px;
+  background: #151d28;
+  padding: 14px 16px;
+  color: #dce5ed;
+}
+main details.tv-analysis-sources > summary {
+  display: list-item;
+  list-style: revert;
+  cursor: pointer;
+  font-weight: 800;
+  color: #f0cd72;
+  overflow-wrap: anywhere;
+}
+main details.tv-analysis-sources > summary::marker { color: #f0cd72; }
+main details.tv-analysis-sources > summary::-webkit-details-marker { display: revert; }
+main details.tv-analysis-sources > summary::after { content: none; }
+main details.tv-analysis-sources > summary:focus-visible { outline: 2px solid #f0cd72; outline-offset: 4px; }
+main details.tv-analysis-sources ul { margin-top: 14px; }
+main details.tv-analysis-sources a { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  main .tv-analysis-card-panel .tv-analysis-grid { grid-template-columns: minmax(0, 1fr); }
+  main .tv-analysis-card-panel .tv-analysis-heading { align-items: flex-start; }
+}
+
+/* Avoid an orphaned half-width card immediately before the final verdict. */
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card:nth-child(odd):has(+ .tv-analysis-card--verdict:last-child) { grid-column: 1 / -1; }
+main .tv-analysis-card-panel > p + .tv-analysis-heading { margin-top: 20px; }
+
+/* Match the featured gold headings even when an older Astro-scoped rule
+   targets the editorial h3/p elements with an additional scope attribute. */
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card h3,
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card h4 { color: #f0cd72; }
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card p { color: #dce5ed; }
