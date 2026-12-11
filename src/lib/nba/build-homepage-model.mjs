@@ -440,7 +440,7 @@ function playerNote(player, count) {
 }
 
 const FEATURED_TRADE_SLUG =
-  "jalen-green-dejounte-murray-suns-pelicans-trade-2026-12-03";
+  "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10";
 
 function chooseFeaturedTrade(items) {
   const selected = items.find(
@@ -453,12 +453,10 @@ function chooseFeaturedTrade(items) {
     );
   }
 
-  selected.title =
-    "Jalen Green for Dejounte Murray: Suns–Pelicans Trade Grades";
+  selected.title = "Trey Murphy III for Michael Porter Jr.: Nets–Pelicans Trade Grades";
   selected.featuredEyebrow = "Latest \u00b7 2026";
-  selected.featuredContext =
-    "Phoenix adds a lead guard and future draft rights; New Orleans gets a younger scorer and cash.";
-  selected.featuredVerdictLabel = "Slight Suns Edge";
+  selected.featuredContext = "Brooklyn adds Murphy and Poole; New Orleans receives Porter, Mann and four draft picks.";
+  selected.featuredVerdictLabel = "Even Trade";
   selected.sourceRecognized = true;
 
   return selected;

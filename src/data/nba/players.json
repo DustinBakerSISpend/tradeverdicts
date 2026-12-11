@@ -4897,6 +4897,15 @@
           "new-orleans-pelicans"
         ],
         "overall": null
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "assetId": "live-20261210-02",
+        "assetType": "player",
+        "tradeDate": "2026-12-10",
+        "displayText": "Jordan Poole"
       }
     ],
     "aliasDecision": null,
@@ -4908,7 +4917,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-23T14:14:31.192Z",
-    "updatedAt": "2026-07-23T14:14:31.192Z",
+    "updatedAt": "2026-12-11T05:20:00.000Z",
     "importMetadata": {
       "phase": "2M",
       "batchId": "wizards-pilot-001",
@@ -4920,10 +4929,12 @@
       "visibilityPolicy": "private-noindex-ad-free"
     },
     "tradeIds": [
-      "nba-trade-20230706-cee573c593ea"
+      "nba-trade-20230706-cee573c593ea",
+      "nba-trade-20261210-murphy-porter-bkn-nop"
     ],
     "tradeSlugs": [
-      "patrick-baldwin-jr-warriors-2023-07-06"
+      "patrick-baldwin-jr-warriors-2023-07-06",
+      "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10"
     ],
     "relationshipReferences": [
       {
@@ -4940,6 +4951,20 @@
         "packageId": "golden-state-warriors-phase-12g-GSW-2023-0211",
         "sourceTeam": "golden-state-warriors",
         "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER:live-20261210-02",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "tradeSlug": "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10",
+        "assetId": "live-20261210-02",
+        "assetReference": "live-20261210-02",
+        "sourceAssetId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER-02",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "sourceTeam": "brooklyn-nets",
         "privateOnly": true
       }
     ]
@@ -66536,6 +66561,15 @@
         "edgeId": "preview-player-trade-a6be126376484c",
         "edgeFreezeSha256": "a7a1bed26498626ed5e6e1b1deabffc1c7abd81cb11dc953c065ca4e450e12dc",
         "relationshipStatus": "active-frozen-canonical-import"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "assetId": "live-20261210-04",
+        "assetType": "player",
+        "tradeDate": "2026-12-10",
+        "displayText": "Terance Mann"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -66554,7 +66588,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-24T04:43:17.192Z",
-    "updatedAt": "2026-07-24T05:08:47.280Z",
+    "updatedAt": "2026-12-11T05:20:00.000Z",
     "importMetadata": {
       "phase": "3D2B",
       "batchId": "atlanta-hawks-phase-3d2b-player-shells",
@@ -66571,7 +66605,29 @@
       "relationshipActivatedAt": "2026-07-24T05:08:47.280Z",
       "relationshipSourceCheckpoint": "444ee18bc383244cabf645f2920d598fd9d61d14",
       "relationshipSourceFreezeSha256": "42af200dae6524919ded3cbda62bdfe2238d3818f3119ad99b99499c5a404238"
-    }
+    },
+    "tradeIds": [
+      "nba-trade-20261210-murphy-porter-bkn-nop"
+    ],
+    "tradeSlugs": [
+      "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER:live-20261210-04",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "tradeSlug": "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10",
+        "assetId": "live-20261210-04",
+        "assetReference": "live-20261210-04",
+        "sourceAssetId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER-04",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "sourceTeam": "new-orleans-pelicans",
+        "privateOnly": true
+      }
+    ]
   },
   {
     "id": "nba-player-terence-bailey-e9e2e5b6ad",
@@ -239645,10 +239701,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-den-2025-0228"
+      "nba-trade-den-2025-0228",
+      "nba-trade-20261210-murphy-porter-bkn-nop"
     ],
     "tradeSlugs": [
-      "denver-nuggets-trade-2025-07-08-0228"
+      "denver-nuggets-trade-2025-07-08-0228",
+      "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10"
     ],
     "relationshipReferences": [
       {
@@ -239666,6 +239724,20 @@
         "sourceTeam": "denver-nuggets",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER:live-20261210-03",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "tradeSlug": "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10",
+        "assetId": "live-20261210-03",
+        "assetReference": "live-20261210-03",
+        "sourceAssetId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER-03",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "sourceTeam": "new-orleans-pelicans",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -239676,7 +239748,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-27T14:00:00.000Z",
-    "updatedAt": "2026-07-27T14:00:00.000Z"
+    "updatedAt": "2026-12-11T05:20:00.000Z",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "assetId": "live-20261210-03",
+        "assetType": "player",
+        "tradeDate": "2026-12-10",
+        "displayText": "Michael Porter Jr."
+      }
+    ]
   },
   {
     "id": "nba-player-mickey-davis-031b075a2e",
@@ -323467,13 +323550,16 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "draft_rights"
+      "draft_rights",
+      "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-cha-2021-0097"
+      "nba-trade-cha-2021-0097",
+      "nba-trade-20261210-murphy-porter-bkn-nop"
     ],
     "tradeSlugs": [
-      "cha-2021-0097-wesley-iwundu-wes-iwundu-2021"
+      "cha-2021-0097-wesley-iwundu-wes-iwundu-2021",
+      "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10"
     ],
     "relationshipReferences": [
       {
@@ -323491,6 +323577,20 @@
         "sourceTeam": "new-orleans-pelicans",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER:live-20261210-01",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "tradeSlug": "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10",
+        "assetId": "live-20261210-01",
+        "assetReference": "live-20261210-01",
+        "sourceAssetId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER-01",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "sourceTeam": "brooklyn-nets",
+        "privateOnly": true
       }
     ],
     "sourceReferences": [
@@ -323502,6 +323602,15 @@
         "assetType": "draft_rights",
         "sourceTeam": "new-orleans-pelicans",
         "privateOnly": true
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261210-murphy-porter-bkn-nop",
+        "sourceTradeId": "LIVE-NBA-2026-12-10-BKN-NOP-MURPHY-PORTER",
+        "assetId": "live-20261210-01",
+        "assetType": "player",
+        "tradeDate": "2026-12-10",
+        "displayText": "Trey Murphy III"
       }
     ],
     "publishStatus": "private",
@@ -323512,7 +323621,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-30T20:08:21.458Z",
-    "updatedAt": "2026-07-30T20:08:21.458Z"
+    "updatedAt": "2026-12-11T05:20:00.000Z"
   },
   {
     "id": "nba-player-tyreke-evans-869c068c23",
