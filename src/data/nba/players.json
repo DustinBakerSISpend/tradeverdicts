@@ -22408,7 +22408,8 @@
       "nba-trade-19740829-d994deb61c41"
     ],
     "referenceTypes": [
-      "draft_rights"
+      "draft_rights",
+      "direct_player"
     ],
     "teams": [
       "atlanta-hawks",
@@ -22456,6 +22457,15 @@
         "assetType": "player",
         "tradeDate": "1972-10-02",
         "displayText": "Dale Schlueter"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1973-0102",
+        "sourceTradeId": "ATL-1973-0102",
+        "assetId": "atl-history-102-02",
+        "assetType": "player",
+        "tradeDate": "1973-02-01",
+        "displayText": "Dale Schlueter"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -22474,7 +22484,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-24T04:43:17.192Z",
-    "updatedAt": "2026-10-02T10:24:47-05:00",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "importMetadata": {
       "phase": "3D2B",
       "batchId": "atlanta-hawks-phase-3d2b-player-shells",
@@ -22494,11 +22504,13 @@
     },
     "tradeIds": [
       "nba-trade-19740829-d994deb61c41",
-      "nba-trade-phi-1972-0055"
+      "nba-trade-phi-1972-0055",
+      "nba-trade-atl-1973-0102"
     ],
     "tradeSlugs": [
       "atlanta-hawks-1974-08-29-d994deb61c41",
-      "philadelphia-76ers-trade-1972-10-02-phi-1972-0055"
+      "philadelphia-76ers-trade-1972-10-02-phi-1972-0055",
+      "don-may-dale-schlueter-hawks-76ers-trade-1973"
     ],
     "relationshipReferences": [
       {
@@ -22515,6 +22527,20 @@
         "packageId": "los-angeles-clippers-phase-15h-LAC-1974-0010",
         "sourceTeam": "los-angeles-clippers",
         "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1973-0102:atl-history-102-02:nba-player-dale-schlueter-aa677f20ac",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1973-0102",
+        "canonicalTradeId": "nba-trade-atl-1973-0102",
+        "tradeSlug": "don-may-dale-schlueter-hawks-76ers-trade-1973",
+        "assetId": "atl-history-102-02",
+        "assetReference": "atl-history-102-02",
+        "sourceAssetId": "atl-history-102-02",
+        "sourceTradeId": "ATL-1973-0102",
+        "sourceTeam": "atlanta-hawks",
         "privateOnly": true
       }
     ],
@@ -27541,6 +27567,15 @@
         "edgeId": "preview-player-trade-80ad77804c71e8",
         "edgeFreezeSha256": "c78cfde22ab5c7ded7c87aa95b001bb9e0f9a33a7648c69f355b8585df76daa5",
         "relationshipStatus": "active-frozen-canonical-import"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1973-0102",
+        "sourceTradeId": "ATL-1973-0102",
+        "assetId": "atl-history-102-01",
+        "assetType": "player",
+        "tradeDate": "1973-02-01",
+        "displayText": "Don May"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -27559,7 +27594,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-24T04:43:17.192Z",
-    "updatedAt": "2026-10-01T19:15:03-05:00",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "importMetadata": {
       "phase": "3D2B",
       "batchId": "atlanta-hawks-phase-3d2b-player-shells",
@@ -27578,10 +27613,12 @@
       "relationshipSourceFreezeSha256": "42af200dae6524919ded3cbda62bdfe2238d3818f3119ad99b99499c5a404238"
     },
     "tradeIds": [
-      "nba-trade-19710726-95528de5d407"
+      "nba-trade-19710726-95528de5d407",
+      "nba-trade-atl-1973-0102"
     ],
     "tradeSlugs": [
-      "atlanta-hawks-1971-07-26-95528de5d407"
+      "atlanta-hawks-1971-07-26-95528de5d407",
+      "don-may-dale-schlueter-hawks-76ers-trade-1973"
     ],
     "relationshipReferences": [
       {
@@ -27598,6 +27635,20 @@
         "packageId": "los-angeles-clippers-phase-15h-LAC-1971-0005",
         "sourceTeam": "los-angeles-clippers",
         "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1973-0102:atl-history-102-01:nba-player-don-may-caa05e69c6",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1973-0102",
+        "canonicalTradeId": "nba-trade-atl-1973-0102",
+        "tradeSlug": "don-may-dale-schlueter-hawks-76ers-trade-1973",
+        "assetId": "atl-history-102-01",
+        "assetReference": "atl-history-102-01",
+        "sourceAssetId": "atl-history-102-01",
+        "sourceTradeId": "ATL-1973-0102",
+        "sourceTeam": "philadelphia-76ers",
         "privateOnly": true
       }
     ],
@@ -40943,6 +40994,15 @@
         "assetType": "player",
         "tradeDate": "1979-01-04",
         "displayText": "Joe Meriweather"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1977-0128",
+        "sourceTradeId": "ATL-1977-0128",
+        "assetId": "atl-history-128-01",
+        "assetType": "player",
+        "tradeDate": "1977-10-13",
+        "displayText": "Joe Meriweather"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -40961,7 +41021,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-24T04:43:17.192Z",
-    "updatedAt": "2026-10-02T21:53:35-05:00",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "importMetadata": {
       "phase": "3D2B",
       "batchId": "atlanta-hawks-phase-3d2b-player-shells",
@@ -40981,11 +41041,13 @@
     },
     "tradeIds": [
       "nba-trade-cle-1980-0040",
-      "nba-trade-nyk-1979-0076"
+      "nba-trade-nyk-1979-0076",
+      "nba-trade-atl-1977-0128"
     ],
     "tradeSlugs": [
       "cleveland-cavaliers-trade-1980-09-25-0040",
-      "new-york-knicks-trade-1979-01-04-0076"
+      "new-york-knicks-trade-1979-01-04-0076",
+      "joe-meriweather-hawks-jazz-trade-1977"
     ],
     "relationshipReferences": [
       {
@@ -41018,6 +41080,20 @@
         "packageId": "new-york-knicks-phase-22h-r3-NYKNBA-1980-0080",
         "sourceTeam": "new-york-knicks",
         "perspectiveLocalAssetReference": true,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1977-0128:atl-history-128-01:nba-player-joe-meriweather-b2893813b1",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1977-0128",
+        "canonicalTradeId": "nba-trade-atl-1977-0128",
+        "tradeSlug": "joe-meriweather-hawks-jazz-trade-1977",
+        "assetId": "atl-history-128-01",
+        "assetReference": "atl-history-128-01",
+        "sourceAssetId": "atl-history-128-01",
+        "sourceTradeId": "ATL-1977-0128",
+        "sourceTeam": "utah-jazz",
         "privateOnly": true
       }
     ],
@@ -59534,6 +59610,15 @@
         "edgeId": "preview-player-trade-c12b7d1020511b",
         "edgeFreezeSha256": "23442422572656b28ecc3cf28a5e1aa3232288dcc7a687c2ab2e7aeae26bb68a",
         "relationshipStatus": "active-frozen-canonical-import"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-atl-1979-0135",
+        "sourceTradeId": "ATL-1979-0135",
+        "assetId": "atl-history-135-03",
+        "assetType": "draft_pick",
+        "tradeDate": "1979-11-23",
+        "displayText": "Ricky Frazier"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -59552,7 +59637,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-24T04:43:17.192Z",
-    "updatedAt": "2026-07-24T05:08:47.280Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "importMetadata": {
       "phase": "3D2B",
       "batchId": "atlanta-hawks-phase-3d2b-player-shells",
@@ -59569,7 +59654,29 @@
       "relationshipActivatedAt": "2026-07-24T05:08:47.280Z",
       "relationshipSourceCheckpoint": "444ee18bc383244cabf645f2920d598fd9d61d14",
       "relationshipSourceFreezeSha256": "42af200dae6524919ded3cbda62bdfe2238d3818f3119ad99b99499c5a404238"
-    }
+    },
+    "tradeIds": [
+      "nba-trade-atl-1979-0135"
+    ],
+    "tradeSlugs": [
+      "terry-furlow-hawks-jazz-trade-1979"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "ATL-1979-0135:atl-history-135-03:nba-player-ricky-frazier-cf8c9bb0db",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "eventual-draft-selection",
+        "tradeId": "nba-trade-atl-1979-0135",
+        "canonicalTradeId": "nba-trade-atl-1979-0135",
+        "tradeSlug": "terry-furlow-hawks-jazz-trade-1979",
+        "assetId": "atl-history-135-03",
+        "assetReference": "atl-history-135-03",
+        "sourceAssetId": "atl-history-135-03",
+        "sourceTradeId": "ATL-1979-0135",
+        "sourceTeam": "atlanta-hawks",
+        "privateOnly": true
+      }
+    ]
   },
   {
     "id": "nba-player-roberto-bergersen-116cbb31c4",
@@ -67059,6 +67166,15 @@
         "edgeId": "preview-player-trade-279baa7d603894",
         "edgeFreezeSha256": "878b327d309d5d774669219908ab16f689405dc2dab206b846adb674bd545dac",
         "relationshipStatus": "active-frozen-canonical-import"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1979-0135",
+        "sourceTradeId": "ATL-1979-0135",
+        "assetId": "atl-history-135-01",
+        "assetType": "player",
+        "tradeDate": "1979-11-23",
+        "displayText": "Terry Furlow"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -67077,7 +67193,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-24T04:43:17.192Z",
-    "updatedAt": "2026-07-24T05:08:47.280Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "importMetadata": {
       "phase": "3D2B",
       "batchId": "atlanta-hawks-phase-3d2b-player-shells",
@@ -67096,10 +67212,12 @@
       "relationshipSourceFreezeSha256": "42af200dae6524919ded3cbda62bdfe2238d3818f3119ad99b99499c5a404238"
     },
     "tradeIds": [
-      "nba-trade-cle-1977-0025"
+      "nba-trade-cle-1977-0025",
+      "nba-trade-atl-1979-0135"
     ],
     "tradeSlugs": [
-      "cleveland-cavaliers-trade-1977-10-03-0025"
+      "cleveland-cavaliers-trade-1977-10-03-0025",
+      "terry-furlow-hawks-jazz-trade-1979"
     ],
     "relationshipReferences": [
       {
@@ -67115,6 +67233,20 @@
         "sourceTradeId": "CLE-1977-0025",
         "packageId": "cleveland-cavaliers-phase-8h-CLE-1977-0025",
         "sourceTeam": "cleveland-cavaliers",
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1979-0135:atl-history-135-01:nba-player-terry-furlow-441030ebdc",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1979-0135",
+        "canonicalTradeId": "nba-trade-atl-1979-0135",
+        "tradeSlug": "terry-furlow-hawks-jazz-trade-1979",
+        "assetId": "atl-history-135-01",
+        "assetReference": "atl-history-135-01",
+        "sourceAssetId": "atl-history-135-01",
+        "sourceTradeId": "ATL-1979-0135",
+        "sourceTeam": "utah-jazz",
         "privateOnly": true
       }
     ]
@@ -134596,7 +134728,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-24T00:00:00.000Z",
-    "updatedAt": "2026-12-11T05:37:38.567020+00:00",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "playerId": "nba-player-dorian-finney-smith-c78fc01ce7",
     "name": "Dorian Finney-Smith",
     "fullName": "Dorian Finney-Smith",
@@ -134606,11 +134738,13 @@
     ],
     "tradeIds": [
       "nba-trade-20230206-9637cb24d30e",
-      "nba-trade-20241229-0ff40d5df8de"
+      "nba-trade-20241229-0ff40d5df8de",
+      "nba-trade-rn288-cha-2026-0123"
     ],
     "tradeSlugs": [
       "20230206-9637cb24d30e",
-      "dorian-finney-smith-dangelo-russell-lakers-nets-trade-2024"
+      "dorian-finney-smith-dangelo-russell-lakers-nets-trade-2024",
+      "hornets-acquire-dorian-finney-smith-and-three-picks-2026-07-06"
     ],
     "relationshipReferences": [
       {
@@ -134657,6 +134791,20 @@
         "sourceTradeId": "BKN-RECOVERY-RAW-242",
         "sourceTeam": "los-angeles-lakers",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2026-0123:nba-trade-rn288-cha-2026-0123-1:nba-player-dorian-finney-smith-c78fc01ce7",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2026-0123",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0123",
+        "tradeSlug": "hornets-acquire-dorian-finney-smith-and-three-picks-2026-07-06",
+        "assetId": "nba-trade-rn288-cha-2026-0123-1",
+        "assetReference": "nba-trade-rn288-cha-2026-0123-1",
+        "sourceAssetId": "nba-trade-rn288-cha-2026-0123-1",
+        "sourceTradeId": "CHA-2026-0123",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
@@ -134669,6 +134817,15 @@
         "assetId": "BKN-RECOVERY-RAW-242-06",
         "assetType": "player",
         "tradeDate": "2024-12-29",
+        "displayText": "Dorian Finney-Smith"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0123",
+        "sourceTradeId": "CHA-2026-0123",
+        "assetId": "nba-trade-rn288-cha-2026-0123-1",
+        "assetType": "player",
+        "tradeDate": "2026-07-06",
         "displayText": "Dorian Finney-Smith"
       }
     ]
@@ -145402,7 +145559,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-24T00:00:00.000Z",
-    "updatedAt": "2026-07-25T07:38:48.0938146Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "playerId": "nba-player-mason-plumlee-9508a70203",
     "name": "Mason Plumlee",
     "fullName": "Mason Plumlee",
@@ -145414,13 +145571,15 @@
       "nba-trade-20150625-87e1cac6e9e5",
       "nba-trade-cha-2021-0096",
       "nba-trade-cha-2023-0101",
-      "nba-trade-den-2017-0201"
+      "nba-trade-den-2017-0201",
+      "nba-trade-rn288-cha-2026-0116"
     ],
     "tradeSlugs": [
       "20150625-87e1cac6e9e5",
       "cha-2021-0096-mason-plumlee-2021",
       "cha-2023-0101-reggie-jackson-2023",
-      "denver-nuggets-trade-2017-02-12-0201"
+      "denver-nuggets-trade-2017-02-12-0201",
+      "hornets-acquire-ousmane-dieng-and-a-second-round-pick-2026-02-04"
     ],
     "relationshipReferences": [
       {
@@ -145515,6 +145674,20 @@
         "sourceTeam": "los-angeles-clippers",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2026-0116:nba-trade-rn288-cha-2026-0116-3:nba-player-mason-plumlee-9508a70203",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2026-0116",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0116",
+        "tradeSlug": "hornets-acquire-ousmane-dieng-and-a-second-round-pick-2026-02-04",
+        "assetId": "nba-trade-rn288-cha-2026-0116-3",
+        "assetReference": "nba-trade-rn288-cha-2026-0116-3",
+        "sourceAssetId": "nba-trade-rn288-cha-2026-0116-3",
+        "sourceTradeId": "CHA-2026-0116",
+        "sourceTeam": "oklahoma-city-thunder",
+        "privateOnly": true
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
@@ -145527,6 +145700,15 @@
         "assetId": "phase6h-asset-6c0cc38173bea03e563a",
         "assetType": "player",
         "tradeDate": "2023-02-09",
+        "displayText": "Mason Plumlee"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0116",
+        "sourceTradeId": "CHA-2026-0116",
+        "assetId": "nba-trade-rn288-cha-2026-0116-3",
+        "assetType": "player",
+        "tradeDate": "2026-02-04",
         "displayText": "Mason Plumlee"
       }
     ]
@@ -150382,7 +150564,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-24T00:00:00.000Z",
-    "updatedAt": "2026-07-25T07:38:48.0938146Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "playerId": "nba-player-royce-oneale-1a0cbda539",
     "name": "Royce O'Neale",
     "fullName": "Royce O'Neale",
@@ -150391,10 +150573,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-20220630-4b67c0119b0c"
+      "nba-trade-20220630-4b67c0119b0c",
+      "nba-trade-rn288-cha-2026-0125"
     ],
     "tradeSlugs": [
-      "20220630-4b67c0119b0c"
+      "20220630-4b67c0119b0c",
+      "hornets-trade-miles-bridges-for-allen-o-neale-and-a-first-2026-07-13"
     ],
     "relationshipReferences": [
       {
@@ -150411,10 +150595,35 @@
         "packageId": "brooklyn-nets-phase-5e-BKN-2022-0230",
         "sourceTeam": "brooklyn-nets",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2026-0125:nba-trade-rn288-cha-2026-0125-2:nba-player-royce-oneale-1a0cbda539",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2026-0125",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0125",
+        "tradeSlug": "hornets-trade-miles-bridges-for-allen-o-neale-and-a-first-2026-07-13",
+        "assetId": "nba-trade-rn288-cha-2026-0125-2",
+        "assetReference": "nba-trade-rn288-cha-2026-0125-2",
+        "sourceAssetId": "nba-trade-rn288-cha-2026-0125-2",
+        "sourceTradeId": "CHA-2026-0125",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
-    "privateOnly": true
+    "privateOnly": true,
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0125",
+        "sourceTradeId": "CHA-2026-0125",
+        "assetId": "nba-trade-rn288-cha-2026-0125-2",
+        "assetType": "player",
+        "tradeDate": "2026-07-13",
+        "displayText": "Royce O'Neale"
+      }
+    ]
   },
   {
     "id": "nba-player-rudy-hackett-eff3d86ebc",
@@ -159349,15 +159558,20 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "direct_player"
+      "direct_player",
+      "draft_outcome"
     ],
     "tradeIds": [
       "nba-trade-cha-1993-0013",
-      "nba-trade-den-1997-0123"
+      "nba-trade-den-1997-0123",
+      "nba-trade-atl-1979-0134",
+      "nba-trade-atl-1979-0135"
     ],
     "tradeSlugs": [
       "cha-1993-0013-dana-barros-1993",
-      "denver-nuggets-trade-1997-02-20-0123"
+      "denver-nuggets-trade-1997-02-20-0123",
+      "ron-lee-hawks-jazz-trade-1979",
+      "terry-furlow-hawks-jazz-trade-1979"
     ],
     "relationshipReferences": [
       {
@@ -159406,6 +159620,34 @@
         "sourceTeam": "indiana-pacers",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1979-0134:atl-history-134-03:nba-player-eddie-johnson-ceeddbb10b",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "eventual-draft-selection",
+        "tradeId": "nba-trade-atl-1979-0134",
+        "canonicalTradeId": "nba-trade-atl-1979-0134",
+        "tradeSlug": "ron-lee-hawks-jazz-trade-1979",
+        "assetId": "atl-history-134-03",
+        "assetReference": "atl-history-134-03",
+        "sourceAssetId": "atl-history-134-03",
+        "sourceTradeId": "ATL-1979-0134",
+        "sourceTeam": "utah-jazz",
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1979-0135:atl-history-135-02:nba-player-eddie-johnson-ceeddbb10b",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "eventual-draft-selection",
+        "tradeId": "nba-trade-atl-1979-0135",
+        "canonicalTradeId": "nba-trade-atl-1979-0135",
+        "tradeSlug": "terry-furlow-hawks-jazz-trade-1979",
+        "assetId": "atl-history-135-02",
+        "assetReference": "atl-history-135-02",
+        "sourceAssetId": "atl-history-135-02",
+        "sourceTradeId": "ATL-1979-0135",
+        "sourceTeam": "atlanta-hawks",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -159416,7 +159658,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T02:42:31.4176443Z",
-    "updatedAt": "2026-07-26T02:42:31.4176443Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "sourceReferences": [
       {
         "referenceType": "direct_player",
@@ -159425,6 +159667,24 @@
         "assetId": "phase10g-asset-63640287e2cb740decd8",
         "assetType": "player",
         "tradeDate": "1997-02-20",
+        "displayText": "Eddie Johnson"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-atl-1979-0134",
+        "sourceTradeId": "ATL-1979-0134",
+        "assetId": "atl-history-134-03",
+        "assetType": "draft_pick",
+        "tradeDate": "1979-10-10",
+        "displayText": "Eddie Johnson"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-atl-1979-0135",
+        "sourceTradeId": "ATL-1979-0135",
+        "assetId": "atl-history-135-02",
+        "assetType": "draft_pick",
+        "tradeDate": "1979-11-23",
         "displayText": "Eddie Johnson"
       }
     ]
@@ -168478,14 +168738,16 @@
       "nba-trade-cha-2025-0112",
       "nba-trade-cha-2025-0115",
       "nba-trade-cle-2012-0146",
-      "nba-trade-cle-2014-0150"
+      "nba-trade-cle-2014-0150",
+      "nba-trade-rn288-cha-2025-0114"
     ],
     "tradeSlugs": [
       "cha-2024-0106-vasa-mici-2024",
       "cha-2025-0112-jusuf-nurkic-2025",
       "cha-2025-0115-pat-connaughton-2025",
       "cleveland-cavaliers-trade-2012-07-25-0146",
-      "cleveland-cavaliers-trade-2014-02-20-0150"
+      "cleveland-cavaliers-trade-2014-02-20-0150",
+      "hornets-send-mark-williams-to-phoenix-2025-06-30"
     ],
     "relationshipReferences": [
       {
@@ -168562,6 +168824,20 @@
         "packageId": "cleveland-cavaliers-phase-8h-CLE-2014-0150",
         "sourceTeam": "cleveland-cavaliers",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2025-0114:nba-trade-rn288-cha-2025-0114-1:nba-player-vasa-micic-41f445ca1c",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2025-0114",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0114",
+        "tradeSlug": "hornets-send-mark-williams-to-phoenix-2025-06-30",
+        "assetId": "nba-trade-rn288-cha-2025-0114-1",
+        "assetReference": "nba-trade-rn288-cha-2025-0114-1",
+        "sourceAssetId": "nba-trade-rn288-cha-2025-0114-1",
+        "sourceTradeId": "CHA-2025-0114",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -168572,7 +168848,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T02:42:31.4176443Z",
-    "updatedAt": "2026-07-26T02:42:31.4176443Z"
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0114",
+        "sourceTradeId": "CHA-2025-0114",
+        "assetId": "nba-trade-rn288-cha-2025-0114-1",
+        "assetType": "player",
+        "tradeDate": "2025-06-30",
+        "displayText": "Vasa Micić"
+      }
+    ]
   },
   {
     "id": "nba-player-vernon-carey-jr-55ae7b444a",
@@ -178411,12 +178698,14 @@
     "tradeIds": [
       "nba-trade-chi-1986-0099",
       "nba-trade-den-1979-0069",
-      "nba-trade-nyk-1987-0102"
+      "nba-trade-nyk-1987-0102",
+      "nba-trade-atl-1979-0134"
     ],
     "tradeSlugs": [
       "chicago-bulls-trade-1986-10-30-0099",
       "denver-nuggets-trade-1979-11-20-0069",
-      "new-york-knicks-trade-1987-10-15-0102"
+      "new-york-knicks-trade-1987-10-15-0102",
+      "ron-lee-hawks-jazz-trade-1979"
     ],
     "relationshipReferences": [
       {
@@ -178481,6 +178770,20 @@
         "sourceTeam": "new-york-knicks",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1979-0134:atl-history-134-02:nba-player-jawann-oldham",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "eventual-draft-selection",
+        "tradeId": "nba-trade-atl-1979-0134",
+        "canonicalTradeId": "nba-trade-atl-1979-0134",
+        "tradeSlug": "ron-lee-hawks-jazz-trade-1979",
+        "assetId": "atl-history-134-02",
+        "assetReference": "atl-history-134-02",
+        "sourceAssetId": "atl-history-134-02",
+        "sourceTradeId": "ATL-1979-0134",
+        "sourceTeam": "utah-jazz",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -178491,7 +178794,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T08:28:17.3181475Z",
-    "updatedAt": "2026-07-26T08:28:17.3181475Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "sourceReferences": [
       {
         "referenceType": "direct_player",
@@ -178509,6 +178812,15 @@
         "assetId": "phase22h-r3-asset-b0cebc06a7152fa86008",
         "assetType": "player",
         "tradeDate": "1987-10-15",
+        "displayText": "Jawann Oldham"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-atl-1979-0134",
+        "sourceTradeId": "ATL-1979-0134",
+        "assetId": "atl-history-134-02",
+        "assetType": "draft_pick",
+        "tradeDate": "1979-10-10",
         "displayText": "Jawann Oldham"
       }
     ]
@@ -183822,11 +184134,13 @@
     ],
     "tradeIds": [
       "nba-trade-cha-2020-0092",
-      "nba-trade-chi-2026-0214"
+      "nba-trade-chi-2026-0214",
+      "nba-trade-rn288-cha-2025-0110"
     ],
     "tradeSlugs": [
       "cha-2020-0092-rights-to-nick-richards-2020",
-      "chicago-bulls-trade-2026-02-05-0214"
+      "chicago-bulls-trade-2026-02-05-0214",
+      "hornets-trade-nick-richards-to-the-suns-2025-01-15"
     ],
     "relationshipReferences": [
       {
@@ -183859,6 +184173,20 @@
         "sourceTeam": "new-orleans-pelicans",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2025-0110:nba-trade-rn288-cha-2025-0110-5:nba-player-nick-richards",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2025-0110",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "tradeSlug": "hornets-trade-nick-richards-to-the-suns-2025-01-15",
+        "assetId": "nba-trade-rn288-cha-2025-0110-5",
+        "assetReference": "nba-trade-rn288-cha-2025-0110-5",
+        "sourceAssetId": "nba-trade-rn288-cha-2025-0110-5",
+        "sourceTradeId": "CHA-2025-0110",
+        "sourceTeam": "phoenix-suns",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -183869,7 +184197,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T08:28:17.3181475Z",
-    "updatedAt": "2026-07-30T20:08:21.458Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "sourceReferences": [
       {
         "referenceType": "draft_rights",
@@ -183879,6 +184207,15 @@
         "assetType": "draft_rights",
         "sourceTeam": "new-orleans-pelicans",
         "privateOnly": true
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "sourceTradeId": "CHA-2025-0110",
+        "assetId": "nba-trade-rn288-cha-2025-0110-5",
+        "assetType": "player",
+        "tradeDate": "2025-01-15",
+        "displayText": "Nick Richards"
       }
     ]
   },
@@ -184886,11 +185223,13 @@
     ],
     "tradeIds": [
       "nba-trade-chi-2026-0214",
-      "nba-trade-nyk-2022-0197"
+      "nba-trade-nyk-2022-0197",
+      "nba-trade-rn288-cha-2026-0116"
     ],
     "tradeSlugs": [
       "chicago-bulls-trade-2026-02-05-0214",
-      "new-york-knicks-trade-2022-06-23-0197"
+      "new-york-knicks-trade-2022-06-23-0197",
+      "hornets-acquire-ousmane-dieng-and-a-second-round-pick-2026-02-04"
     ],
     "relationshipReferences": [
       {
@@ -184923,6 +185262,20 @@
         "sourceTeam": "new-york-knicks",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2026-0116:nba-trade-rn288-cha-2026-0116-1:nba-player-ousmane-dieng",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2026-0116",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0116",
+        "tradeSlug": "hornets-acquire-ousmane-dieng-and-a-second-round-pick-2026-02-04",
+        "assetId": "nba-trade-rn288-cha-2026-0116-1",
+        "assetReference": "nba-trade-rn288-cha-2026-0116-1",
+        "sourceAssetId": "nba-trade-rn288-cha-2026-0116-1",
+        "sourceTradeId": "CHA-2026-0116",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -184933,7 +185286,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T08:28:17.3181475Z",
-    "updatedAt": "2026-07-26T08:28:17.3181475Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "sourceReferences": [
       {
         "referenceType": "draft_rights",
@@ -184943,6 +185296,15 @@
         "assetType": "draft_rights",
         "tradeDate": "2022-06-23",
         "displayText": "rights to Ousmane Dieng"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0116",
+        "sourceTradeId": "CHA-2026-0116",
+        "assetId": "nba-trade-rn288-cha-2026-0116-1",
+        "assetType": "player",
+        "tradeDate": "2026-02-04",
+        "displayText": "Ousmane Dieng"
       }
     ]
   },
@@ -188107,15 +188469,18 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "draft_rights"
+      "draft_rights",
+      "draft_outcome"
     ],
     "tradeIds": [
       "nba-trade-chi-2026-0218",
-      "nba-trade-dal-2026-0153"
+      "nba-trade-dal-2026-0153",
+      "nba-trade-rn288-cha-2025-0110"
     ],
     "tradeSlugs": [
       "chicago-bulls-trade-2026-06-24-0218",
-      "dallas-mavericks-trade-2026-06-24-0153"
+      "dallas-mavericks-trade-2026-06-24-0153",
+      "hornets-trade-nick-richards-to-the-suns-2025-01-15"
     ],
     "relationshipReferences": [
       {
@@ -188148,6 +188513,20 @@
         "sourceTeam": "dallas-mavericks",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2025-0110:nba-trade-rn288-cha-2025-0110-2:nba-player-vsevolod-ishchenko",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "eventual-draft-selection",
+        "tradeId": "nba-trade-rn288-cha-2025-0110",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "tradeSlug": "hornets-trade-nick-richards-to-the-suns-2025-01-15",
+        "assetId": "nba-trade-rn288-cha-2025-0110-2",
+        "assetReference": "nba-trade-rn288-cha-2025-0110-2",
+        "sourceAssetId": "nba-trade-rn288-cha-2025-0110-2",
+        "sourceTradeId": "CHA-2025-0110",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -188158,7 +188537,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T08:28:17.3181475Z",
-    "updatedAt": "2026-07-26T08:28:17.3181475Z"
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
+    "sourceReferences": [
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "sourceTradeId": "CHA-2025-0110",
+        "assetId": "nba-trade-rn288-cha-2025-0110-2",
+        "assetType": "draft_pick",
+        "tradeDate": "2025-01-15",
+        "displayText": "Vsevolod Ishchenko"
+      }
+    ]
   },
   {
     "id": "nba-player-wallace-bryant",
@@ -202731,13 +203121,16 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "draft_outcome"
+      "draft_outcome",
+      "draft_rights"
     ],
     "tradeIds": [
-      "nba-trade-cle-2022-0196"
+      "nba-trade-cle-2022-0196",
+      "nba-trade-rn288-cha-2025-0114"
     ],
     "tradeSlugs": [
-      "cleveland-cavaliers-trade-2022-09-03-0196"
+      "cleveland-cavaliers-trade-2022-09-03-0196",
+      "hornets-send-mark-williams-to-phoenix-2025-06-30"
     ],
     "relationshipReferences": [
       {
@@ -202754,6 +203147,20 @@
         "packageId": "cleveland-cavaliers-phase-8h-CLE-2022-0196",
         "sourceTeam": "cleveland-cavaliers",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2025-0114:nba-trade-rn288-cha-2025-0114-2:nba-player-liam-mcneeley",
+        "referenceType": "draft_rights",
+        "relationshipRole": "draft-rights-player",
+        "tradeId": "nba-trade-rn288-cha-2025-0114",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0114",
+        "tradeSlug": "hornets-send-mark-williams-to-phoenix-2025-06-30",
+        "assetId": "nba-trade-rn288-cha-2025-0114-2",
+        "assetReference": "nba-trade-rn288-cha-2025-0114-2",
+        "sourceAssetId": "nba-trade-rn288-cha-2025-0114-2",
+        "sourceTradeId": "CHA-2025-0114",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -202764,7 +203171,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T23:00:00.000Z",
-    "updatedAt": "2026-07-26T23:00:00.000Z"
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
+    "sourceReferences": [
+      {
+        "referenceType": "draft_rights",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0114",
+        "sourceTradeId": "CHA-2025-0114",
+        "assetId": "nba-trade-rn288-cha-2025-0114-2",
+        "assetType": "draft_rights",
+        "tradeDate": "2025-06-30",
+        "displayText": "Liam McNeeley"
+      }
+    ]
   },
   {
     "id": "nba-player-linton-townes",
@@ -260098,15 +260516,18 @@
     "aliases": [],
     "referenceTypes": [
       "draft_outcome",
-      "draft_rights"
+      "draft_rights",
+      "direct_player"
     ],
     "tradeIds": [
       "nba-trade-cha-2018-0087",
-      "nba-trade-det-2018-0228"
+      "nba-trade-det-2018-0228",
+      "nba-trade-rn288-cha-2026-0125"
     ],
     "tradeSlugs": [
       "cha-2018-0087-rights-to-miles-bridges-2018",
-      "detroit-pistons-trade-43129-0228"
+      "detroit-pistons-trade-43129-0228",
+      "hornets-trade-miles-bridges-for-allen-o-neale-and-a-first-2026-07-13"
     ],
     "relationshipReferences": [
       {
@@ -260156,6 +260577,20 @@
         "sourceTeam": "los-angeles-clippers",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2026-0125:nba-trade-rn288-cha-2026-0125-4:nba-player-miles-bridges-2a4f649870",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2026-0125",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0125",
+        "tradeSlug": "hornets-trade-miles-bridges-for-allen-o-neale-and-a-first-2026-07-13",
+        "assetId": "nba-trade-rn288-cha-2026-0125-4",
+        "assetReference": "nba-trade-rn288-cha-2026-0125-4",
+        "sourceAssetId": "nba-trade-rn288-cha-2026-0125-4",
+        "sourceTradeId": "CHA-2026-0125",
+        "sourceTeam": "phoenix-suns",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -260166,7 +260601,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-27T18:00:00.000Z",
-    "updatedAt": "2026-07-27T18:00:00.000Z",
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
     "sourceReferences": [
       {
         "referenceType": "draft_outcome",
@@ -260185,6 +260620,15 @@
         "assetType": "draft_rights",
         "tradeDate": "2018-06-21",
         "displayText": "rights to Miles Bridges"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0125",
+        "sourceTradeId": "CHA-2026-0125",
+        "assetId": "nba-trade-rn288-cha-2026-0125-4",
+        "assetType": "player",
+        "tradeDate": "2026-07-13",
+        "displayText": "Miles Bridges"
       }
     ]
   },
@@ -262264,10 +262708,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-det-1980-0113"
+      "nba-trade-det-1980-0113",
+      "nba-trade-atl-1979-0134"
     ],
     "tradeSlugs": [
-      "detroit-pistons-trade-29244-0113"
+      "detroit-pistons-trade-29244-0113",
+      "ron-lee-hawks-jazz-trade-1979"
     ],
     "relationshipReferences": [
       {
@@ -262285,6 +262731,20 @@
         "sourceTeam": "detroit-pistons",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "ATL-1979-0134:atl-history-134-01:nba-player-ron-lee-66107c8061",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1979-0134",
+        "canonicalTradeId": "nba-trade-atl-1979-0134",
+        "tradeSlug": "ron-lee-hawks-jazz-trade-1979",
+        "assetId": "atl-history-134-01",
+        "assetReference": "atl-history-134-01",
+        "sourceAssetId": "atl-history-134-01",
+        "sourceTradeId": "ATL-1979-0134",
+        "sourceTeam": "atlanta-hawks",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -262295,7 +262755,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-27T18:00:00.000Z",
-    "updatedAt": "2026-07-27T18:00:00.000Z"
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1979-0134",
+        "sourceTradeId": "ATL-1979-0134",
+        "assetId": "atl-history-134-01",
+        "assetType": "player",
+        "tradeDate": "1979-10-10",
+        "displayText": "Ron Lee"
+      }
+    ]
   },
   {
     "id": "nba-player-ron-moore-60302a950a",
@@ -311831,11 +312302,13 @@
     ],
     "tradeIds": [
       "nba-trade-mem-2019-0089",
-      "nba-trade-mem-2021-0100"
+      "nba-trade-mem-2021-0100",
+      "nba-trade-rn288-cha-2026-0125"
     ],
     "tradeSlugs": [
       "memphis-grizzlies-trade-2019-07-06-0089",
-      "memphis-grizzlies-trade-2021-08-07-0100"
+      "memphis-grizzlies-trade-2021-08-07-0100",
+      "hornets-trade-miles-bridges-for-allen-o-neale-and-a-first-2026-07-13"
     ],
     "relationshipReferences": [
       {
@@ -311885,6 +312358,20 @@
         "sourceTeam": "milwaukee-bucks",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2026-0125:nba-trade-rn288-cha-2026-0125-1:nba-player-grayson-allen",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2026-0125",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0125",
+        "tradeSlug": "hornets-trade-miles-bridges-for-allen-o-neale-and-a-first-2026-07-13",
+        "assetId": "nba-trade-rn288-cha-2026-0125-1",
+        "assetReference": "nba-trade-rn288-cha-2026-0125-1",
+        "sourceAssetId": "nba-trade-rn288-cha-2026-0125-1",
+        "sourceTradeId": "CHA-2026-0125",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "sourceReferences": [
@@ -311905,6 +312392,15 @@
         "assetType": "player",
         "tradeDate": "2021-08-07",
         "displayText": "Grayson Allen"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2026-0125",
+        "sourceTradeId": "CHA-2026-0125",
+        "assetId": "nba-trade-rn288-cha-2026-0125-1",
+        "assetType": "player",
+        "tradeDate": "2026-07-13",
+        "displayText": "Grayson Allen"
       }
     ],
     "publishStatus": "private",
@@ -311915,7 +312411,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-29T06:45:00.000Z",
-    "updatedAt": "2026-07-29T21:53:43.000Z"
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
   },
   {
     "id": "nba-player-greg-ostertag",
@@ -322069,13 +322565,16 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "draft_outcome"
+      "draft_outcome",
+      "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-min-2017-0091"
+      "nba-trade-min-2017-0091",
+      "nba-trade-rn288-cha-2025-0110"
     ],
     "tradeSlugs": [
-      "minnesota-timberwolves-trade-2017-06-30-0091"
+      "minnesota-timberwolves-trade-2017-06-30-0091",
+      "hornets-trade-nick-richards-to-the-suns-2025-01-15"
     ],
     "relationshipReferences": [
       {
@@ -322093,6 +322592,20 @@
         "sourceTeam": "minnesota-timberwolves",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "CHA-2025-0110:nba-trade-rn288-cha-2025-0110-1:nba-player-josh-okogie-1d802568f5",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2025-0110",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "tradeSlug": "hornets-trade-nick-richards-to-the-suns-2025-01-15",
+        "assetId": "nba-trade-rn288-cha-2025-0110-1",
+        "assetReference": "nba-trade-rn288-cha-2025-0110-1",
+        "sourceAssetId": "nba-trade-rn288-cha-2025-0110-1",
+        "sourceTradeId": "CHA-2025-0110",
+        "sourceTeam": "charlotte-hornets",
+        "privateOnly": true
       }
     ],
     "sourceReferences": [
@@ -322104,6 +322617,15 @@
         "assetType": "draft_pick",
         "sourceTeam": "minnesota-timberwolves",
         "privateOnly": true
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "sourceTradeId": "CHA-2025-0110",
+        "assetId": "nba-trade-rn288-cha-2025-0110-1",
+        "assetType": "player",
+        "tradeDate": "2025-01-15",
+        "displayText": "Josh Okogie"
       }
     ],
     "publishStatus": "private",
@@ -322114,7 +322636,7 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-30T05:49:03.014Z",
-    "updatedAt": "2026-07-30T05:49:03.014Z"
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
   },
   {
     "id": "nba-player-keyonte-george-eebbd3f8dc",
@@ -337225,5 +337747,481 @@
     "identityEvidence": [
       "https://www.basketball-reference.com/teams/BRK/2025_transactions.html"
     ]
+  },
+  {
+    "id": "nba-player-alex-toohey",
+    "league": "nba",
+    "name": "Alex Toohey",
+    "normalizedName": "alex toohey",
+    "slug": "alex-toohey",
+    "aliases": [],
+    "identityStatus": "source-derived-accepted",
+    "externalIdentityStatus": "verified-nba-official-atl017",
+    "externalIds": {
+      "nba": "1642893"
+    },
+    "sourceReferences": [
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "sourceTradeId": "CHA-2025-0110",
+        "assetId": "nba-trade-rn288-cha-2025-0110-6",
+        "assetType": "draft_pick",
+        "tradeDate": "2025-01-15",
+        "displayText": "Alex Toohey"
+      }
+    ],
+    "referenceCount": 0,
+    "sourceTradeCount": 0,
+    "sourceTradeIds": [],
+    "canonicalTradeIds": [],
+    "referenceTypes": [
+      "draft_outcome"
+    ],
+    "teams": [
+      "atlanta-hawks",
+      "houston-rockets",
+      "phoenix-suns",
+      "brooklyn-nets",
+      "golden-state-warriors",
+      "los-angeles-lakers",
+      "minnesota-timberwolves"
+    ],
+    "draftReferences": [],
+    "pendingRelationshipCount": 0,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "automaticMerge": false,
+    "playerImportPerformed": false,
+    "privateOnly": true,
+    "tradeIds": [
+      "nba-trade-rn288-cha-2025-0110"
+    ],
+    "tradeSlugs": [
+      "hornets-trade-nick-richards-to-the-suns-2025-01-15"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "CHA-2025-0110:nba-trade-rn288-cha-2025-0110-6:nba-player-alex-toohey",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "eventual-draft-selection",
+        "tradeId": "nba-trade-rn288-cha-2025-0110",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0110",
+        "tradeSlug": "hornets-trade-nick-richards-to-the-suns-2025-01-15",
+        "assetId": "nba-trade-rn288-cha-2025-0110-6",
+        "assetReference": "nba-trade-rn288-cha-2025-0110-6",
+        "sourceAssetId": "nba-trade-rn288-cha-2025-0110-6",
+        "sourceTradeId": "CHA-2025-0110",
+        "sourceTeam": "phoenix-suns",
+        "privateOnly": true
+      }
+    ],
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
+  },
+  {
+    "id": "nba-player-mark-williams",
+    "playerId": "nba-player-mark-williams",
+    "name": "Mark Williams",
+    "displayName": "Mark Williams",
+    "fullName": "Mark Williams",
+    "playerName": "Mark Williams",
+    "normalizedName": "mark williams",
+    "slug": "mark-williams",
+    "league": "nba",
+    "aliases": [],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0114",
+        "sourceTradeId": "CHA-2025-0114",
+        "assetId": "nba-trade-rn288-cha-2025-0114-4",
+        "assetType": "player",
+        "tradeDate": "2025-06-30",
+        "displayText": "Mark Williams"
+      }
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "CHA-2025-0114:nba-trade-rn288-cha-2025-0114-4:nba-player-mark-williams",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-rn288-cha-2025-0114",
+        "canonicalTradeId": "nba-trade-rn288-cha-2025-0114",
+        "tradeSlug": "hornets-send-mark-williams-to-phoenix-2025-06-30",
+        "assetId": "nba-trade-rn288-cha-2025-0114-4",
+        "assetReference": "nba-trade-rn288-cha-2025-0114-4",
+        "sourceAssetId": "nba-trade-rn288-cha-2025-0114-4",
+        "sourceTradeId": "CHA-2025-0114",
+        "sourceTeam": "phoenix-suns",
+        "privateOnly": true
+      }
+    ],
+    "tradeIds": [
+      "nba-trade-rn288-cha-2025-0114"
+    ],
+    "tradeSlugs": [
+      "hornets-send-mark-williams-to-phoenix-2025-06-30"
+    ],
+    "identityEvidence": [
+      "https://www.nba.com/suns/news/phoenix-suns-acquire-center-mark-williams",
+      "https://www.basketball-reference.com/players/w/willima07.html"
+    ],
+    "privateOnly": true,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "publicationReady": false,
+    "indexEligible": false,
+    "adEligible": false,
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
+  },
+  {
+    "id": "nba-player-jack-givens",
+    "league": "nba",
+    "name": "Jack Givens",
+    "normalizedName": "jack givens",
+    "slug": "jack-givens",
+    "aliases": [],
+    "identityStatus": "source-derived-accepted",
+    "externalIdentityStatus": "verified-basketball-reference-atl015",
+    "externalIds": {
+      "basketballReference": "givenja01"
+    },
+    "sourceReferences": [
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-atl-1977-0128",
+        "sourceTradeId": "ATL-1977-0128",
+        "assetId": "atl-history-128-02",
+        "assetType": "draft_pick",
+        "tradeDate": "1977-10-13",
+        "displayText": "Jack Givens"
+      }
+    ],
+    "referenceCount": 0,
+    "sourceTradeCount": 0,
+    "sourceTradeIds": [],
+    "canonicalTradeIds": [],
+    "referenceTypes": [
+      "draft_outcome"
+    ],
+    "teams": [
+      "atlanta-hawks",
+      "utah-jazz"
+    ],
+    "draftReferences": [],
+    "pendingRelationshipCount": 0,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "automaticMerge": false,
+    "playerImportPerformed": false,
+    "privateOnly": true,
+    "tradeIds": [
+      "nba-trade-atl-1977-0128"
+    ],
+    "tradeSlugs": [
+      "joe-meriweather-hawks-jazz-trade-1977"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "ATL-1977-0128:atl-history-128-02:nba-player-jack-givens",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "eventual-draft-selection",
+        "tradeId": "nba-trade-atl-1977-0128",
+        "canonicalTradeId": "nba-trade-atl-1977-0128",
+        "tradeSlug": "joe-meriweather-hawks-jazz-trade-1977",
+        "assetId": "atl-history-128-02",
+        "assetReference": "atl-history-128-02",
+        "sourceAssetId": "atl-history-128-02",
+        "sourceTradeId": "ATL-1977-0128",
+        "sourceTeam": "atlanta-hawks",
+        "privateOnly": true
+      }
+    ],
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
+  },
+  {
+    "id": "nba-player-johnny-mccarthy",
+    "league": "nba",
+    "name": "Johnny McCarthy",
+    "normalizedName": "johnny mccarthy",
+    "slug": "johnny-mccarthy",
+    "aliases": [
+      "John McCarthy"
+    ],
+    "identityStatus": "source-derived-accepted",
+    "externalIdentityStatus": "verified-historical-source-atl021",
+    "externalIds": {
+      "basketballReference": "mccarjo01"
+    },
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "sourceTradeId": "ATL-1959-0051",
+        "assetId": "atl-history-51-01",
+        "assetType": "player",
+        "tradeDate": "1959-08-22",
+        "displayText": "Johnny McCarthy"
+      }
+    ],
+    "referenceCount": 0,
+    "sourceTradeCount": 0,
+    "sourceTradeIds": [],
+    "canonicalTradeIds": [],
+    "tradeIds": [
+      "nba-trade-atl-1959-0051"
+    ],
+    "tradeSlugs": [
+      "johnny-mccarthy-hawks-royals-trade-1959"
+    ],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "teams": [
+      "atlanta-hawks",
+      "sacramento-kings"
+    ],
+    "draftReferences": [],
+    "pendingRelationshipCount": 0,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "automaticMerge": false,
+    "playerImportPerformed": false,
+    "privateOnly": true,
+    "relationshipReferences": [
+      {
+        "relationshipId": "ATL-1959-0051:atl-history-51-01:nba-player-johnny-mccarthy",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1959-0051",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "tradeSlug": "johnny-mccarthy-hawks-royals-trade-1959",
+        "assetId": "atl-history-51-01",
+        "assetReference": "atl-history-51-01",
+        "sourceAssetId": "atl-history-51-01",
+        "sourceTradeId": "ATL-1959-0051",
+        "sourceTeam": "atlanta-hawks",
+        "privateOnly": true
+      }
+    ],
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
+  },
+  {
+    "id": "nba-player-win-wilfong",
+    "league": "nba",
+    "name": "Win Wilfong",
+    "normalizedName": "win wilfong",
+    "slug": "win-wilfong",
+    "aliases": [],
+    "identityStatus": "source-derived-accepted",
+    "externalIdentityStatus": "verified-historical-source-atl021",
+    "externalIds": {
+      "basketballReference": "wilfowi01"
+    },
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "sourceTradeId": "ATL-1959-0051",
+        "assetId": "atl-history-51-02",
+        "assetType": "player",
+        "tradeDate": "1959-08-22",
+        "displayText": "Win Wilfong"
+      }
+    ],
+    "referenceCount": 0,
+    "sourceTradeCount": 0,
+    "sourceTradeIds": [],
+    "canonicalTradeIds": [],
+    "tradeIds": [
+      "nba-trade-atl-1959-0051"
+    ],
+    "tradeSlugs": [
+      "johnny-mccarthy-hawks-royals-trade-1959"
+    ],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "teams": [
+      "atlanta-hawks",
+      "sacramento-kings"
+    ],
+    "draftReferences": [],
+    "pendingRelationshipCount": 0,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "automaticMerge": false,
+    "playerImportPerformed": false,
+    "privateOnly": true,
+    "relationshipReferences": [
+      {
+        "relationshipId": "ATL-1959-0051:atl-history-51-02:nba-player-win-wilfong",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1959-0051",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "tradeSlug": "johnny-mccarthy-hawks-royals-trade-1959",
+        "assetId": "atl-history-51-02",
+        "assetReference": "atl-history-51-02",
+        "sourceAssetId": "atl-history-51-02",
+        "sourceTradeId": "ATL-1959-0051",
+        "sourceTeam": "sacramento-kings",
+        "privateOnly": true
+      }
+    ],
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
+  },
+  {
+    "id": "nba-player-tom-hemans",
+    "league": "nba",
+    "name": "Tom Hemans",
+    "normalizedName": "tom hemans",
+    "slug": "tom-hemans",
+    "aliases": [],
+    "identityStatus": "source-derived-accepted",
+    "externalIdentityStatus": "verified-historical-source-atl021",
+    "externalIds": {},
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "sourceTradeId": "ATL-1959-0051",
+        "assetId": "atl-history-51-03",
+        "assetType": "player",
+        "tradeDate": "1959-08-22",
+        "displayText": "Tom Hemans"
+      }
+    ],
+    "referenceCount": 0,
+    "sourceTradeCount": 0,
+    "sourceTradeIds": [],
+    "canonicalTradeIds": [],
+    "tradeIds": [
+      "nba-trade-atl-1959-0051"
+    ],
+    "tradeSlugs": [
+      "johnny-mccarthy-hawks-royals-trade-1959"
+    ],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "teams": [
+      "atlanta-hawks",
+      "sacramento-kings"
+    ],
+    "draftReferences": [],
+    "pendingRelationshipCount": 0,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "automaticMerge": false,
+    "playerImportPerformed": false,
+    "privateOnly": true,
+    "identityEvidenceUrl": "https://www.nasljerseys.com/EBA/Players/H/Hemans.Tom.htm",
+    "relationshipReferences": [
+      {
+        "relationshipId": "ATL-1959-0051:atl-history-51-03:nba-player-tom-hemans",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1959-0051",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "tradeSlug": "johnny-mccarthy-hawks-royals-trade-1959",
+        "assetId": "atl-history-51-03",
+        "assetReference": "atl-history-51-03",
+        "sourceAssetId": "atl-history-51-03",
+        "sourceTradeId": "ATL-1959-0051",
+        "sourceTeam": "sacramento-kings",
+        "privateOnly": true
+      }
+    ],
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
+  },
+  {
+    "id": "nba-player-whitey-bell",
+    "league": "nba",
+    "name": "Whitey Bell",
+    "normalizedName": "whitey bell",
+    "slug": "whitey-bell",
+    "aliases": [
+      "William Bell",
+      "William Hoyet Bell"
+    ],
+    "identityStatus": "source-derived-accepted",
+    "externalIdentityStatus": "verified-historical-source-atl021",
+    "externalIds": {
+      "basketballReference": "bellwh01"
+    },
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "sourceTradeId": "ATL-1959-0051",
+        "assetId": "atl-history-51-04",
+        "assetType": "player",
+        "tradeDate": "1959-08-22",
+        "displayText": "Whitey Bell"
+      }
+    ],
+    "referenceCount": 0,
+    "sourceTradeCount": 0,
+    "sourceTradeIds": [],
+    "canonicalTradeIds": [],
+    "tradeIds": [
+      "nba-trade-atl-1959-0051"
+    ],
+    "tradeSlugs": [
+      "johnny-mccarthy-hawks-royals-trade-1959"
+    ],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "teams": [
+      "atlanta-hawks",
+      "sacramento-kings"
+    ],
+    "draftReferences": [],
+    "pendingRelationshipCount": 0,
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "automaticMerge": false,
+    "playerImportPerformed": false,
+    "privateOnly": true,
+    "relationshipReferences": [
+      {
+        "relationshipId": "ATL-1959-0051:atl-history-51-04:nba-player-whitey-bell",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-atl-1959-0051",
+        "canonicalTradeId": "nba-trade-atl-1959-0051",
+        "tradeSlug": "johnny-mccarthy-hawks-royals-trade-1959",
+        "assetId": "atl-history-51-04",
+        "assetReference": "atl-history-51-04",
+        "sourceAssetId": "atl-history-51-04",
+        "sourceTradeId": "ATL-1959-0051",
+        "sourceTeam": "sacramento-kings",
+        "privateOnly": true
+      }
+    ],
+    "updatedAt": "2026-12-11T05:55:24.589062+00:00"
   }
 ]
