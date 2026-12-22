@@ -8441,13 +8441,15 @@
     "identityStatus": "source-derived-accepted",
     "externalIdentityStatus": "unverified",
     "externalIds": {},
-    "referenceCount": 1,
-    "sourceTradeCount": 1,
+    "referenceCount": 2,
+    "sourceTradeCount": 2,
     "sourceTradeIds": [
-      "WAS-2023-0016"
+      "WAS-2023-0016",
+      "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA"
     ],
     "canonicalTradeIds": [
-      "nba-trade-20230123-7ee8d6d15384"
+      "nba-trade-20230123-7ee8d6d15384",
+      "nba-trade-20261216-gordon-hachimura-den-lac"
     ],
     "referenceTypes": [
       "direct_player"
@@ -8478,6 +8480,15 @@
         "possibleFromTeams": [],
         "possibleToTeams": [],
         "overall": null
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "assetId": "live-20261216-01",
+        "assetType": "player",
+        "tradeDate": "2026-12-16",
+        "displayText": "Rui Hachimura"
       }
     ],
     "aliasDecision": null,
@@ -8489,7 +8500,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-23T14:14:31.192Z",
-    "updatedAt": "2026-07-23T14:14:31.192Z",
+    "updatedAt": "2026-12-22T06:07:50Z",
     "importMetadata": {
       "phase": "2M",
       "batchId": "wizards-pilot-001",
@@ -8499,7 +8510,29 @@
       "sourceCheckpoint": "50a5bff998b3141940ae3ee3a64c8d4be3cd8bc1",
       "identityPolicy": "exact-source-derived-with-approved-aliases",
       "visibilityPolicy": "private-noindex-ad-free"
-    }
+    },
+    "tradeIds": [
+      "nba-trade-20261216-gordon-hachimura-den-lac"
+    ],
+    "tradeSlugs": [
+      "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA:live-20261216-01",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "tradeSlug": "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16",
+        "assetId": "live-20261216-01",
+        "assetReference": "live-20261216-01",
+        "sourceAssetId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA-01",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "sourceTeam": "denver-nuggets",
+        "privateOnly": true
+      }
+    ]
   },
   {
     "id": "nba-player-ryan-rollins-09d387f61f",
@@ -107473,15 +107506,17 @@
     "identityStatus": "source-derived-accepted",
     "externalIdentityStatus": "unverified",
     "externalIds": {},
-    "referenceCount": 2,
-    "sourceTradeCount": 2,
+    "referenceCount": 3,
+    "sourceTradeCount": 3,
     "sourceTradeIds": [
       "BOS-2021-0194",
-      "BOS-2021-0196"
+      "BOS-2021-0196",
+      "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA"
     ],
     "canonicalTradeIds": [
       "nba-trade-20210807-36f74eaa3331",
-      "nba-trade-20210915-b30a15b51b49"
+      "nba-trade-20210915-b30a15b51b49",
+      "nba-trade-20261216-gordon-hachimura-den-lac"
     ],
     "referenceTypes": [
       "direct_player"
@@ -107564,6 +107599,15 @@
         "assetType": "player",
         "sourceTeam": "minnesota-timberwolves",
         "privateOnly": true
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "assetId": "live-20261216-03",
+        "assetType": "player",
+        "tradeDate": "2026-12-16",
+        "displayText": "Kris Dunn"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -107581,7 +107625,7 @@
     "automaticMerge": false,
     "playerImportPerformed": true,
     "createdAt": "2026-07-24T22:08:32.6944244Z",
-    "updatedAt": "2026-07-30T05:49:03.014Z",
+    "updatedAt": "2026-12-22T06:07:50Z",
     "importMetadata": {
       "phase": "4H",
       "batchId": "boston-celtics-phase-4h-private-import",
@@ -107595,12 +107639,14 @@
     "tradeIds": [
       "nba-trade-20210915-b30a15b51b49",
       "nba-trade-chi-2017-0184",
-      "nba-trade-lac-2024-0191"
+      "nba-trade-lac-2024-0191",
+      "nba-trade-20261216-gordon-hachimura-den-lac"
     ],
     "tradeSlugs": [
       "boston-celtics-2021-09-15-b30a15b51b49",
       "chicago-bulls-trade-2017-06-22-0184",
-      "los-angeles-clippers-trade-2024-07-18-0191"
+      "los-angeles-clippers-trade-2024-07-18-0191",
+      "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16"
     ],
     "relationshipReferences": [
       {
@@ -107664,6 +107710,20 @@
         "packageId": "minnesota-timberwolves-phase-20h-MINNBA-2017-0090",
         "sourceTeam": "minnesota-timberwolves",
         "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA:live-20261216-03",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "tradeSlug": "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16",
+        "assetId": "live-20261216-03",
+        "assetReference": "live-20261216-03",
+        "sourceAssetId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA-03",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "sourceTeam": "denver-nuggets",
         "privateOnly": true
       }
     ],
@@ -175249,10 +175309,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-chi-2021-0201"
+      "nba-trade-chi-2021-0201",
+      "nba-trade-20261216-gordon-hachimura-den-lac"
     ],
     "tradeSlugs": [
-      "chicago-bulls-trade-2021-08-28-0201"
+      "chicago-bulls-trade-2021-08-28-0201",
+      "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16"
     ],
     "relationshipReferences": [
       {
@@ -175269,6 +175331,20 @@
         "packageId": "chicago-bulls-phase-7h-CHI-2021-0201",
         "sourceTeam": "chicago-bulls",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA:live-20261216-02",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "tradeSlug": "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16",
+        "assetId": "live-20261216-02",
+        "assetReference": "live-20261216-02",
+        "sourceAssetId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA-02",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "sourceTeam": "denver-nuggets",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -175279,7 +175355,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T08:28:17.3181475Z",
-    "updatedAt": "2026-07-26T08:28:17.3181475Z"
+    "updatedAt": "2026-12-22T06:07:50Z",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "assetId": "live-20261216-02",
+        "assetType": "player",
+        "tradeDate": "2026-12-16",
+        "displayText": "Derrick Jones Jr."
+      }
+    ]
   },
   {
     "id": "nba-player-derrick-rose",
@@ -229106,10 +229193,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-den-2021-0216"
+      "nba-trade-den-2021-0216",
+      "nba-trade-20261216-gordon-hachimura-den-lac"
     ],
     "tradeSlugs": [
-      "denver-nuggets-trade-2021-03-25-0216"
+      "denver-nuggets-trade-2021-03-25-0216",
+      "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16"
     ],
     "relationshipReferences": [
       {
@@ -229127,6 +229216,20 @@
         "sourceTeam": "denver-nuggets",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA:live-20261216-04",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "tradeSlug": "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16",
+        "assetId": "live-20261216-04",
+        "assetReference": "live-20261216-04",
+        "sourceAssetId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA-04",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "sourceTeam": "los-angeles-clippers",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -229137,7 +229240,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-27T14:00:00.000Z",
-    "updatedAt": "2026-07-27T14:00:00.000Z"
+    "updatedAt": "2026-12-22T06:07:50Z",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "assetId": "live-20261216-04",
+        "assetType": "player",
+        "tradeDate": "2026-12-16",
+        "displayText": "Aaron Gordon"
+      }
+    ]
   },
   {
     "id": "nba-player-al-cueto-81cdf41744",
@@ -248523,13 +248637,16 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "draft_outcome"
+      "draft_outcome",
+      "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-den-2020-0211"
+      "nba-trade-den-2020-0211",
+      "nba-trade-20261216-gordon-hachimura-den-lac"
     ],
     "tradeSlugs": [
-      "denver-nuggets-trade-2020-02-05-0211"
+      "denver-nuggets-trade-2020-02-05-0211",
+      "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16"
     ],
     "relationshipReferences": [
       {
@@ -248547,6 +248664,20 @@
         "sourceTeam": "denver-nuggets",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA:live-20261216-05",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct-player",
+        "tradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "tradeSlug": "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16",
+        "assetId": "live-20261216-05",
+        "assetReference": "live-20261216-05",
+        "sourceAssetId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA-05",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "sourceTeam": "los-angeles-clippers",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -248557,7 +248688,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-27T14:00:00.000Z",
-    "updatedAt": "2026-07-27T14:00:00.000Z"
+    "updatedAt": "2026-12-22T06:07:50Z",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261216-gordon-hachimura-den-lac",
+        "sourceTradeId": "LIVE-NBA-2026-12-16-DEN-LAC-GORDON-HACHIMURA",
+        "assetId": "live-20261216-05",
+        "assetType": "player",
+        "tradeDate": "2026-12-16",
+        "displayText": "Zeke Nnaji"
+      }
+    ]
   },
   {
     "id": "nba-player-aaron-mckie-34c4628fcb",

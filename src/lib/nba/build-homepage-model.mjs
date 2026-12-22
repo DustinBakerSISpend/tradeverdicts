@@ -440,7 +440,7 @@ function playerNote(player, count) {
 }
 
 const FEATURED_TRADE_SLUG =
-  "trey-murphy-michael-porter-jr-nets-pelicans-trade-2026-12-10";
+  "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16";
 
 function chooseFeaturedTrade(items) {
   const selected = items.find(
@@ -453,10 +453,10 @@ function chooseFeaturedTrade(items) {
     );
   }
 
-  selected.title = "Trey Murphy III for Michael Porter Jr.: Nets–Pelicans Trade Grades";
+  selected.title = "Aaron Gordon for Rui Hachimura: Nuggets-Clippers Trade Grades";
   selected.featuredEyebrow = "Latest \u00b7 2026";
-  selected.featuredContext = "Brooklyn adds Murphy and Poole; New Orleans receives Porter, Mann and four draft picks.";
-  selected.featuredVerdictLabel = "Even Trade";
+  selected.featuredContext = "Denver added three rotation players and moved below the NBA's second spending apron. The Clippers landed the deal's best long-term asset.";
+  selected.featuredVerdictLabel = "Slight Clippers Edge";
   selected.sourceRecognized = true;
 
   return selected;
