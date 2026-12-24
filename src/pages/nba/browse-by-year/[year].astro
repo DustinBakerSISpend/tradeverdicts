@@ -1,4 +1,5 @@
 ---
+import { isActiveNbaTrade } from "../../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TeamLogo from "../../../components/TeamLogo.astro";
@@ -15,7 +16,7 @@ const clean = (value = "") => String(value ?? "").trim();
 export function getStaticPaths() {
   const years = [
     ...new Set(
-      trades
+      trades.filter(isActiveNbaTrade)
         .map((trade) =>
           String(trade?.tradeDate || trade?.date || "").trim().slice(0, 4),
         )
@@ -30,7 +31,7 @@ export function getStaticPaths() {
 
 const year = clean(Astro.params.year);
 
-const yearTrades = trades
+const yearTrades = trades.filter(isActiveNbaTrade)
   .filter((trade) => {
     const date = clean(trade?.tradeDate || trade?.date);
     return date.startsWith(`${year}-`) && clean(trade?.slug);

@@ -233,8 +233,41 @@ for (const model of built.models) {
     errors.push({ route, issue: "missing-built-html" });
     continue;
   }
-  const meta = metadata(fs.readFileSync(file, "utf8"));
+  const html = fs.readFileSync(file, "utf8");
+  const meta = metadata(html);
   const expectedUrl = site + route;
+  // Suppressed canonical records retain only their original redirect URL.
+  // Verify the forced hosting redirect and the static fallback rather than
+  // applying the ordinary article title/H1/self-canonical requirements.
+  const suppressed = model.routeType === "trade_detail" ? tradeById.get(model.entityId) : null;
+  if (suppressed?.archiveSuppressed === true) {
+    const target = tradeById.get(suppressed.supersededBy);
+    const targetRoute = target ? "/nba/trades/" + target.slug + "/" : "";
+    const targetFile = target ? path.join(dist, ...targetRoute.split("/").filter(Boolean), "index.html") : "";
+    if (!target || target.id === suppressed.id || target.archiveSuppressed ||
+        !modelByPath.has(targetRoute) || !fs.existsSync(targetFile)) {
+      errors.push({ route, issue: "suppressed-redirect-missing-active-target", targetRoute });
+    } else {
+      const refresh = [...html.matchAll(/<meta\b[^>]*>/giu)]
+        .map(match => attrs(match[0]))
+        .find(entry => String(entry["http-equiv"] ?? "").toLowerCase() === "refresh");
+      const redirectRules = fs.readFileSync(path.join(dist, "_redirects"), "utf8").split(/\r?\n/u)
+        .map(line => line.trim().split(/\s+/u)).filter(parts => parts[0] === route);
+      if (!refresh || refresh.content !== "0;url=" + targetRoute ||
+          meta.canonical !== site + targetRoute || !meta.robots.includes("noindex") ||
+          !meta.title || redirectRules.length !== 1 ||
+          redirectRules[0][1] !== targetRoute || redirectRules[0][2] !== "301!") {
+        errors.push({ route, issue: "suppressed-redirect-policy-drift", targetRoute, meta, refresh, redirectRules });
+      }
+      if (metadata(fs.readFileSync(targetFile, "utf8")).canonical !== site + targetRoute) {
+        errors.push({ route, issue: "suppressed-redirect-target-canonical-drift", targetRoute });
+      }
+    }
+    if (candidateTradeSlugs.includes(suppressed.slug) || sitemapText.includes("<loc>" + expectedUrl + "</loc>")) {
+      errors.push({ route, issue: "suppressed-redirect-indexed" });
+    }
+    continue;
+  }
   if (meta.canonical !== expectedUrl) {
     errors.push({ route, issue: "canonical-mismatch", canonical: meta.canonical, expected: expectedUrl });
   }
@@ -313,6 +346,7 @@ const result = {
     candidateTrades: candidateTradeSlugs.length,
     sourceLedBeefups: sourceLed.length,
     supersededTrades: supersededTrades.length,
+    suppressedRedirects: trades.filter(trade => trade.archiveSuppressed === true).length,
     sitemapFiles: sitemapNames.length,
   },
   candidatePolicy: {

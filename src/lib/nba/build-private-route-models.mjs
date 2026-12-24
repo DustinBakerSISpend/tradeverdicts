@@ -1,3 +1,4 @@
+import { isActiveNbaTrade } from "./archive-suppression.mjs";
 import { createHash } from "node:crypto";
 import { createNbaTeamRegistry } from "./team-registry.mjs";
 import { buildPrivateQueryIndex } from "./build-private-query-index.mjs";
@@ -61,12 +62,17 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
       teams,
     });
 
+  const activeTrades = trades.filter(isActiveNbaTrade);
+  const activeTradeIds = new Set(activeTrades.map((trade) => trade.id));
+  const activeTeamMemberships = activeTrades.reduce((sum, trade) => sum + trade.teams.length, 0);
+  const activePlayerMemberships = Object.values(queryIndex.indexes.tradeIdsByPlayer).reduce((sum, ids) => sum + ids.filter((id) => activeTradeIds.has(id)).length, 0);
   const careerTradeIdsByPlayer = new Map();
 
   for (const edge of [
     ...relationshipGraph.edges.playerTradeReference,
     ...(relationshipGraph.edges.supplementalPlayerTrade ?? []),
   ]) {
+    if (!activeTradeIds.has(edge.canonicalTradeId)) continue;
     if (
       edge.referenceType !== "direct_player" &&
       edge.referenceType !== "draft_rights"
@@ -107,9 +113,9 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
     routeType: "trade_index",
     path: "/nba/trades/",
     title: previewTitle("NBA Trades"),
-    description: `${trades.length} canonical NBA trade records.`,
+    description: `${activeTrades.length} canonical NBA trade records.`,
     entityId: null,
-    links: trades
+    links: activeTrades
       .slice()
       .sort((left, right) =>
         left.tradeDate.localeCompare(right.tradeDate) ||
@@ -231,7 +237,7 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
 
     const linkedTrades = tradeIds
       .map((tradeId) => tradeById.get(tradeId))
-      .filter(Boolean)
+      .filter((trade) => trade && isActiveNbaTrade(trade))
       .sort((left, right) =>
         left.tradeDate.localeCompare(right.tradeDate) ||
         left.sourceTradeId.localeCompare(right.sourceTradeId),
@@ -268,7 +274,7 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
     const tradeIds = queryIndex.indexes.tradeIdsByTeam[team.slug] ?? [];
     const linkedTrades = tradeIds
       .map((tradeId) => tradeById.get(tradeId))
-      .filter(Boolean)
+      .filter((trade) => trade && isActiveNbaTrade(trade))
       .sort((left, right) =>
         left.tradeDate.localeCompare(right.tradeDate) ||
         left.sourceTradeId.localeCompare(right.sourceTradeId),
@@ -423,17 +429,17 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
     teamDetailModels: representedTeams.length,
     internalLinks:
       3 +
-      trades.length +
+      activeTrades.length +
       players.length +
       representedTeams.length +
-      (2 * queryIndex.counts.teamTradeMemberships) +
-      (2 * queryIndex.counts.playerTradeMemberships),
+      queryIndex.counts.teamTradeMemberships + activeTeamMemberships +
+      queryIndex.counts.playerTradeMemberships + activePlayerMemberships,
     rootSectionLinks: 3,
-    indexToDetailLinks: trades.length + players.length + representedTeams.length,
+    indexToDetailLinks: activeTrades.length + players.length + representedTeams.length,
     tradeToTeamLinks: queryIndex.counts.teamTradeMemberships,
     tradeToPlayerLinks: queryIndex.counts.playerTradeMemberships,
-    playerToTradeLinks: queryIndex.counts.playerTradeMemberships,
-    teamToTradeLinks: queryIndex.counts.teamTradeMemberships,
+    playerToTradeLinks: activePlayerMemberships,
+    teamToTradeLinks: activeTeamMemberships,
     sharedPerspectiveTradeModels: queryIndex.counts.sharedPerspectiveTrades,
     privateRouteModels: counts.privateRouteModels,
     noindexRouteModels: counts.noindexRouteModels,

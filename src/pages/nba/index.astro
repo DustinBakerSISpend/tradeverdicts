@@ -1,4 +1,5 @@
 ---
+import { isActiveNbaTrade } from "../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
@@ -14,7 +15,7 @@ import {
 } from "../../lib/nba/build-homepage-model.mjs";
 
 const homepage = buildNbaHomepageModel({ trades, players, teams });
-const activeTrades = trades;
+const activeTrades = trades.filter(isActiveNbaTrade);
 const rawTradeBySlug = new Map(trades.map(trade => [trade.slug, trade]));
 const logoTradeSeason = (trade, teamSlug) => { const raw = rawTradeBySlug.get(trade?.slug); return raw?.teams?.includes(teamSlug) ? getTeamLogoSeason(raw) : undefined; };
 const hasFeaturedLogo = (trade, teamSlug) => Object.hasOwn(logoLaunchLedger.tradeRoutes, trade?.slug) && Boolean(resolveTeamLogo({ league: "nba", teamSlug, season: logoTradeSeason(trade, teamSlug) }));

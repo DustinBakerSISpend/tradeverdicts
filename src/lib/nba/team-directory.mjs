@@ -1,3 +1,4 @@
+import { isActiveNbaTrade } from "./archive-suppression.mjs";
 const GRADE_POINTS = Object.freeze({
   "A+": 12,
   A: 11,
@@ -798,7 +799,7 @@ function buildArchiveResult({
 }) {
   const sourceSlugs = lineage.getSourceSlugs(currentTeam.slug);
   const sourceSlugSet = new Set(sourceSlugs);
-  const archiveTrades = trades
+  const archiveTrades = trades.filter(isActiveNbaTrade)
     .filter((trade) =>
       (Array.isArray(trade?.teams) ? trade.teams : []).some((slug) =>
         sourceSlugSet.has(clean(slug)),
@@ -966,12 +967,12 @@ export function auditNbaTeamDirectoryOutcomes({ trades, teams }) {
     rowsByTrade.set(row.canonicalTradeId, rows);
   }
 
-  const canonicalTwoTeamTrades = trades.filter(
+  const canonicalTwoTeamTrades = trades.filter(isActiveNbaTrade).filter(
     (trade) =>
       Array.isArray(trade?.teams) &&
       trade.teams.length === 2,
   );
-  const canonicalMultiTeamTrades = trades.filter(
+  const canonicalMultiTeamTrades = trades.filter(isActiveNbaTrade).filter(
     (trade) =>
       Array.isArray(trade?.teams) &&
       trade.teams.length > 2,
@@ -1083,7 +1084,7 @@ export function auditNbaTeamDirectoryOutcomes({ trades, teams }) {
   );
 
   return {
-    canonicalTrades: trades.length,
+    canonicalTrades: trades.filter(isActiveNbaTrade).length,
     currentFranchises: directory.length,
     canonicalTwoTeamTrades: canonicalTwoTeamTrades.length,
     canonicalMultiTeamTrades: canonicalMultiTeamTrades.length,

@@ -1,4 +1,5 @@
 ---
+import { isActiveNbaTrade } from "../../../lib/nba/archive-suppression.mjs";
 import trades from "../../../data/nba/trades.json";
 import players from "../../../data/nba/players.json";
 import teams from "../../../data/nba/teams.json";
@@ -27,7 +28,7 @@ export function getStaticPaths() {
     return activeBySlug.has(slug) ? slug : activeBySlug.has(team.lineageTeam) ? team.lineageTeam : null;
   };
   const countsByTeam = new Map();
-  for (const trade of trades) {
+  for (const trade of trades.filter(isActiveNbaTrade)) {
     if (!trade.slug) continue;
     const participants = [...new Set((Array.isArray(trade.teams) ? trade.teams : []).map(normalizePartner).filter(Boolean))];
     for (const slug of participants) {

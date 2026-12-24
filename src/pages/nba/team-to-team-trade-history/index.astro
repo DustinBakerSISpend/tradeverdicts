@@ -1,4 +1,5 @@
 ---
+import { isActiveNbaTrade } from "../../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TeamLogo from "../../../components/TeamLogo.astro";
@@ -107,7 +108,7 @@ const normalizeToCurrentFranchise = (slug) => {
 
 const pairsByKey = new Map();
 
-for (const trade of trades) {
+for (const trade of trades.filter(isActiveNbaTrade)) {
   const normalizedTeams = unique(
     (Array.isArray(trade?.teams) ? trade.teams : [])
       .map(normalizeToCurrentFranchise),

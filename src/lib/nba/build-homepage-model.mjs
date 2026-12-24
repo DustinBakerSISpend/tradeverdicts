@@ -1,3 +1,4 @@
+import { isActiveNbaTrade } from "./archive-suppression.mjs";
 import { buildPrivateRelationshipGraph } from "./build-private-relationship-graph.mjs";
 const GRADE_RANK = Object.freeze({
   "A+": 13,
@@ -476,7 +477,7 @@ export function buildNbaHomepageModel({ trades, players, teams }) {
     throw new TypeError("NBA homepage model requires trades, players, and teams arrays.");
   }
 
-  const canonicalTrades = trades.filter((trade) =>
+  const canonicalTrades = trades.filter(isActiveNbaTrade).filter((trade) =>
     clean(trade?.slug) &&
     clean(trade?.tradeDate || trade?.date) &&
     Array.isArray(trade?.teams) &&
@@ -573,7 +574,7 @@ export function buildNbaHomepageModel({ trades, players, teams }) {
   const randomTrade = stableRandomItem(homepageTrades);
 
   return {
-    canonicalTradeCount: trades.length,
+    canonicalTradeCount: canonicalTrades.length,
     canonicalPlayerCount: players.length,
     canonicalTeamCount: teams.length,
     currentTeamsTotal,
@@ -614,7 +615,7 @@ export function buildNbaAngleCollections({ trades, teams }) {
     );
   }
 
-  const items = trades
+  const items = trades.filter(isActiveNbaTrade)
     .filter((trade) =>
       clean(trade?.slug) &&
       clean(trade?.tradeDate || trade?.date) &&

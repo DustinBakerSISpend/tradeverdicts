@@ -1,13 +1,14 @@
 ---
+import { isActiveNbaTrade } from "../../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getNbaRoutePolicy, isNbaPublicFacing } from "../../../lib/nba/launch-controls.mjs";
 import { resolveTeamLogo, teamLogoRegistry, getTeamLogoSeason } from "../../../utils/teamLogos.mjs";
 import tradesData from "../../../data/nba/trades.json";
 
-const rows = Array.isArray(tradesData)
+const rows = (Array.isArray(tradesData)
   ? tradesData
-  : tradesData?.trades || [];
+  : tradesData?.trades || []).filter(isActiveNbaTrade);
 
 function clean(value = "") {
   return String(value ?? "").replace(/\s+/gu, " ").trim();
