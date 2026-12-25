@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import EditorialFeature from "../components/EditorialFeature.astro";
 import TeamLogo from "../components/TeamLogo.astro";
 import TeamLogoStrip from "../components/TeamLogoStrip.astro";
 import { resolveTeamLogo } from "../utils/teamLogos.mjs";
@@ -336,6 +337,8 @@ const angleLinks = [
           <em>Browse teams <b aria-hidden="true">→</b></em>
         </a>
       </section>
+
+      <EditorialFeature />
 
       <section class="content-grid">
         <div class="main-col">
