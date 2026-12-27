@@ -483,7 +483,7 @@ const formatDate = (value) => {
 };
 
 const formatConfidence = (value) =>
-  humanize(clean(value) || "Not specified");
+  humanize(clean(value) || "Not specified").replace(/\s*\(provisional\)\s*/gi, "").trim();
 
 const internalEditorialSentencePatterns = [
   /\bprivate\s*\/\s*noindex\b/iu,

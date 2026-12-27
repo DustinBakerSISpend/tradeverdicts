@@ -1,0 +1,13 @@
+---
+import trades from "../../../../data/mlb/trades.json";
+import players from "../../../../data/mlb/players.json";
+import teams from "../../../../data/mlb/teams.json";
+import PrivateMlbAnglePage from "../../../../lib/mlb/PrivateMlbAnglePage.astro";
+import {buildMlbHomepageModel} from "../../../../lib/mlb/build-homepage-model.mjs";
+const model=buildMlbHomepageModel({trades,players,teams});
+---
+<PrivateMlbAnglePage eyebrow="MLB TRADE VERDICTS"
+  title="Lopsided MLB Trade Wins"
+  description="The widest documented grade gaps between two MLB franchises."
+  criteria="Up to 100 completed, source-reviewed playing-return assessments with at least five grade steps of separation. Ranked by grade gap, then recency."
+  items={model.lopsidedWins}/>

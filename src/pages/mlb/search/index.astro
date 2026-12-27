@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import trades from '../../../data/mlb/trades.json';
+import '../../../lib/mlb/mlb-search.css';
+const count=trades.filter(t=>!t.duplicateOf&&!t.suppressed&&!t.suppressedFromArchive).length;
+---
+<BaseLayout title="Search MLB Trades | TradeVerdicts" description="Search MLB trade verdicts by player, team, year, month or exact date. Find the players involved, trade grades and results for historical baseball deals." navigationContext="mlb" indexEligible={false} adEligible={false} robots="noindex,nofollow">
+ <main id="mlbSearchPage" class="tv-mlb-search">
+   <section id="searchControls" class="search-hero">
+     <p class="search-eyebrow">TradeVerdicts Search</p>
+     <h1 id="searchHeading">Do It - Search Any Player, Team, Year, Month, or Date</h1>
+     <p id="searchIntro">Search MLB trade verdicts by player, franchise, season, month, exact trade date, or any combination.</p>
+     <form class="big-search" id="universalForm" action="/mlb/search/" method="get">
+       <label for="q">Universal Search</label>
+       <div><input id="q" name="q" type="search" placeholder="Type any player, team, year, month, or date..." maxlength="160" autocomplete="off" /><button type="submit">Search</button></div>
+     </form>
+   </section>
+   <section class="search-box">
+     <div class="section-head"><h2>Search by Specific Detail</h2><p>Use one field or combine several. Example: Yankees + 1977, or Rickey Henderson + June.</p></div>
+     <form id="detailForm" class="field-grid" action="/mlb/search/" method="get">
+       <label><span>Player</span><input id="player" name="player" type="search" placeholder="Type player name..." maxlength="100" autocomplete="off" /></label>
+       <label><span>Team</span><input id="team" name="team" type="search" placeholder="Type team name..." maxlength="100" autocomplete="off" /></label>
+       <label><span>Year</span><input id="year" name="year" type="number" placeholder="Type year..." min="1800" max="2100" step="1" /></label>
+       <label><span>Month</span><select id="month" name="month"><option value="">Any month</option>{['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i)=><option value={String(i+1)}>{m}</option>)}</select></label>
+       <label><span>Date</span><input id="date" name="date" type="date" min="1800-01-01" max="2100-12-31" /></label>
+       <label><span>Trade scope</span><select id="category" name="category"><option value="">All trades</option><option value="mlb-to-mlb">Current MLB franchises</option><option value="historical-major">Historic major-league clubs</option><option value="other-club">Other clubs</option></select></label>
+       <button type="submit">Search Trades</button>
+     </form>
+   </section>
+   <section id="resultsSection" class="results" hidden aria-busy="false" aria-labelledby="resultsTitle">
+     <div class="results-head">
+       <div><p class="search-eyebrow">Results</p><h2 id="resultsTitle" aria-live="polite" tabindex="-1">Loading trades...</h2><p id="resultQuery" hidden></p></div>
+       <div class="search-result-actions"><a href="#searchControls" id="modifySearch">Modify search</a><a href="/mlb/search/" id="clearSearch">Clear search</a></div>
+     </div>
+     <div id="resultsGrid" class="results-grid"></div>
+     <div id="emptyState" class="search-empty" hidden><h3>No trade verdicts matched that search.</h3><p>Try a broader player name, team name, year, or universal search term.</p></div>
+     <div id="errorState" class="search-empty" hidden><h3>Search couldn't load.</h3><p>Try again in a moment, or browse trades by team, player or year.</p><button id="retrySearch" type="button">Try Again</button></div>
+     <div id="moreRow" class="more-row" hidden><p id="resultShown" aria-live="polite"></p><button id="showMore" type="button">Show More Trades</button></div>
+   </section>
+   <section id="starterSection" class="search-starter">
+     <p class="search-eyebrow">Ready</p>
+     <h2>{count.toLocaleString()} MLB trade verdicts are searchable.</h2>
+     <p>Start with a player or team, then narrow by year, month, or exact date.</p>
+     <nav class="search-browse" aria-label="Browse the MLB database"><a href="/mlb/teams/">Browse Teams</a><a href="/mlb/players/">Browse Players</a><a href="/mlb/browse-by-year/">Browse by Year</a><a href="/mlb/team-to-team-trade-history/">Team-to-Team History</a><a href="/mlb/other-clubs/">Other Clubs</a></nav>
+   </section>
+   <noscript><p class="search-empty">JavaScript is needed to search trades. You can still browse the MLB team, player and year archives using the links above.</p></noscript>
+ </main>
+ <script>
+   import { mountSearch } from '../../../lib/mlb/search-client.mjs';
+   mountSearch();
+ </script>
+</BaseLayout>

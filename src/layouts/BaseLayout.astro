@@ -1,14 +1,19 @@
 ---
 import { ADS_SERVING_ENABLED } from "../config/ads.js";
+import { getMlbRoutePolicy } from "../lib/mlb/launch-controls.mjs";
 
 const {
   title = "TradeVerdicts",
   description = "",
-  indexEligible = true,
-  adEligible = false,
-  robots = "",
+  indexEligible: requestedIndexEligible = true,
+  adEligible: requestedAdEligible = false,
+  robots: requestedRobots = "",
   navigationContext = "nfl",
 } = Astro.props;
+const mlbPolicy = navigationContext === "mlb" ? getMlbRoutePolicy(Astro.url.pathname) : null;
+const indexEligible = mlbPolicy?.indexEligible ?? requestedIndexEligible;
+const adEligible = mlbPolicy?.adEligible ?? requestedAdEligible;
+const robots = mlbPolicy?.robots ?? requestedRobots;
 
 if (adEligible && !indexEligible) {
   throw new Error(
@@ -108,7 +113,8 @@ if (
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap"
     />
-      <!-- Google tag (gtag.js) -->
+      {(!isMlbNavigation || mlbPolicy?.publicFacing) && (<>
+<!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-67RG80E0VS"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -116,7 +122,7 @@ if (
       gtag('js', new Date());
 
       gtag('config', 'G-67RG80E0VS');
-    </script>
+    </script></>)}
     <meta property="og:site_name" content="TradeVerdicts" />
 <!-- TRADEVERDICTS_HOMEPAGE_SOCIAL_CARD_START -->
 {Astro.url.pathname === "/" && (
@@ -178,6 +184,7 @@ if (
         {navigationLinks.map((link) => (
           <a href={link.href}>{link.label}</a>
         ))}
+        <a class="master-search-link" href="/master-search/">Master Search</a>
       </nav>
     </header>
 
@@ -187,7 +194,8 @@ if (
       <div class="sitewide-footer-inner">
         <div class="sitewide-footer-copy">
           &copy; {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.
-          {indexEligible && !isMlbNavigation && <span> Team logos identify the subjects of editorial coverage; marks belong to their respective owners. No league or team affiliation. <a href="/terms/#team-logo-sources">Logo sources</a>.</span>}
+          {isMlbNavigation && <p class="mlb-source-credit">The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org/">www.retrosheet.org</a>.</p>}
+          {((indexEligible && !isMlbNavigation) || (isMlbNavigation && mlbPolicy?.publicFacing)) && <span> Team logos identify the subjects of editorial coverage; marks belong to their respective owners. No league or team affiliation. <a href="/terms/#team-logo-sources">Logo sources</a>.</span>}
         </div>
 
         <nav class="sitewide-footer-links" aria-label="Footer">
@@ -195,7 +203,7 @@ if (
           <a href="/contact/">Contact</a>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/terms/">Terms</a>
-          <a href="/methodology/">Methodology</a>
+          <a href={isMlbNavigation ? "/mlb/methodology/" : "/methodology/"}>Methodology</a>
         </nav>
       </div>
     </footer>
@@ -203,29 +211,30 @@ if (
 </html>
 
 <style is:global>
-  /* League-specific visual system: NFL blue; NBA burgundy/gold; MLB forest/emerald. */
+  /* MLB dark-forest theme. Neutral-black field, restrained forest surfaces and readable sage text.
+     Everything is scoped to the existing MLB navigation marker. NFL/NBA remain untouched. */
   body[data-league="mlb"] {
     color-scheme: dark;
-    --bg: #071810;
-    --panel: #112c20;
-    --panel-2: #0a2117;
-    --border: #315e48;
-    --text: #edfcf3;
-    --muted: #b3d1bf;
-    --accent: #86e9b0;
-    --gold: #b4f1c9;
-    --good: #66e4a0;
-    --warm-gold: #b9f2d0;
-    --warm-gold-bright: #d3fbe1;
-    --warm-gold-glow: rgba(117, 223, 155, 0.14);
-    background:radial-gradient(circle at 52% -9rem,rgba(36,132,76,.26),transparent 43rem),linear-gradient(180deg,#0b2619 0%,#071a12 58%,#05130e 100%);
+    --bg: #080c0b;
+    --panel: #131b17;
+    --panel-2: #0c1510;
+    --border: #2d4135;
+    --text: #edf3ef;
+    --muted: #aabdb0;
+    --accent: #92bfa0;
+    --gold: #aacdb3;
+    --good: #88d1a4;
+    --warm-gold: #b2cdb8;
+    --warm-gold-bright: #c8e2ce;
+    --warm-gold-glow: rgba(111, 153, 122, 0.12);
+    background: radial-gradient(circle at 52% -9rem, rgba(33,65,46,.18), transparent 43rem), linear-gradient(180deg,#0c1710 0%,#080f0b 58%,#060a08 100%);
   }
-  body[data-league="mlb"] .site-header {background:#071b12;border-bottom-color:#285740;}
+  body[data-league="mlb"] .site-header {background:#070e0a;border-bottom-color:#283b2e;}
   body[data-league="mlb"] .site-header nav a:hover,
   body[data-league="mlb"] .site-header nav a:focus-visible,
   body[data-league="mlb"] .sitewide-footer-links a:hover {color:var(--accent);}
-  body[data-league="mlb"] .sitewide-footer {background:#071b13;border-top-color:#2c5540;}
-  body[data-league="mlb"] ::selection {background:#326b4b;color:#f3fff6;}
+  body[data-league="mlb"] .sitewide-footer {background:#070e0a;border-top-color:#283b2e;}
+  body[data-league="mlb"] ::selection {background:#284c34;color:#f3fff6;}
 
   :root {
     --bg: #0b0f14;
@@ -408,6 +417,22 @@ if (
   }
 }
 
+  .site-header .master-search-link {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .site-header .master-search-link:hover,
+  .site-header .master-search-link:focus-visible {
+    background: var(--surface, #151d27);
+    color: white;
+  }
+  @media (max-width: 900px) {
+    .site-header nav { gap: 15px; flex-wrap: wrap; }
+  }
   .sitewide-footer {
     width: 100%;
     margin-top: auto;

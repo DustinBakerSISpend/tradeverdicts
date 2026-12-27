@@ -1,4 +1,5 @@
 ---
+import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { splitNflAnalysis, groupAnalysisBlocks } from "../../utils/tradeAnalysisCards.mjs";
 import "../../utils/tradeAnalysisCards.css";
@@ -505,7 +506,7 @@ const teamPairPath =
         {override?.featured ? "Featured NFL Trade Verdict" : "NFL Trade Verdict"}
       </div>
       <h1>{heroTitle}</h1>
-      <p>{heroSummary}</p>
+      {readableTradeParagraphs(heroSummary).map(paragraph => <p>{paragraph}</p>)}
 
       <div class="badges">
         <span>{formatDate(trade.tradeDate)}</span>
@@ -530,11 +531,9 @@ const teamPairPath =
 
         {override?.locked && <span class="feature-badge">Editorial Locked</span>}
 
-        {trade.publishStatus !== "ready" && (
+        {trade.publishStatus !== "ready" && trade.publishStatus !== "provisional" && (
           <span class="warning-badge">
-            {trade.publishStatus === "provisional"
-              ? "Provisional Record"
-              : "Review Pending"}
+            Review Pending
           </span>
         )}
       </div>
@@ -585,7 +584,7 @@ const teamPairPath =
         {showTradeSummary && (
           <>
             <h2>Trade Summary</h2>
-            <p>{trade.summary}</p>
+            {readableTradeParagraphs(trade.summary).map(paragraph => <p>{paragraph}</p>)}
           </>
         )}
 
@@ -600,7 +599,7 @@ const teamPairPath =
                 <div class:list={["analysis-section", "tv-analysis-card", {"tv-analysis-card--verdict": card.verdict}]}>
                   {card.blocks.map(block => block.type === "heading"
                     ? <h3 class="analysis-subhead">{block.text}</h3>
-                    : <p>{block.text}</p>)}
+                    : readableTradeParagraphs(block.text).map(paragraph => <p>{paragraph}</p>))}
                 </div>
               ))}
             </div>
@@ -633,7 +632,7 @@ const teamPairPath =
         {override.sections.map((section) => (
           <article>
             <h2>{section.heading}</h2>
-            <p>{section.body}</p>
+            {readableTradeParagraphs(section.body).map(paragraph => <p>{paragraph}</p>)}
           </article>
         ))}
       </section>

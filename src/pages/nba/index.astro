@@ -1,4 +1,5 @@
 ---
+import { isMlbPublicFacing } from "../../lib/mlb/launch-controls.mjs";
 import { isActiveNbaTrade } from "../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -35,9 +36,7 @@ const mostTradedPlayers = homepage.mostTradedPlayers;
 const angleLinks = homepage.angleLinks;
 const importedTeams = homepage.importedTeams;
 const nbaTeamsTotal = homepage.currentTeamsTotal;
-const randomTradeHref = homepage.randomTrade
-  ? `/nba/trades/${homepage.randomTrade.slug}/`
-  : "/nba/trades/";
+const randomTradeHref = "/nba/random-trade/";
 
 const formatTeamName = (slug = "") => formatNbaTeamName(slug, teams);
 
@@ -135,12 +134,13 @@ const launchPolicy = getNbaRoutePolicy({
           href="/nba/"
           aria-current="page"
         >NBA</a>
+        {isMlbPublicFacing() && <a class="league-switch-link" href="/mlb/">MLB</a>}
       </div>
       <!-- /nfl-nba-league-switch-v1 -->
       {launchPolicy.publicFacing && <TeamLogoStrip league="nba" season={2026} teamSlugs={teams.filter(team => team.active === true).map(team => team.slug)} />}
       <section class="hero-panel">
         <p class="hero-eyebrow">Every NBA trade. Every verdict. Searchable.</p>
-        <h1>The NBA trade database with a verdict on every deal.</h1>
+        <h1>THE NBA TRADE DATABASE</h1>
         <p class="hero-copy">
           The who, what, when, and where of {activeTrades.length.toLocaleString()} NBA trades,
           graded by player value, draft return, timing, and long-term outcome.

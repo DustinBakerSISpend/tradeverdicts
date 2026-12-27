@@ -1,4 +1,5 @@
 ---
+import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import trades from "../../data/nba/trades.json";
 import teamEditorialCoverage from "../../data/nba/team-editorial-coverage.json";
 import tradeEditorialCoverage from "../../data/nba/trade-editorial-coverage.json";
@@ -304,7 +305,7 @@ const showFilter = renderedLinks.length > 16;
             <div class="eyebrow">NBA Trade Verdict</div>
             <h1>{model.title}</h1>
             <p class="trade-verdict-label">{tradeView.heroTitle}</p>
-            <p>{tradeView.summary}</p>
+            {readableTradeParagraphs(tradeView.summary).map(paragraph => <p>{paragraph}</p>)}
 
             <div class="badges">
               <span>{tradeView.formattedTradeDate}</span>
@@ -491,7 +492,7 @@ const showFilter = renderedLinks.length > 16;
                         block.type === "heading" ? (
                           <h3 class="analysis-subhead">{block.text}</h3>
                         ) : (
-                          <p>{block.text}</p>
+                          readableTradeParagraphs(block.text).map(paragraph => <p>{paragraph}</p>)
                         )
                       )}
                     </section>
@@ -535,13 +536,13 @@ const showFilter = renderedLinks.length > 16;
                   {tradeEditorial.tradeAnalysis.sections.map((section) => (
                     <article class="tv-analysis-card">
                       <h3>{section.heading}</h3>
-                      <p>{section.body}</p>
+                      {readableTradeParagraphs(section.body).map(paragraph => <p>{paragraph}</p>)}
                     </article>
                   ))}
 
                   <article class="trade-editorial-verdict tv-analysis-card tv-analysis-card--verdict">
                     <h3>{tradeEditorial.tradeAnalysis.finalVerdict.heading}</h3>
-                    <p>{tradeEditorial.tradeAnalysis.finalVerdict.body}</p>
+                    {readableTradeParagraphs(tradeEditorial.tradeAnalysis.finalVerdict.body).map(paragraph => <p>{paragraph}</p>)}
                   </article>
                 </div>
               </section>
@@ -551,17 +552,17 @@ const showFilter = renderedLinks.length > 16;
                   <h2>Featured Deep Dive</h2>
                   <details class="trade-editorial-deep-dive-details">
                     <summary>{vettedTradeFeaturedDeepDive.heading}</summary>
-                    <p>{vettedTradeFeaturedDeepDive.intro}</p>
+                    {readableTradeParagraphs(vettedTradeFeaturedDeepDive.intro).map(paragraph => <p>{paragraph}</p>)}
                     <div class="trade-editorial-sections">
                       {vettedTradeFeaturedDeepDive.sections.map((section) => (
                         <article>
                           <h3>{section.heading}</h3>
-                          <p>{section.body}</p>
+                          {readableTradeParagraphs(section.body).map(paragraph => <p>{paragraph}</p>)}
                         </article>
                       ))}
                       <article class="trade-editorial-verdict">
                         <h3>{vettedTradeFeaturedDeepDive.finalVerdict.heading}</h3>
-                        <p>{vettedTradeFeaturedDeepDive.finalVerdict.body}</p>
+                        {readableTradeParagraphs(vettedTradeFeaturedDeepDive.finalVerdict.body).map(paragraph => <p>{paragraph}</p>)}
                       </article>
                     </div>
                   </details>
@@ -606,7 +607,7 @@ const showFilter = renderedLinks.length > 16;
                         block.type === "heading" ? (
                           <h4 class="analysis-subhead">{block.text}</h4>
                         ) : (
-                          <p>{block.text}</p>
+                          readableTradeParagraphs(block.text).map(paragraph => <p>{paragraph}</p>)
                         )
                       )}
                     </section>

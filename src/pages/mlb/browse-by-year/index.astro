@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {yearsByKey} from '../../../lib/mlb/archive-data.mjs';
+import '../../../lib/mlb/mlb-archive.css';
+const years=[...yearsByKey].sort((a,b)=>b[0]-a[0]);
+---
+<BaseLayout title="MLB Trades by Year | TradeVerdicts" description="Browse the history of baseball trades by year, from the earliest documented moves to the latest deals." navigationContext="mlb" indexEligible={false} adEligible={false} robots="noindex,nofollow"><main class="mlb-main mlb-directory-shell"><section class="mlb-hero mlb-centered-hero"><div class="mlb-eyebrow">MLB Trade Database</div><h1>Browse MLB Trades by Year</h1><p>Choose any year to explore the trades recorded in our MLB archive.</p><nav class="mlb-actions"><a class="mlb-button" href="/mlb/trades/">All Trades</a><a class="mlb-button" href="/mlb/search/">Search</a></nav></section><div class="mlb-year-grid">{years.map(([y,r])=><a class="mlb-year-tile" href={'/mlb/browse-by-year/'+(y||'undated')+'/'}><strong>{y||'Undated'}</strong><span>{r.length.toLocaleString()} {r.length===1?'trade':'trades'}</span></a>)}</div></main></BaseLayout>

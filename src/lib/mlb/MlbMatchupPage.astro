@@ -1,0 +1,443 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
+import MlbBreadcrumbs from "./MlbBreadcrumbs.astro";
+import {currentTeams,teamLabel,teamPath,tradePath,getDate,displayGrade,rawArchiveKey,label,compare} from "./archive-data.mjs";
+const {pair=null}=Astro.props;
+const keys=pair?.keys||[];
+const names=keys.map(teamLabel);
+const options=[...currentTeams,...keys.filter(k=>!currentTeams.some(t=>t.slug===k)).map(k=>({slug:k,name:teamLabel(k)}))].sort((a,b)=>a.name.localeCompare(b.name));
+const rows=pair?[...pair.rows].sort(compare):[];
+const title=pair?names.join(" and ")+" Trade History":"MLB Team-to-Team Trade History";
+const description=pair?"Browse "+rows.length+" recorded trade"+(rows.length===1?"":"s")+" between "+names[0]+" and "+names[1]+", with dates, details and grades.":"Select two current MLB franchises and browse their complete trade history.";
+const assetType=t=>({"ptbnl":"Player to be named","cash":"Cash","player":"Player","rights":"Rights","international_bonus_pool":"Bonus pool money"}[t]||String(t||"asset").replaceAll("_"," "));
+---
+<BaseLayout title={title+" | TradeVerdicts"} description={description} navigationContext="mlb" indexEligible={false} adEligible={false}>
+<Fragment slot="head"><meta property="og:title" content={title+" | TradeVerdicts"}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/></Fragment>
+<main class="matchup-page">
+<MlbBreadcrumbs items={pair?[{name:"MLB",href:"/mlb/"},{name:"Team-to-Team Trade History",href:"/mlb/team-to-team-trade-history/"}]:[{name:"MLB",href:"/mlb/"}]} current={pair?names.join(" vs. "):"Team-to-Team Trade History"}/>
+ <p class="eyebrow">MLB TRADE DATABASE</p>
+ <h1>{pair?names.join(" vs. ")+" Trade History":"Team-to-Team Trade History"}</h1>
+ <p class="intro">{pair?description:"Select two current MLB franchises to see every recorded trade between them. Each team history includes its former names and cities. Historical and non-MLB clubs have their own archives."}</p>
+ <section class="matchup-search" aria-labelledby="matchup-search-title">
+  <p class="panel-label">MATCHUP SEARCH</p><h2 id="matchup-search-title">Choose two teams</h2>
+  <form id="matchup-form" class="matchup-controls">
+   <label><span>First team</span><select id="first-team" name="first"><option value="">Select a team</option>{options.map(t=><option value={t.slug} selected={t.slug===keys[0]}>{t.name}</option>)}</select></label>
+   <span class="versus" aria-hidden="true">VS.</span>
+   <label><span>Second team</span><select id="second-team" name="second"><option value="">Select a team</option>{options.map(t=><option value={t.slug} selected={t.slug===keys[1]}>{t.name}</option>)}</select></label>
+   <button id="view-history" type="submit" disabled>View Trade History</button>
+  </form>
+  <p class="matchup-note">Multi-team trades are included whenever both selected franchises participated. <a href="/mlb/other-clubs/">Browse other clubs.</a></p>
+  <p id="matchup-message" class="matchup-note" aria-live="polite"></p>
+ </section>
+ <section id="matchup-result" class="matchup-result" aria-live="polite">
+ {pair ? <article class="pair-result" data-pair-result>
+  <div class="result-heading"><div><p class="panel-label">MATCHUP ARCHIVE</p><h2><MlbTeamBadge teamSlug={keys[0]} allowCurrentFranchiseMark={true}/> {names[0]} vs. <MlbTeamBadge teamSlug={keys[1]} allowCurrentFranchiseMark={true}/> {names[1]}</h2><p>{rows.length.toLocaleString()} recorded {rows.length===1?"trade":"trades"}, newest first.</p></div><strong>{rows.length.toLocaleString()} {rows.length===1?"trade":"trades"}</strong></div>
+  <nav class="related-teams" aria-label="Team archives">{keys.map(k=><a href={teamPath(k)}><MlbTeamBadge teamSlug={k} allowCurrentFranchiseMark={true}/>{teamLabel(k)} trade history</a>)}</nav>
+  <ol class="trade-list">
+  {rows.map(t=><li class="matchup-trade-card" data-trade-id={t.id} data-trade-slug={t.slug}>
+   <div class="trade-meta"><time>{getDate(t)}</time>{t.verdict&&<span class="trade-verdict">{t.verdict}</span>}</div>
+   <h3><MlbTeamBadge teamSlug={keys[0]} allowCurrentFranchiseMark={true}/> <MlbTeamBadge teamSlug={keys[1]} allowCurrentFranchiseMark={true}/> {t.headline}</h3>
+   <div class="matchup-breakdown">
+    {t.teams.length>2&&<p class="multi-team-note">Multi-team trade: all participating teams are shown.</p>}
+    <div class="matchup-grades" aria-label="Trade grades">{t.teams.map(k=><div class="matchup-grade" data-grade-team={k}><div><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>{label(t,k)}</div><strong>{displayGrade(t.grades[k])}</strong></div>)}</div>
+    <div class="matchup-assets" aria-label="Assets received by team">{t.teams.map(k=><section class="matchup-asset-panel" data-receiving-team={k}><h4><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>{label(t,k)} received</h4>{t.assets.some(a=>a.toTeam===k)?<ul>{t.assets.filter(a=>a.toTeam===k).map(a=><li><span class="asset-kind">{assetType(a.type)}</span>{a.asset}{a.selectedPlayer&&" (later selected "+a.selectedPlayer+")"}</li>)}</ul>:<p>No itemized return is established in the available record.</p>}</section>)}</div>
+   </div>
+   <p>{t.summary||t.description}</p><a class="trade-detail-link" href={tradePath(t)}>Read the full trade verdict &rarr;</a>
+  </li>)}
+  </ol>
+ </article>:<div id="empty-result" class="empty-result"><h2>Select two teams to begin</h2><p>The complete matchup archive will appear here.</p></div>}
+ </section>
+</main>
+</BaseLayout>
+<script>
+const first=document.querySelector<HTMLSelectElement>("#first-team")!;
+const second=document.querySelector<HTMLSelectElement>("#second-team")!;
+const button=document.querySelector<HTMLButtonElement>("#view-history")!;
+const form=document.querySelector<HTMLFormElement>("#matchup-form")!;
+const note=document.querySelector<HTMLElement>("#matchup-message")!;
+const valid=new Set([...first.options].map(o=>o.value).filter(Boolean));
+let request:Promise<string[]>|null=null;
+function sync(){
+ for(const o of first.options)o.disabled=Boolean(second.value)&&o.value===second.value;
+ for(const o of second.options)o.disabled=Boolean(first.value)&&o.value===first.value;
+ button.disabled=!first.value||!second.value||first.value===second.value;
+}
+async function navigate(replace=false){
+ const a=first.value,b=second.value;
+ if(!valid.has(a)||!valid.has(b)||a===b)return;
+ const key=[a,b].sort().join("--");
+ note.textContent="Finding matchup history...";
+ try{
+  request??=fetch("/mlb/team-to-team-trade-history/pair-index.json").then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()});
+  const pairs=await request;
+  if(!pairs.includes(key)){note.textContent="No recorded trades found for these teams.";return;}
+  const path="/mlb/team-to-team-trade-history/"+key+"/";
+  if(location.pathname===path){note.textContent="You're viewing this matchup.";return;}
+  if(replace)location.replace(path);else location.assign(path);
+ }catch{request=null;note.textContent="Trade history could not load. Please try again.";}
+}
+first.addEventListener("change",sync);second.addEventListener("change",sync);
+form.addEventListener("submit",e=>{e.preventDefault();navigate();});
+const params=new URLSearchParams(location.search);
+const a=params.get("first")||params.get("teamA"),b=params.get("second")||params.get("teamB");
+if(a&&b&&valid.has(a)&&valid.has(b)&&a!==b){first.value=a;second.value=b;sync();navigate(true);}else sync();
+</script>
+<style>
+
+
+  .matchup-page {
+    width: min(900px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 42px 0 76px;
+  }
+
+  .guard {
+    margin-bottom: 32px;
+    border: 1px solid #92bfa0;
+    border-radius: 10px;
+    padding: 10px 13px;
+    background: rgba(111, 153, 122, 0.08);
+    color: #c8e2ce;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .eyebrow,
+  .panel-label {
+    margin: 0 0 8px;
+    color: #92bfa0;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+  }
+
+  h1 {
+    max-width: 760px;
+    margin: 0;
+    color: #edf3ef;
+    font-size: clamp(3rem, 7vw, 5.35rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+  }
+
+  .intro {
+    max-width: 700px;
+    margin: 20px 0 30px;
+    color: #aabdb0;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .matchup-search,
+  .matchup-result {
+    border: 1px solid #2d4135;
+    border-radius: 14px;
+    background: #131b17;
+  }
+
+  .matchup-search {
+    padding: 24px;
+  }
+
+  .matchup-search h2,
+  .matchup-result h2 {
+    margin: 0;
+    color: #edf3ef;
+    font-size: 1.35rem;
+  }
+
+  .matchup-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+    margin-top: 22px;
+  }
+
+  .matchup-controls label {
+    display: grid;
+    gap: 8px;
+  }
+
+  .matchup-controls label > span {
+    color: #edf3ef;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  select,
+  button {
+    min-height: 48px;
+    border: 1px solid #465d4d;
+    border-radius: 10px;
+    font: inherit;
+  }
+
+  select {
+    width: 100%;
+    padding: 0 42px 0 14px;
+    background: #0c1510;
+    color: #edf3ef;
+    font-weight: 700;
+  }
+
+  select:focus-visible {
+    border-color: #92bfa0;
+    outline: 2px solid rgba(111, 153, 122, 0.16);
+  }
+
+  .versus {
+    align-self: end;
+    padding-bottom: 15px;
+    color: #aabdb0;
+    font-weight: 900;
+  }
+
+  button {
+    padding: 0 20px;
+    border-color: #41694d;
+    background: #92bfa0;
+    color: #0a0d11;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  button:hover:not(:disabled),
+  button:focus-visible:not(:disabled) {
+    background: #c8e2ce;
+  }
+
+  button:disabled {
+    border-color: #2d4135;
+    background: #24382b;
+    color: #9eb4a5;
+    cursor: not-allowed;
+  }
+
+  .matchup-note {
+    margin: 14px 0 0;
+    color: #aabdb0;
+    font-size: 0.82rem;
+  }
+
+  .matchup-result {
+    min-height: 124px;
+    margin-top: 22px;
+    padding: 28px;
+  }
+
+  .empty-result {
+    display: grid;
+    place-items: center;
+    min-height: 70px;
+    text-align: center;
+  }
+
+  .empty-result p {
+    margin: 8px 0 0;
+    color: #aabdb0;
+  }
+
+  .result-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 22px;
+  }
+
+  .result-heading p:not(.panel-label) {
+    margin: 8px 0 0;
+    color: #aabdb0;
+  }
+
+  .result-heading > strong {
+    color: #c8e2ce;
+    white-space: nowrap;
+  }
+
+  .trade-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .matchup-trade-card {
+    display: block;
+    border: 1px solid #2d4135;
+    border-radius: 11px;
+    padding: 17px 18px;
+    background: #0c1510;
+    color: #edf3ef;
+    text-decoration: none;
+  }
+
+  .matchup-trade-card:focus-within {
+    border-color: #92bfa0;
+  }
+
+  .trade-detail-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #c8e2ce;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .trade-detail-link:hover,
+  .trade-detail-link:focus-visible {
+    color: #edf3ef;
+  }
+
+  .matchup-breakdown {
+    margin: 14px 0;
+  }
+
+  .matchup-grades,
+  .matchup-assets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .matchup-grades {
+    margin-bottom: 12px;
+  }
+
+  .matchup-grade,
+  .matchup-asset-panel {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #2d4135;
+    border-radius: 9px;
+    background: #132019;
+    overflow-wrap: anywhere;
+  }
+
+  .matchup-grade {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+    color: #aabdb0;
+  }
+
+  .matchup-grade strong {
+    flex: 0 0 auto;
+    color: #edf3ef;
+    font-size: 1rem;
+  }
+
+  .matchup-grade small {
+    margin-top: 4px;
+  }
+
+  .matchup-asset-panel h4 {
+    color: #edf3ef;
+    font-size: 0.92rem;
+    margin: 0 0 8px;
+  }
+
+  .matchup-asset-panel ul {
+    margin: 0;
+    padding-left: 17px;
+    color: #aabdb0;
+  }
+
+  .matchup-asset-panel li {
+    margin: 5px 0;
+    line-height: 1.45;
+  }
+
+  .asset-kind {
+    display: inline-block;
+    color: #c8e2ce;
+    font-size: 0.69rem;
+    font-weight: 800;
+    margin-right: 6px;
+    text-transform: uppercase;
+  }
+
+  .matchup-breakdown p.multi-team-note,
+  .matchup-breakdown p.grade-note {
+    margin: 8px 0;
+    font-size: 0.8rem;
+  }
+
+  .trade-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .trade-meta time,
+  .trade-meta span {
+    border: 1px solid #465d4d;
+    border-radius: 999px;
+    padding: 4px 8px;
+    color: #aabdb0;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .trade-meta span {
+    border-color: #41694d;
+    color: #c8e2ce;
+  }
+
+  .trade-list h3 {
+    margin: 12px 0 7px;
+    font-size: 1rem;
+  }
+
+  .trade-list p {
+    margin: 0;
+    color: #aabdb0;
+    line-height: 1.55;
+  }
+
+  .trade-list small {
+    display: block;
+    margin-top: 9px;
+    color: #8ca495;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 760px) {
+    .matchup-controls,
+    .matchup-grades,
+    .matchup-assets {
+      grid-template-columns: 1fr;
+    }
+
+    .versus {
+      justify-self: center;
+      padding: 0;
+    }
+
+    button {
+      width: 100%;
+    }
+
+    .result-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  .matchup-page h1 {overflow-wrap:anywhere;}
+  .matchup-page .related-teams {display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 20px;}
+  .matchup-page .related-teams a {color:var(--accent);font-weight:750;}
+  .matchup-page .result-heading h2 {overflow-wrap:anywhere;}
+  .matchup-page .trade-meta .trade-verdict{border-color:#41694d;color:#c8e2ce;}
+  @media (max-width:480px){.matchup-page h1{font-size:clamp(2.35rem,10vw,3rem)}.matchup-result,.matchup-search{padding:16px}.matchup-trade-card{padding:12px}}
+</style>

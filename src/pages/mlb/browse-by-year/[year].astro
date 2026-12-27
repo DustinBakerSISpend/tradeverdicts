@@ -1,0 +1,7 @@
+---
+import MlbArchive from '../../../lib/mlb/MlbArchive.astro';
+import {yearsByKey} from '../../../lib/mlb/archive-data.mjs';
+export function getStaticPaths(){return [...yearsByKey].map(([y,rows])=>({params:{year:String(y||'undated')},props:{y,rows}}))}
+const {y,rows}=Astro.props;
+---
+<MlbArchive heading={y?y+' MLB Trades':'Undated Historical MLB Transactions'} description={'Explore '+rows.length+' documented baseball transactions'+(y?' from '+y:' with an unverified exact year or date')+', including assets exchanged and grade assessments.'} rows={rows} yearGroups={false}/>

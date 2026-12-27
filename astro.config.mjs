@@ -18,6 +18,7 @@ import {
 import { getTeamPairEntries } from "./src/utils/teamPairHistory.js";
 import { MARQUEE_TRADE_SLUGS } from "./src/utils/marqueeTradeSlugs.js";
 import { isNbaSitemapEligiblePath } from "./src/lib/nba/launch-controls.mjs";
+import { isMlbSitemapEligiblePath } from "./src/lib/mlb/launch-controls.mjs";
 
 const trades = JSON.parse(
   readFileSync(
@@ -92,6 +93,7 @@ const shouldIncludeInSitemap = (page) => {
     return true;
   }
 
+  if (pathname.startsWith("/mlb/")) return isMlbSitemapEligiblePath(pathname);
   if (isNbaSitemapEligiblePath(pathname)) {
     return true;
   }

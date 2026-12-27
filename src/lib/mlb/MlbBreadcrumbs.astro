@@ -1,0 +1,18 @@
+---
+const {items,current}=Astro.props;
+const list=[
+ ...items.map((item,index)=>({"@type":"ListItem",position:index+1,name:item.name,item:new URL(item.href,Astro.site).href})),
+ {"@type":"ListItem",position:items.length+1,name:current,item:new URL(Astro.url.pathname,Astro.site).href}
+];
+const json=JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:list}).replace(/</g,"\\u003c");
+---
+<nav class="mlb-breadcrumbs" aria-label="Breadcrumb"><ol>{items.map(item=><li><a href={item.href}>{item.name}</a></li>)}<li aria-current="page">{current}</li></ol></nav>
+<script is:inline type="application/ld+json" set:html={json}/>
+<style>
+.mlb-breadcrumbs{display:block;margin:0 0 12px}
+.mlb-breadcrumbs ol{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.82rem;line-height:1.35}
+.mlb-breadcrumbs li{display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.mlb-breadcrumbs li+li::before{content:"/";color:var(--accent)}
+.mlb-breadcrumbs a{color:var(--accent);font-weight:700;text-decoration:none}
+.mlb-breadcrumbs a:hover{text-decoration:underline}
+</style>

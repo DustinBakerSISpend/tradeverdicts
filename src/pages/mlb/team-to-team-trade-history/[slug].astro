@@ -1,0 +1,7 @@
+---
+import MlbMatchupPage from "../../../lib/mlb/MlbMatchupPage.astro";
+import {pairsByKey} from "../../../lib/mlb/archive-data.mjs";
+export function getStaticPaths(){return [...pairsByKey].map(([slug,pair])=>({params:{slug},props:{pair}}));}
+const {pair}=Astro.props;
+---
+<MlbMatchupPage {pair}/>

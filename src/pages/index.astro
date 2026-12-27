@@ -1,4 +1,5 @@
 ---
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EditorialFeature from "../components/EditorialFeature.astro";
 import TeamLogo from "../components/TeamLogo.astro";
@@ -113,9 +114,7 @@ const representedCurrentTeamSlugs = new Set(
     .filter((team) => currentNflTeamSlugSet.has(team))
 );
 const nflTeamsTotal = currentNflTeamSlugs.length;
-const randomTradeHref = publicTrades.length
-  ? `/trades/${publicTrades[Math.floor(Math.random() * publicTrades.length)].slug}/`
-  : "/trades/";
+const randomTradeHref = "/random-trade/";
 
 const getKeyNames = (trade) =>
   Array.from(
@@ -275,12 +274,13 @@ const angleLinks = [
           href="/nba/"
 
         >NBA</a>
+        {isMlbPublicFacing() && <a class="league-switch-link" href="/mlb/">MLB</a>}
       </div>
       <!-- /nfl-nba-league-switch-v1 -->
       <TeamLogoStrip league="nfl" season={2026} teamSlugs={currentNflTeamSlugs} />
       <section class="hero-panel">
         <p class="hero-eyebrow">Every NFL trade. Every verdict. Searchable.</p>
-        <h1>The NFL trade database with a verdict on every deal.</h1>
+        <h1>THE NFL TRADE DATABASE</h1>
         <p class="hero-copy">
           The who, what, when, and where of {publicTradeCount.toLocaleString()} NFL trades,
           graded by player value, draft return, timing, and long-term outcome.

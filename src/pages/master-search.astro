@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {isNbaPublicFacing} from "../lib/nba/launch-controls.mjs";
+import {isMlbPublicFacing} from "../lib/mlb/launch-controls.mjs";
+const leagues=["nfl",...(isNbaPublicFacing()?["nba"]:[]),...(isMlbPublicFacing()?["mlb"]:[])];
+---
+<BaseLayout title="Master Search | TradeVerdicts" description="Search player and team trade histories across TradeVerdicts." indexEligible={false} adEligible={false}>
+<main class="master-search">
+  <section class="search-hero">
+    <p class="eyebrow">TradeVerdicts</p>
+    <h1>Master Search</h1>
+    <p>Find a player or team across {leagues.map(l=>l.toUpperCase()).join(", ")}. Open any result to explore its trade history.</p>
+    <form id="master-search-form" role="search">
+      <label for="master-query">Player or team name</label>
+      <div class="input-row"><input id="master-query" name="q" type="search" placeholder="Try Bo Jackson, Minnesota or Lakers" autocomplete="off"/><button type="submit">Search</button></div>
+      <div class="filter-row">
+        <label>Sport <select id="master-league"><option value="all">All sports</option>{leagues.map(l=><option value={l}>{l.toUpperCase()}</option>)}</select></label>
+        <label>Type <select id="master-type"><option value="all">Players and teams</option><option value="player">Players</option><option value="team">Teams</option></select></label>
+      </div>
+    </form>
+    <p id="master-status" aria-live="polite">Enter a name to get started.</p>
+  </section>
+  <div id="master-results" class="master-results"></div>
+  <noscript><p>JavaScript is needed for Master Search. Browse individual league directories instead.</p></noscript>
+  <section class="league-fallback"><h2>Search a single league</h2><div>{leagues.map(l=><a href={(l==="nfl"?"":"/"+l)+"/search/"}>{l.toUpperCase()} Trade Search</a>)}</div></section>
+</main>
+</BaseLayout>
+<script>
+import {matchMasterSearch,masterResultUrl} from "../utils/masterSearch.mjs";
+const form=document.querySelector<HTMLFormElement>("#master-search-form")!;
+const input=document.querySelector<HTMLInputElement>("#master-query")!;
+const league=document.querySelector<HTMLSelectElement>("#master-league")!;
+const type=document.querySelector<HTMLSelectElement>("#master-type")!;
+const status=document.querySelector<HTMLElement>("#master-status")!;
+const out=document.querySelector<HTMLElement>("#master-results")!;
+let promise:Promise<Record<string, any[]>>|null=null;
+let version=0;
+let timer: ReturnType<typeof setTimeout>;
+const cache=()=>promise??=fetch("/master-search-index.json").then(r=>{if(!r.ok)throw Error("Search unavailable");return r.json()});
+async function render(){
+ const revision=++version;
+ const q=input.value.trim();
+ const url=new URL(location.href);
+ if(q)url.searchParams.set("q",q);else url.searchParams.delete("q");
+ history.replaceState(null,"",url);
+ if(!q){out.replaceChildren();status.textContent="Enter a name to get started.";return;}
+ status.textContent="Searching...";
+ try{
+  const groups=await cache();
+  if(revision!==version)return;
+  out.replaceChildren();
+  let total=0;
+  for(const [sport,rows] of Object.entries(groups)){
+   if(league.value!=="all"&&league.value!==sport)continue;
+   const hits=matchMasterSearch(rows,q,type.value);
+   total+=hits.length;
+   const section=document.createElement("section");section.className="result-group";section.dataset.sport=sport;
+   const head=document.createElement("h2");head.textContent=sport.toUpperCase()+" ("+hits.length+")";section.append(head);
+   const list=document.createElement("div");list.className="result-list";section.append(list);
+   if(!hits.length){const empty=document.createElement("p");empty.textContent="No matching players or teams.";list.append(empty);}
+   const add=(start:number,end:number)=>{
+     for(const r of hits.slice(start,end)){
+      const a=document.createElement("a");a.className="master-result";a.href=masterResultUrl(r);
+      const title=document.createElement("strong");title.textContent=r.name;
+      const meta=document.createElement("span");meta.textContent=(r.type==="player"?"Player":"Team")+" | "+r.count+" "+(r.count===1?"trade":"trades");
+      a.append(title,meta);list.append(a);
+     }
+   };
+   add(0,24);
+   if(hits.length>24){let shown=24;const more=document.createElement("button");more.type="button";more.textContent="Show more results";more.addEventListener("click",()=>{add(shown,shown+48);shown+=48;if(shown>=hits.length)more.remove();});section.append(more);}
+   out.append(section);
+  }
+  status.textContent=total+" matching "+(total===1?"result":"results")+".";
+ }catch{if(revision===version){promise=null;out.replaceChildren();status.textContent="Search could not load. Try again.";}}
+}
+form.addEventListener("submit",e=>{e.preventDefault();clearTimeout(timer);render();});
+input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(render,150);});
+league.addEventListener("change",render);type.addEventListener("change",render);
+input.value=new URL(location.href).searchParams.get("q")||"";
+if(input.value)render();
+</script>
+<style>
+.master-search{max-width:1200px;margin:auto;padding:40px 20px 70px;}
+.search-hero,.league-fallback{background:#101820;border:1px solid var(--border);border-radius:18px;padding:clamp(18px,4vw,38px);}
+.eyebrow{color:var(--accent);text-transform:uppercase;font-weight:800;letter-spacing:.08em;}
+h1{font-size:clamp(2.3rem,6vw,4rem);margin:0 0 12px;line-height:1;}
+h2{margin:0 0 16px;font-size:1.4rem;}
+p{color:var(--muted);line-height:1.55;}
+form{margin-top:24px;}
+label{font-weight:700;display:block;}
+.input-row{display:flex;gap:10px;margin-top:9px;}
+input,select,button{font:inherit;color:#f5f6f8;border-radius:9px;border:1px solid #445564;background:#0b131a;padding:12px;}
+input{flex:1;min-width:0;width:100%;font-size:1.1rem;}
+button{background:#17334e;border-color:#4d91d2;font-weight:700;cursor:pointer;}
+button:hover{background:#22517a;}
+.filter-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;align-items:center;}
+.filter-row label{display:flex;gap:8px;align-items:center;}
+.master-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start;margin:20px 0;}
+:global(.result-group){border:1px solid #34485c;border-top:4px solid #4d91d2;border-radius:14px;padding:18px;background:#111a23;min-width:0;}
+:global(.result-group[data-sport="nba"]){border-top-color:#b68a42;}
+:global(.result-group[data-sport="mlb"]){border-top-color:#426f50;}
+:global(.result-list){display:grid;gap:8px;}
+:global(.master-result){display:flex;flex-direction:column;gap:5px;text-decoration:none;border:1px solid #2d3d4d;padding:12px;border-radius:8px;background:#0a1219;overflow-wrap:anywhere;}
+:global(.master-result:hover),:global(.master-result:focus-visible){border-color:#82a8d0;background:#1b2b39;}
+:global(.master-result span){font-size:.85rem;color:#b3bec9;}
+:global(.result-group button){margin-top:12px;}
+.league-fallback div{display:flex;gap:12px;flex-wrap:wrap;}
+.league-fallback a{padding:10px 14px;border:1px solid var(--border);border-radius:8px;text-decoration:none;font-weight:700;}
+@media(max-width:480px){.master-search{padding:20px 12px 40px}.input-row{gap:6px}.filter-row{gap:8px}.filter-row label{flex-wrap:wrap;}.filter-row select{max-width:100%;}}
+</style>

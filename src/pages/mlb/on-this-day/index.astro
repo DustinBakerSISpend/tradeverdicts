@@ -1,0 +1,37 @@
+---
+import MlbTeamBadge from '../../../components/MlbTeamBadge.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {datesByDay,tradePath,getDate,rawArchiveKey,label,displayGrade,assessmentClass,gradeNote} from '../../../lib/mlb/archive-data.mjs';
+import '../../../lib/mlb/mlb-archive.css';
+const gradeStatus={pending:'Pending',review:'Review',notApplicable:'N/A'};
+const now=new Date();const day=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');const rows=datesByDay.get(day)||[];
+---
+<BaseLayout title="On This Day in MLB Trade History | TradeVerdicts" description="Discover historical baseball trades on today's date or choose a different calendar date." navigationContext="mlb" indexEligible={false} adEligible={false} robots="noindex,nofollow"><main class="mlb-main mlb-directory-shell"><section class="mlb-hero mlb-centered-hero"><div class="mlb-eyebrow">MLB Trade Database</div><h1>On This Day in MLB Trade History</h1><p>Find the trades that took place on any date in baseball history.</p><nav class="mlb-actions"><a class="mlb-button" href="/mlb/browse-by-year/">Browse by year</a><a class="mlb-button" href="/mlb/search/">Search trades</a></nav></section><section class="mlb-card"><h2>Choose a date</h2><label for="today-date">Calendar date</label><input id="today-date" type="date" class="mlb-input" value={new Date().toISOString().substring(0,10)}/><p id="today-count" aria-live="polite">{rows.length} transactions</p><div id="today-results">{rows.map(t=><div class="mlb-row"><span class="mlb-date">{getDate(t)}</span><a class="mlb-row-heading" href={tradePath(t)}>{t.headline}</a><div class="mlb-row-status">{gradeStatus[assessmentClass(t)]&&<span class="mlb-pill mlb-status-qualification">{gradeStatus[assessmentClass(t)]}</span>}{t.teams.map(k=><span class:list={['mlb-row-grade','mlb-grade-'+displayGrade(t.grades[k]).charAt(0).toLowerCase()]} title={label(t,k)+': '+displayGrade(t.grades[k])+'- '+gradeNote(t,k)} aria-label={label(t,k)+': grade '+displayGrade(t.grades[k])+'; '+gradeNote(t,k)}><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/><b>{displayGrade(t.grades[k])}</b></span>)}</div></div>)}</div></section></main><script is:inline>
+const i=document.querySelector('#today-date'),r=document.querySelector('#today-results'),c=document.querySelector('#today-count');
+let data,promise;
+const gradeStatus={pending:'Pending',review:'Review',notApplicable:'N/A'};
+const addText=(tag,cl,str)=>{const el=document.createElement(tag);el.className=cl;el.textContent=str;return el};
+const renderTeam=t=>{
+ const grade=String(t.grade||'Pending'),name=String(t.label||t.slug||'Team'),note=String(t.gradeNote||t.note||'');
+ const chip=document.createElement('span');chip.className='mlb-row-grade mlb-grade-'+grade.charAt(0).toLowerCase();chip.title=name+': '+grade+(note?'; '+note:'');chip.setAttribute('aria-label',chip.title);
+ if(t.logoSrc&&String(t.logoSrc).startsWith('/')){const img=document.createElement('img');img.className='mlb-mark mlb-mark-inline';img.src=t.logoSrc;img.alt='';img.width=20;img.height=19;img.loading='lazy';img.decoding='async';chip.append(img)}
+ else if(t.badge){chip.append(addText('span','mlb-date-badge',t.badge))}
+ chip.append(addText('b','',grade));return chip;
+};
+async function load(){
+ try{
+  if(!data){promise=promise||fetch('/mlb-date-index.json').then(res=>{if(!res.ok)throw Error('Unavailable');return res.json()});data=await promise}
+  const rows=data[i.value.substring(5)]||[];
+  r.replaceChildren(...rows.map(x=>{
+   const div=document.createElement('div'),date=addText('span','mlb-date',x.date),a=addText('a','mlb-row-heading',x.headline),status=document.createElement('div');
+   div.className='mlb-row';a.href='/mlb/trades/'+x.slug+'/';status.className='mlb-row-status';
+   const qualification=gradeStatus[x.assessmentClass||x.assessment]||x.qualification;
+   if(qualification)status.append(addText('span','mlb-pill mlb-status-qualification',qualification));
+   if(Array.isArray(x.teams))status.append(...x.teams.map(renderTeam));
+   div.append(date,a);if(status.children.length)div.append(status);return div
+  }));
+  c.textContent=rows.length+' '+(rows.length===1?'trade':'trades');
+ }catch(e){promise=null;c.textContent='Trade history could not load. Please try another date.'}
+}
+i.addEventListener('change',load);
+</script></BaseLayout>

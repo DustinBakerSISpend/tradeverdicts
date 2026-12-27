@@ -1,0 +1,24 @@
+---
+import {mlbTeamBadge} from "../lib/mlb/build-homepage-model.mjs";
+import manifest from "../data/mlb/team-logos.json";
+const {teamSlug,teamLabel="",variant="inline",decorative=true,allowCurrentFranchiseMark=false}=Astro.props;
+const mark=manifest.teams[teamSlug];
+const normal=value=>String(value||"").normalize("NFKD").replace(/\p{Diacritic}/gu,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const currentIdentity=mark && (!teamLabel || normal(teamLabel)===normal(mark.name) || allowCurrentFranchiseMark);
+const code=mlbTeamBadge(teamSlug);
+const label=teamLabel||mark?.name||teamSlug?.replace(/-/g," ")||"Team";
+const alt=decorative?"":label+(currentIdentity?" current franchise mark":"");
+const logo=currentIdentity&&mark.approvedPrivatePreview?mark:null;
+---
+{logo ? (
+  <img class:list={["mlb-mark",variant==="strip"?"mlb-mark-strip":"mlb-mark-inline"]} src={logo.src} alt={alt} title={decorative?undefined:label} width="30" height="30" loading={variant==="strip"?"eager":"lazy"} decoding="async" />
+) : code ? (
+  <span class:list={["team-badge",variant==="strip"?"team-badge-strip":""]} aria-hidden={decorative?"true":undefined} aria-label={decorative?undefined:label}>{code}</span>
+) : null}
+<style>
+.mlb-mark{display:inline-block;box-sizing:border-box;object-fit:contain;object-position:center;vertical-align:middle;flex-shrink:0;max-width:100%;max-height:100%;}
+.mlb-mark-inline{width:29px;height:25px;margin-inline-end:.35rem;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));}
+.mlb-mark-strip{width:30px;height:29px;margin:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4));}
+.team-badge{display:inline-flex;align-items:center;justify-content:center;width:27px;height:22px;flex:0 0 27px;border:1px solid var(--border);border-radius:4px;font-size:8px;font-weight:900;color:#d5e6d8;background:rgba(65,91,72,.22);vertical-align:middle;margin-inline-end:.3rem;line-height:1;}
+.team-badge-strip{width:28px;height:24px;margin:0;}
+</style>

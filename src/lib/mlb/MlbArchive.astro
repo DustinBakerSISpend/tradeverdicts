@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MlbOutcomeStats from './MlbOutcomeStats.astro';
+import MlbTeamBadge from '../../components/MlbTeamBadge.astro';
+import MlbBreadcrumbs from './MlbBreadcrumbs.astro';
+import {tradePath,getDate,getYear,displayGrade,rawArchiveKey,teamLabel,label,assessmentClass,gradeNote} from './archive-data.mjs';
+import './mlb-archive.css';
+const {heading,description,rows=[],related=[],subtitle='',extraNote='',eyebrow='MLB Trade Database',stats=null,teamSlug=null,yearGroups=true}=Astro.props;
+const segment=Astro.url.pathname.split("/").filter(Boolean)[1]||"trades";
+const sectionsByRoute={teams:"Teams",players:"Players","browse-by-year":"Trades by Year","team-to-team-trade-history":"Team-to-Team Trade History",trades:"Trades"};
+const crumbs=[{name:"MLB",href:"/mlb/"}];
+if(sectionsByRoute[segment])crumbs.push({name:sectionsByRoute[segment],href:"/mlb/"+segment+"/"});
+const byYear=new Map();
+for(const q of rows){const y=getYear(q);if(!byYear.has(y))byYear.set(y,[]);byYear.get(y).push(q)}
+const grouped=yearGroups?[...byYear].sort((a,b)=>b[0]-a[0]):[[0,rows]];
+const gradeStatus={pending:"Pending",review:"Review",notApplicable:"N/A"};
+const cats={'mlb-to-mlb':'MLB to MLB','historical-major':'Historic major league','other-club':'Other club'};
+---
+<BaseLayout title={heading+' | TradeVerdicts'} description={description} navigationContext="mlb" indexEligible={false} adEligible={false} robots="noindex,nofollow">
+<Fragment slot="head"><meta property="og:title" content={heading+' | TradeVerdicts'}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/></Fragment>
+<main class="mlb-main mlb-archive-shell">
+<MlbBreadcrumbs items={crumbs} current={heading}/>
+<section class="mlb-hero"><div class="mlb-eyebrow">{eyebrow}</div><h1>{teamSlug&&<MlbTeamBadge teamSlug={teamSlug} allowCurrentFranchiseMark={true}/>}{heading}</h1><p>{description}</p>{subtitle&&<p>{subtitle}</p>}{extraNote&&<p>{extraNote}</p>}
+{stats&&<MlbOutcomeStats stats={stats}/>}
+<nav class="mlb-actions"><a class="mlb-button" href="/mlb/">MLB Home</a><a class="mlb-button" href="/mlb/teams/">Teams</a><a class="mlb-button" href="/mlb/other-clubs/">Other Clubs</a><a class="mlb-button" href="/mlb/search/">Search Trades</a></nav></section>
+{related.length>0&&<section class="mlb-card"><h2>Browse by Trade Partner</h2><div class="mlb-actions">{related.slice(0,12).map(r=><a class="mlb-button" href={r.href}>{r.key&&<MlbTeamBadge teamSlug={r.key} allowCurrentFranchiseMark={true}/>} {r.label||teamLabel(r.key)} ({r.count})</a>)}</div>{related.length>12&&<details class="mlb-partner-details"><summary>All {related.length} trade partners</summary><div class="mlb-actions">{related.slice(12).map(r=><a class="mlb-button" href={r.href}>{r.key&&<MlbTeamBadge teamSlug={r.key} allowCurrentFranchiseMark={true}/>} {r.label||teamLabel(r.key)} ({r.count})</a>)}</div></details>}</section>}
+{yearGroups&&grouped.length>1&&<section class="mlb-card"><h2>Browse Trades by Year</h2><nav class="mlb-actions mlb-year-jump">{grouped.map(([y,v])=><a href={'#year-'+y} class="mlb-button">{y||'Undated'} ({v.length})</a>)}</nav></section>}
+{grouped.map(([y,v])=><section id={'year-'+y} class="mlb-card" data-year={y}><h2>{yearGroups?(y||'Undated')+' Trades':'Trade Records'} ({v.length})</h2>{v.map(t=><div class="mlb-row" data-trade-id={t.id}><time class="mlb-date">{getDate(t)}</time><a class="mlb-row-heading" href={tradePath(t)}><span>{t.headline}</span></a><div class="mlb-row-status"><span class="mlb-pill">{cats[t.privateCoverageCategory]||'Trade'}</span>{gradeStatus[assessmentClass(t)]&&<span class="mlb-pill mlb-status-qualification">{gradeStatus[assessmentClass(t)]}</span>}{t.teams.map(k=><span class:list={['mlb-row-grade','mlb-grade-'+displayGrade(t.grades[k]).charAt(0).toLowerCase()]} title={label(t,k)+': '+displayGrade(t.grades[k])+'; '+gradeNote(t,k)} aria-label={label(t,k)+': grade '+displayGrade(t.grades[k])+'; '+gradeNote(t,k)}><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/><b>{displayGrade(t.grades[k])}</b></span>)}</div></div>)}</section>)}
+{rows.length===0&&<section class="mlb-card"><h2>No matching reviewed records</h2><p>Browse another year, team or player.</p></section>}
+</main></BaseLayout>

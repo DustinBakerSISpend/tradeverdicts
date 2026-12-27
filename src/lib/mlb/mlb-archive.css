@@ -1,0 +1,112 @@
+body[data-league="mlb"]{--mlb-panel:#101b16;--mlb-border:#2a4837;--mlb-muted:#b4c2ba;--mlb-accent:#8dbb9a;--mlb-forest:#183224;--mlb-forest-deep:#0d2016;}
+body[data-league="mlb"] main.mlb-main{max-width:1180px;margin:0 auto;padding:28px 20px 72px;color:var(--text,#e7ece9)}
+body[data-league="mlb"] .mlb-hero{padding:28px 26px;border:1px solid var(--mlb-border);border-radius:14px;background:radial-gradient(circle at 85% 10%,rgba(70,95,76,.16),transparent 58%),linear-gradient(135deg,#14261b,#0b1711);margin:0 0 20px;box-shadow:0 14px 35px #0002}
+body[data-league="mlb"] .mlb-hero h1{font-size:clamp(32px,4.1vw,52px);font-weight:900;line-height:1.04;margin:7px 0 14px;color:#f3f7f3;font-family:"Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+body[data-league="mlb"] .mlb-hero p{line-height:1.65;color:var(--mlb-muted);max-width:880px;margin:0 0 12px}
+body[data-league="mlb"] .mlb-eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.77rem;font-weight:850;color:var(--mlb-accent)}
+body[data-league="mlb"] .mlb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+body[data-league="mlb"] .mlb-button{display:inline-flex;align-items:center;justify-content:center;background:#1d3627;border:1px solid #355741;border-radius:7px;font-weight:800;line-height:1.25;color:#eef6ee;padding:10px 14px;text-decoration:none}
+body[data-league="mlb"] .mlb-button:hover,body[data-league="mlb"] .mlb-button:focus-visible{background:#36533c;outline:2px solid #8dbb9a;outline-offset:2px}
+body[data-league="mlb"] .mlb-card{padding:20px;background:linear-gradient(132deg,#14251b,#0f1b14);border:1px solid var(--mlb-border);border-radius:12px;margin:0 0 16px;min-width:0;overflow-wrap:anywhere}
+body[data-league="mlb"] .mlb-card h2,body[data-league="mlb"] .mlb-card h3{margin:0 0 10px;font-family:"Barlow Condensed",sans-serif;color:#e8f0e8}
+body[data-league="mlb"] .mlb-card p{color:var(--mlb-muted);line-height:1.58}
+body[data-league="mlb"] .mlb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:13px}
+body[data-league="mlb"] .mlb-grid .mlb-card{margin:0}
+body[data-league="mlb"] .mlb-row{display:grid;grid-template-columns:minmax(100px,140px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #2a3f32}
+body[data-league="mlb"] .mlb-row a{font-weight:720;color:#dbeadb;text-decoration:none;overflow-wrap:anywhere}
+body[data-league="mlb"] .mlb-row a:hover{text-decoration:underline}
+body[data-league="mlb"] .mlb-date{font-size:.88rem;color:var(--mlb-muted);font-variant-numeric:tabular-nums}
+body[data-league="mlb"] .mlb-pill{font-size:.68rem;letter-spacing:.06em;font-weight:800;text-transform:uppercase;color:#c4d8c7;background:#1e3327;border:1px solid #395843;border-radius:5px;padding:4px 7px;margin:2px;white-space:nowrap}
+body[data-league="mlb"] .mlb-grade{font-size:2.5rem;font-weight:900;color:#f0f4ef;font-family:"Barlow Condensed",sans-serif;line-height:1.05}
+body[data-league="mlb"] .mlb-score-grid{display:grid;grid-template-columns:repeat(var(--team-columns,2),minmax(0,1fr));gap:12px;margin-bottom:18px}
+body[data-league="mlb"] .mlb-score-grid .mlb-card{margin:0}
+body[data-league="mlb"] .mlb-score-grid h2{font-size:1.24rem}
+body[data-league="mlb"] .mlb-grade-note{font-size:.78rem;color:#b9cdbb;margin-top:5px}
+body[data-league="mlb"] .mlb-assets{list-style:none;margin:0;padding:0}
+body[data-league="mlb"] .mlb-assets li{padding:9px 0;border-top:1px solid #2a4032;line-height:1.4}
+body[data-league="mlb"] .mlb-assets a{color:#dcebdd}
+body[data-league="mlb"] .mlb-input{width:100%;max-width:580px;background:#0b1710;color:#f2f8f2;border:1px solid #48664f;border-radius:8px;padding:12px;font-size:1.05rem}
+body[data-league="mlb"] .mlb-input:focus{outline:2px solid #8dbb9a}
+body[data-league="mlb"] .mlb-grid a{color:#d9eadc;text-decoration:none}
+body[data-league="mlb"] .mlb-grid a:hover h2,body[data-league="mlb"] .mlb-grid a:hover h3{text-decoration:underline}
+body[data-league="mlb"] .mlb-statline{display:flex;gap:14px;flex-wrap:wrap}
+body[data-league="mlb"] .mlb-statline span{font-size:.78rem;color:var(--mlb-muted);display:block}
+body[data-league="mlb"] .mlb-statline strong{font-family:"Barlow Condensed",sans-serif;font-size:1.45rem;color:#f2f8f2;display:block}
+body[data-league="mlb"] main .tv-analysis-card-panel{background:linear-gradient(180deg,#14251b,#0e1a13);border-color:#355141}
+body[data-league="mlb"] main .tv-analysis-card-panel .tv-analysis-grid>.tv-analysis-card,body[data-league="mlb"] main details.tv-analysis-sources{background:#101e16;border-color:#355141}
+body[data-league="mlb"] main .tv-analysis-card-panel .tv-analysis-grid>.tv-analysis-card--verdict{background:transparent;border-top:1px solid #3b5f48}
+body[data-league="mlb"] main .tv-analysis-card-panel .tv-analysis-card h3,body[data-league="mlb"] main .tv-analysis-card-panel .tv-analysis-card h4,body[data-league="mlb"] main details.tv-analysis-sources>summary,body[data-league="mlb"] main details.tv-analysis-sources>summary::marker{color:#d0e9d2}
+body[data-league="mlb"] main .tv-analysis-card-panel .tv-analysis-card p{color:#dbe4dc}
+body[data-league="mlb"] main .tv-analysis-sources a{color:#bbd7be}
+@media(max-width:640px){body[data-league="mlb"] main.mlb-main{padding:18px 12px 50px}body[data-league="mlb"] .mlb-hero{padding:20px 16px}body[data-league="mlb"] .mlb-row{grid-template-columns:1fr;gap:4px}body[data-league="mlb"] .mlb-score-grid{grid-template-columns:1fr}body[data-league="mlb"] .mlb-card{padding:15px}}
+body[data-league="mlb"] [hidden]{display:none!important}
+
+/* MLB archive and directory styling mirrors the established NFL/NBA shells.
+   The main modifiers deliberately leave Search and homepage layouts alone. */
+body[data-league="mlb"] :is(.mlb-directory-shell,.mlb-archive-shell,.mlb-trade-shell){width:min(1180px,100%);padding-top:42px}
+body[data-league="mlb"] :is(.mlb-directory-shell,.mlb-archive-shell,.mlb-trade-shell) .mlb-hero{border:0;border-radius:0;background:none;box-shadow:none;padding:0;margin-bottom:34px}
+body[data-league="mlb"] :is(.mlb-directory-shell,.mlb-archive-shell,.mlb-trade-shell) .mlb-hero h1{font-size:clamp(2.4rem,6vw,4.8rem);letter-spacing:-.055em;line-height:.98;margin:12px 0 18px}
+body[data-league="mlb"] .mlb-centered-hero{text-align:center}
+body[data-league="mlb"] .mlb-centered-hero p{margin:14px auto;max-width:740px}
+body[data-league="mlb"] .mlb-centered-hero .mlb-actions{justify-content:center}
+body[data-league="mlb"] :is(.mlb-directory-shell,.mlb-archive-shell,.mlb-trade-shell) .mlb-card{background:var(--panel);border-color:var(--border);border-radius:18px;padding:20px}
+body[data-league="mlb"] .mlb-team-directory{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+body[data-league="mlb"] .mlb-team-directory .mlb-card{transition:transform .15s,border-color .15s,background .15s}
+body[data-league="mlb"] .mlb-team-directory .mlb-card:hover,body[data-league="mlb"] .mlb-team-directory .mlb-card:focus-visible{transform:translateY(-2px);border-color:var(--accent);background:#18261c;outline:none}
+body[data-league="mlb"] .mlb-team-card-top{min-height:65px;display:grid;align-content:start;gap:4px}
+body[data-league="mlb"] .mlb-team-card-top h2{font-size:1.3rem;display:flex;align-items:center}
+body[data-league="mlb"] .mlb-team-years{font-size:.85rem;color:var(--muted)}
+body[data-league="mlb"] .mlb-outcomes .mlb-statline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+body[data-league="mlb"] .mlb-outcomes .mlb-statline>div{background:rgba(255,255,255,.035);border-radius:10px;padding:10px 3px;text-align:center}
+body[data-league="mlb"] .mlb-outcomes .mlb-statline strong{font-size:1.28rem}
+body[data-league="mlb"] .mlb-outcomes .mlb-statline span{font-size:.72rem}
+body[data-league="mlb"] .mlb-outcomes .mlb-outcome-secondary{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-league="mlb"] .mlb-outcomes .mlb-outcome-secondary>div{background:transparent;padding:5px 3px}
+body[data-league="mlb"] .mlb-outcomes .mlb-outcome-secondary strong{font-size:1rem}
+body[data-league="mlb"] .mlb-outcomes [data-mlb-stat="wins"] strong{color:#88d1a4}
+body[data-league="mlb"] .mlb-outcomes [data-mlb-stat="losses"] strong{color:#ff8a8a}
+body[data-league="mlb"] .mlb-outcomes [data-mlb-stat="even"] strong{color:#d9e4d9}
+body[data-league="mlb"] .mlb-card-link{margin-top:15px;font-size:.91rem;font-weight:700}
+body[data-league="mlb"] .mlb-year-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+body[data-league="mlb"] :is(.mlb-year-tile,.mlb-player-tile){display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:12px;text-decoration:none}
+body[data-league="mlb"] :is(.mlb-year-tile,.mlb-player-tile):hover,body[data-league="mlb"] :is(.mlb-year-tile,.mlb-player-tile):focus-visible{border-color:var(--accent);background:#19271e;outline:2px solid transparent}
+body[data-league="mlb"] .mlb-year-tile{display:grid}
+body[data-league="mlb"] .mlb-year-tile strong{font-family:var(--font-data);font-size:1.45rem}
+body[data-league="mlb"] :is(.mlb-year-tile,.mlb-player-tile) span{color:var(--muted);font-size:.78rem;white-space:nowrap}
+body[data-league="mlb"] .mlb-player-tile strong{overflow-wrap:anywhere}
+body[data-league="mlb"] .mlb-player-directory{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+body[data-league="mlb"] .mlb-row-heading{display:flex;gap:8px;align-items:center;min-width:0}
+body[data-league="mlb"] .mlb-row-marks{display:flex;align-items:center;flex:0 0 auto}
+body[data-league="mlb"] .mlb-row-status{display:flex;flex-wrap:wrap;align-items:center;gap:4px;justify-content:flex-end}
+body[data-league="mlb"] .mlb-row-grade{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--border);border-radius:8px;background:var(--panel-2);padding:3px 6px;font-family:var(--font-data);font-size:.94rem}
+body[data-league="mlb"] .mlb-row-grade img{width:20px;height:19px;margin:0}
+body[data-league="mlb"] .mlb-grade-a{color:#83e0a1}body[data-league="mlb"] .mlb-grade-b{color:#a8dcb6}body[data-league="mlb"] .mlb-grade-c{color:#f2d482}body[data-league="mlb"] .mlb-grade-d{color:#f2ac80}body[data-league="mlb"] .mlb-grade-f{color:#ff9191}
+body[data-league="mlb"] .mlb-trade-shell .mlb-grade-card{border-top:3px solid var(--border);text-align:center}
+body[data-league="mlb"] .mlb-trade-shell .mlb-grade-card .mlb-grade{font-size:3.6rem}
+body[data-league="mlb"] .mlb-trade-shell .mlb-grade-card h2{display:flex;align-items:center;justify-content:center}
+@media(max-width:1020px){body[data-league="mlb"] .mlb-team-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body[data-league="mlb"] :is(.mlb-directory-shell,.mlb-archive-shell,.mlb-trade-shell){padding-top:26px}body[data-league="mlb"] .mlb-row{grid-template-columns:1fr;gap:8px}body[data-league="mlb"] .mlb-row-status{justify-content:flex-start}body[data-league="mlb"] .mlb-year-grid{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}}
+@media(max-width:620px){body[data-league="mlb"] .mlb-team-directory{grid-template-columns:1fr}body[data-league="mlb"] :is(.mlb-directory-shell,.mlb-archive-shell,.mlb-trade-shell) .mlb-card{padding:15px}body[data-league="mlb"] .mlb-trade-shell .mlb-grade-card .mlb-grade{font-size:3rem}}
+
+body[data-league="mlb"] .mlb-status-qualification{color:#f1d792;border-color:#665735;background:rgba(103,84,42,.16)}
+
+body[data-league="mlb"] :is(.mlb-directory-shell,.mlb-archive-shell,.mlb-trade-shell) .mlb-hero h1{font-weight:700}
+body[data-league="mlb"] .mlb-archive-shell .mlb-hero h1{font-size:clamp(2.4rem,5vw,4.5rem);letter-spacing:-.025em}
+body[data-league="mlb"] .mlb-archive-shell .mlb-hero h1 img{width:58px;height:52px;margin-inline-end:.5rem}
+body[data-league="mlb"] .mlb-archive-shell .mlb-outcomes{max-width:980px}
+body[data-league="mlb"] .mlb-archive-shell .mlb-outcomes .mlb-statline:not(.mlb-outcome-secondary) strong{font-size:2rem}
+body[data-league="mlb"] .mlb-partner-details{margin-top:14px}
+body[data-league="mlb"] .mlb-partner-details summary{font-weight:800;color:var(--accent);cursor:pointer;padding:8px 0}
+body[data-league="mlb"] .mlb-year-jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px}
+body[data-league="mlb"] .mlb-year-jump .mlb-button{padding:7px;font-size:.78rem}
+body[data-league="mlb"] :is(.mlb-archive-shell,.mlb-directory-shell,.history-shell) .mlb-row{border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:9px;background:var(--panel-2)}
+body[data-league="mlb"] :is(.mlb-archive-shell,.mlb-directory-shell,.history-shell) .mlb-row:hover{border-color:#4a6954}
+body[data-league="mlb"] .mlb-grade-card .mlb-grade-note{font-size:.87rem;line-height:1.4}
+@media(max-width:620px){body[data-league="mlb"] .mlb-archive-shell .mlb-hero h1 img{width:35px;height:33px}body[data-league="mlb"] .mlb-archive-shell .mlb-outcomes .mlb-statline:not(.mlb-outcome-secondary) strong{font-size:1.45rem}}
+
+body[data-league="mlb"] .mlb-date-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:19px;border:1px solid var(--border);border-radius:4px;padding:1px 3px;font-family:var(--font-body);font-size:8px;line-height:1;color:var(--muted)}
+
+body[data-league="mlb"] .mlb-related-trades .mlb-related-card{padding:14px;display:block;border:1px solid var(--mlb-border);background:#0c1810;min-width:0}
+body[data-league="mlb"] .mlb-related-card h3{font-size:1.15rem;line-height:1.2;margin:6px 0}
+body[data-league="mlb"] .mlb-related-card small{color:var(--mlb-muted)}
+body[data-league="mlb"] .mlb-related-card:focus-visible{outline:2px solid var(--accent)}

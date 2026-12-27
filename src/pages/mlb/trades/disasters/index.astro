@@ -1,0 +1,13 @@
+---
+import trades from "../../../../data/mlb/trades.json";
+import players from "../../../../data/mlb/players.json";
+import teams from "../../../../data/mlb/teams.json";
+import PrivateMlbAnglePage from "../../../../lib/mlb/PrivateMlbAnglePage.astro";
+import {buildMlbHomepageModel} from "../../../../lib/mlb/build-homepage-model.mjs";
+const model=buildMlbHomepageModel({trades,players,teams});
+---
+<PrivateMlbAnglePage eyebrow="MLB TRADE VERDICTS"
+  title="MLB Trade Disasters"
+  description="Trades with the costliest documented playing-return outcomes."
+  criteria="Up to 100 completed MLB-to-MLB deals in which a team earned D+ or lower and the two grades differ by at least five steps. Cash purchases and unfinalized grades are excluded."
+  items={model.disasters}/>

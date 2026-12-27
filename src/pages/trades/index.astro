@@ -56,7 +56,7 @@ const formatTeamName = (slug = "") =>
           <div class="meta">
             <span>Tier: {trade.tier}</span>
             <span>Confidence: {trade.confidence}</span>
-            {trade.publishStatus !== "ready" && (
+            {trade.publishStatus !== "ready" && trade.publishStatus !== "provisional" && (
               <span class="status">
                 {trade.publishStatus}
               </span>

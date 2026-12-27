@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MlbBreadcrumbs from "../../lib/mlb/MlbBreadcrumbs.astro";
+import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
+import {directTradeRankings} from "../../lib/mlb/most-traded-players.mjs";
+import {tradePath,getDate,rawArchiveKey,label} from "../../lib/mlb/archive-data.mjs";
+import "../../lib/mlb/mlb-archive.css";
+const rows=directTradeRankings.filter(r=>r.rank<=50);
+const title="Most-Traded MLB Players: Trade History Rankings | TradeVerdicts";
+const description="Discover the most frequently traded players in the TradeVerdicts MLB database, with every verified trade, date and team involved.";
+const leaders=rows.filter(r=>r.rank===1);
+const json=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Most-traded players in the MLB trade database","itemListElement":rows.map((r,i)=>({"@type":"ListItem",position:i+1,name:r.name,url:new URL(r.path,Astro.site).href}))}).replace(/</g,"\\u003c");
+---
+<BaseLayout {title} {description} navigationContext="mlb" indexEligible={false} adEligible={false}>
+<Fragment slot="head"><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><script is:inline type="application/ld+json" set:html={json}/></Fragment>
+<main class="mlb-main">
+<MlbBreadcrumbs items={[{name:"MLB",href:"/mlb/"},{name:"Players",href:"/mlb/players/"}]} current="Most-Traded Players"/>
+<section class="mlb-hero">
+ <p class="mlb-eyebrow">MLB TRADE DATABASE</p>
+ <h1>Most-Traded Players in MLB Trade History</h1>
+ <p>Which players have changed teams through trades most often? Our rankings count each verified transaction between MLB franchises, with the entire trade history available below.</p>
+ <p>{leaders.length>1?leaders.map(r=>r.name).join(", ")+" share the top spot":leaders[0]?.name+" leads the archive"} with {leaders[0]?.count} recorded {leaders[0]?.count===1?"trade":"trades"} apiece.</p>
+ <nav class="mlb-actions"><a class="mlb-button" href="/mlb/players/">Browse all players</a><a class="mlb-button" href="/master-search/">Master Search</a></nav>
+</section>
+<section class="mlb-card rank-explanation"><h2>How the Rankings Work</h2><p>Each distinct trade counts once for an identified player, including verified player-for-cash deals and named players completing an earlier trade. We exclude free-agent signings, waiver claims, unidentified returns, draft selections and minor-league-only club transactions. Players with equal counts share a ranking. These figures describe our verified database rather than an official MLB record book.</p></section>
+<section class="mlb-card"><h2>Trade Count Leaders</h2><p>Top 50 positions, including all ties. Expand a player's list to see the individual transactions.</p>
+{rows.map(r=><article class="rank-row" data-player-slug={r.slug}>
+ <div class="rank-heading"><b class="rank-number">{r.rank}</b><div><h3><a href={r.path}>{r.name}</a></h3><span>{r.firstYear===r.lastYear?r.firstYear:r.firstYear+"-"+r.lastYear}</span></div><strong>{r.count} {r.count===1?"trade":"trades"}</strong></div>
+ <details><summary>View {r.name}'s trades</summary><ul>{r.trades.map(t=><li><time>{getDate(t)}</time><span class="rank-marks">{t.teams.map(k=><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>)}</span><a href={tradePath(t)}>{t.headline}</a></li>)}</ul></details>
+ </article>)}
+</section></main>
+</BaseLayout>
+<style>
+.rank-row{padding:16px 0;border-top:1px solid var(--mlb-border)}
+.rank-heading{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center}
+.rank-heading h3{margin:0!important;font-size:1.35rem}
+.rank-heading h3 a{color:var(--text);text-decoration:none}
+.rank-heading h3 a:hover{text-decoration:underline}
+.rank-heading span,.rank-row time{color:var(--mlb-muted);font-size:.86rem}
+.rank-number{font-size:1.7rem;font-family:"Barlow Condensed",sans-serif;color:var(--accent)}
+.rank-heading>strong{color:var(--accent);white-space:nowrap}
+.rank-row details{margin:10px 0 0 62px}
+.rank-row summary{color:var(--accent);cursor:pointer;font-weight:700}
+.rank-row ul{list-style:none;padding:0;margin:10px 0 0}
+.rank-row li{display:grid;grid-template-columns:minmax(90px,130px) auto minmax(0,1fr);gap:10px;align-items:center;border-top:1px solid var(--mlb-border);padding:9px 0}
+.rank-row li a{color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+.rank-row li a:hover{text-decoration:underline}
+@media(max-width:600px){.rank-heading{grid-template-columns:32px minmax(0,1fr) auto;gap:8px}.rank-row details{margin-left:0}.rank-row li{grid-template-columns:1fr auto}.rank-row li a{grid-column:1/-1}}
+</style>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import MlbBreadcrumbs from "../../../lib/mlb/MlbBreadcrumbs.astro";
+import {deadlines,deadlineRows,deadlinePath,dateText} from "../../../lib/mlb/deadline-data.mjs";
+import "../../../lib/mlb/mlb-archive.css";
+const title="MLB Trade Deadline History: Dates and Trade Grades | TradeVerdicts";
+const description="Explore MLB trade deadline history from 2019 to 2026, with deadline dates, notable deals and linked trade grades for each season.";
+---
+<BaseLayout {title} {description} navigationContext="mlb" indexEligible={false} adEligible={false}>
+<main class="mlb-main"><MlbBreadcrumbs items={[{name:"MLB",href:"/mlb/"}]} current="Trade Deadline History"/>
+<section class="mlb-hero"><p class="mlb-eyebrow">MLB TRADE DATABASE</p><h1>MLB Trade Deadline History</h1><p>Track the deals that shaped pennant races and changed franchises. Choose a season to see its official deadline date, notable moves and recorded trade grades.</p></section>
+<section class="mlb-card"><h2>Trade Deadline Dates by Year</h2><p>MLB removed the August waiver-trade period in 2019. The deadline usually fell at the end of July until MLB gained flexibility to schedule it within a short window in late July or early August. The shortened 2020 season had an August 31 deadline.</p><p>See MLB's <a href="https://www.mlb.com/glossary/transactions/trade-deadline" target="_blank" rel="noopener noreferrer">official trade deadline rules</a>.</p></section>
+<div class="mlb-grid">{deadlines.map(c=><a class="mlb-card deadline-year" href={deadlinePath(c.year)}><h2>{c.year} MLB Trade Deadline</h2><p>{dateText(c.date)} | {c.time}</p><strong>{deadlineRows(c).length} recorded trades</strong><p>{c.context}</p><span>Explore the trades and grades &rarr;</span></a>)}</div>
+</main></BaseLayout>
+<style>.deadline-year{display:flex;flex-direction:column;gap:4px;min-width:0}.deadline-year span{color:var(--accent);font-weight:800}.deadline-year strong{color:var(--text)}</style>

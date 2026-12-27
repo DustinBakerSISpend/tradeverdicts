@@ -1,0 +1,13 @@
+---
+import trades from "../../../../data/mlb/trades.json";
+import players from "../../../../data/mlb/players.json";
+import teams from "../../../../data/mlb/teams.json";
+import PrivateMlbAnglePage from "../../../../lib/mlb/PrivateMlbAnglePage.astro";
+import {buildMlbHomepageModel} from "../../../../lib/mlb/build-homepage-model.mjs";
+const model=buildMlbHomepageModel({trades,players,teams});
+---
+<PrivateMlbAnglePage eyebrow="MLB TRADE VERDICTS"
+  title="MLB Blockbuster Trades"
+  description="Baseball’s most consequential and widely recognized transactions, matched to the trade archive."
+  criteria="Landmark deals selected from official MLB historical reporting and matched by date, exact named asset and both franchise identities. Selection is about historical significance, not grade rank; no unfinalized comparative grade is displayed."
+  items={model.blockbusters} researchSources={model.researchSources}/>

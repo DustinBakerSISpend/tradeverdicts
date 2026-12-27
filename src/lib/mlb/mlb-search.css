@@ -1,0 +1,55 @@
+/* Mirror the established NFL/NBA search layout in the MLB forest-green palette. */
+.tv-mlb-search{--search-accent:#a2c9a4;--search-link:#b2d6b2;--search-border:rgba(135,164,142,.24);--search-bg:#101b16;--search-text:#f2f7f2;--search-muted:#bdcec2;width:min(1120px,calc(100% - 32px));margin:auto;padding:56px 0 80px;color:var(--search-text);min-width:0}
+.tv-mlb-search [hidden]{display:none!important}
+.tv-mlb-search .search-hero,.tv-mlb-search .search-box,.tv-mlb-search .search-starter,.tv-mlb-search .search-empty{border:1px solid var(--search-border);background:var(--search-bg);border-radius:24px}
+.tv-mlb-search .search-hero{padding:44px;background:radial-gradient(circle at top left,rgba(63,111,76,.32),transparent 32rem),linear-gradient(135deg,#13251b,#0b1711)}
+.tv-mlb-search h1{max-width:900px;margin:0 0 16px;color:var(--search-text);font-size:clamp(2.25rem,4.5vw,4.25rem);line-height:1.03;letter-spacing:0;font-weight:900}
+.tv-mlb-search h2,.tv-mlb-search h3,.tv-mlb-search p{margin-top:0}
+.tv-mlb-search .search-eyebrow{margin:0 0 10px;color:var(--search-accent);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.tv-mlb-search .search-hero>p:not(.search-eyebrow),.tv-mlb-search .section-head p,.tv-mlb-search .search-starter p,.tv-mlb-search .search-empty p{color:var(--search-muted);line-height:1.65}
+.tv-mlb-search .big-search{margin-top:28px}
+.tv-mlb-search label span,.tv-mlb-search .big-search label{display:block;margin-bottom:8px;color:#dce9df;font-size:.78rem;font-weight:800;letter-spacing:.10em;text-transform:uppercase}
+.tv-mlb-search .big-search div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.tv-mlb-search input,.tv-mlb-search select{box-sizing:border-box;width:100%;min-width:0;min-height:54px;padding:0 16px;border:1px solid rgba(135,164,142,.34);border-radius:16px;background:#0b1610;color:var(--search-text);font:inherit;color-scheme:dark}
+.tv-mlb-search input::placeholder{color:#849b89}
+.tv-mlb-search button{min-height:54px;padding:0 22px;border:1px solid #55775a;border-radius:16px;background:#294735;color:#f5fbf5;cursor:pointer;font:inherit;font-weight:900}
+.tv-mlb-search button:hover{background:#385a42}
+.tv-mlb-search :is(a,button,input,select):focus-visible{outline:2px solid var(--search-accent);outline-offset:3px}
+.tv-mlb-search .search-box,.tv-mlb-search .search-starter,.tv-mlb-search .search-empty{margin-top:28px;padding:30px}
+.tv-mlb-search .section-head{display:flex;justify-content:space-between;gap:28px;margin-bottom:24px}
+.tv-mlb-search .section-head h2,.tv-mlb-search .results-head h2,.tv-mlb-search .search-starter h2{margin-bottom:8px;color:var(--search-text);font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:0}
+.tv-mlb-search .field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.tv-mlb-search .field-grid button{width:100%;grid-column:1/-1}
+.tv-mlb-search .results{margin-top:28px;scroll-margin-top:96px}
+.tv-mlb-search.search-active{padding-top:28px}
+.tv-mlb-search.search-active .results{margin-top:0}
+.tv-mlb-search.search-active .search-hero{margin-top:24px;padding:22px}
+.tv-mlb-search.search-active .search-hero .search-eyebrow{display:none}
+.tv-mlb-search.search-active .search-hero h1{font-size:clamp(1.3rem,2.6vw,1.8rem);margin-bottom:8px;letter-spacing:0}
+.tv-mlb-search.search-active .search-box{margin-top:14px;padding:22px}
+.tv-mlb-search.search-active .section-head{margin-bottom:16px}
+.tv-mlb-search.search-active .section-head h2{font-size:1.2rem}
+.tv-mlb-search .results-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.tv-mlb-search .results-head a,.tv-mlb-search .search-browse a{color:var(--search-link);font-weight:800;text-decoration:none}
+.tv-mlb-search .search-result-actions{display:flex;flex-wrap:wrap;gap:12px}
+.tv-mlb-search .search-result-actions a:hover,.tv-mlb-search .search-browse a:hover{text-decoration:underline}
+.tv-mlb-search #resultQuery{color:var(--search-muted);margin-bottom:0;font-size:.9rem;overflow-wrap:anywhere}
+.tv-mlb-search .results-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:980px}
+.tv-mlb-search .search-related-card{box-sizing:border-box;display:block;padding:14px 16px;border:1px solid var(--search-border);border-radius:10px;background:#101d16;color:inherit;text-decoration:none;min-width:0}
+.tv-mlb-search .search-related-card:hover{border-color:#638d69;background:#16271d}
+.tv-mlb-search .search-related-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:8px}
+.tv-mlb-search .search-related-verdict{color:var(--search-link);font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.tv-mlb-search .search-related-date{color:var(--search-muted);font-size:.86rem;text-align:right;flex-shrink:0;max-width:40%}
+.tv-mlb-search .search-related-summary{margin:0;color:#bcd0bf;line-height:1.55;font-size:.92rem}
+.tv-mlb-search .search-team-row{display:flex;flex-wrap:wrap;gap:6px 15px;margin:0 0 8px}
+.tv-mlb-search .search-team{display:inline-flex;gap:5px;align-items:center;min-width:0;color:#d9e7da;font-size:.82rem;line-height:1.2}
+.tv-mlb-search .search-mark{width:29px;height:25px;object-fit:contain;flex-shrink:0}
+.tv-mlb-search .search-mark-fallback{display:inline-flex;align-items:center;justify-content:center;width:27px;height:22px;flex:0 0 27px;border:1px solid #355741;border-radius:4px;font-size:8px;color:#d5e6d8;background:#1a3022;font-weight:900}
+.tv-mlb-search .search-team-grade{padding:3px 5px;border-radius:4px;border:1px solid #385842;font-weight:800}
+.tv-mlb-search .more-row{margin-top:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;max-width:980px}
+.tv-mlb-search .more-row p{margin:0;color:var(--search-muted)}
+.tv-mlb-search .search-browse{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tv-mlb-search .search-browse a{border:1px solid #355741;background:#1d3627;padding:10px 14px;border-radius:7px}
+@media(min-width:1000px){.tv-mlb-search .field-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.tv-mlb-search .field-grid button{grid-column:auto}}
+@media(max-width:900px){.tv-mlb-search .search-hero{padding:30px}.tv-mlb-search.search-active{width:min(100% - 20px,1120px);padding-top:18px}.tv-mlb-search.search-active .search-hero,.tv-mlb-search.search-active .search-box{padding:18px}.tv-mlb-search .section-head,.tv-mlb-search .results-head{display:grid;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tv-mlb-search{padding-top:26px}.tv-mlb-search .search-hero,.tv-mlb-search .search-box,.tv-mlb-search .search-starter{padding:22px}.tv-mlb-search .big-search div,.tv-mlb-search .field-grid{grid-template-columns:minmax(0,1fr)}.tv-mlb-search .search-related-head{flex-direction:column;gap:4px}.tv-mlb-search .search-related-date{text-align:left;max-width:none}.tv-mlb-search .more-row{align-items:stretch;flex-direction:column}.tv-mlb-search .search-browse a{width:100%;box-sizing:border-box;text-align:center}}

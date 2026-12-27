@@ -1,0 +1,10 @@
+---
+import MlbArchive from '../../../lib/mlb/MlbArchive.astro';
+import {teamArchiveDisplayName} from '../../../lib/mlb/identity-display.mjs';
+import {teamsByKey,teamLabel,categoryLabel,outcomes,relatedTeams} from '../../../lib/mlb/archive-data.mjs';
+export function getStaticPaths(){return [...teamsByKey].map(([k,rows])=>({params:{slug:k},props:{k,rows}}));}
+const {k,rows}=Astro.props;
+const name=teamArchiveDisplayName(k);
+const stats=outcomes(k,rows);
+---
+<MlbArchive heading={name+' Trade History'} description={'Explore '+name+"'s "+rows.length+' trades and acquisitions, organized by year with grades and sources.'} subtitle={categoryLabel(k)+' · Wins, losses and even results compare grades. N/A means the grades cannot be compared; Pending and Review mark unfinished assessments.'} rows={rows} related={relatedTeams(k)} stats={stats} teamSlug={k}/>
