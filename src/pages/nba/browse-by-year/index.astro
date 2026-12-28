@@ -27,7 +27,7 @@ const launchPolicy = getNbaRoutePolicy({
 
 <BaseLayout
   title="Browse NBA Trades by Year | Trade Verdicts"
-  description="Browse every canonical NBA trade record by transaction year."
+  description="Browse every NBA trade by transaction year."
   indexEligible={launchPolicy.indexEligible}
   adEligible={launchPolicy.adEligible}
   robots={launchPolicy.robots}
@@ -45,7 +45,7 @@ const launchPolicy = getNbaRoutePolicy({
     <p class="eyebrow">NBA TRADE TOOLS</p>
     <h1>Browse NBA Trades by Year</h1>
     <p class="intro">
-      Browse {trades.filter(isActiveNbaTrade).length.toLocaleString()} canonical NBA trades across
+      Browse {trades.filter(isActiveNbaTrade).length.toLocaleString()} NBA trades across
       {years.length.toLocaleString()} represented transaction years.
     </p>
 

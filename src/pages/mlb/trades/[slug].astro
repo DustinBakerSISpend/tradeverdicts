@@ -1,4 +1,5 @@
 ---
+import { cleanReaderCopy, cleanReaderHeading } from "../../../utils/readerCopy.mjs";
 import { readableTradeParagraphs } from "../../../utils/tradeAnalysisCards.mjs";
 import social from '../../../data/mlb/social-images.json';
 import { getMlbRoutePolicy } from '../../../lib/mlb/launch-controls.mjs';
@@ -17,7 +18,7 @@ const canonicalURL=new URL(Astro.url.pathname,Astro.site);
 const policy=getMlbRoutePolicy(Astro.url.pathname);
 const metaTitle=q.seoTitle||q.title;
 const socialImage=new URL(social.bySlug[q.slug]||social.default,Astro.site).href;
-const metaDescription=String(q.seoDescription||q.description||'').replace(/\s+/g,' ').trim();
+const metaDescription=cleanReaderCopy(q.seoDescription||q.description||'').replace(/\s+/g,' ').trim();
 const verdict=s=>/verdict/i.test(s.heading||'');
 const srcName=u=>{try{const url=new URL(u);const n=url.hostname.replace(/^www\./,'');return n==='statsapi.mlb.com'?url.pathname.includes('transactions')?'MLB transaction records':'MLB statistical records':n==='mlb.com'?'Official MLB or club record':n}catch{return 'Source'}};
 ---
@@ -29,7 +30,7 @@ const srcName=u=>{try{const url=new URL(u);const n=url.hostname.replace(/^www\./
 <div class="mlb-score-grid" style={'--team-columns:'+q.teams.length}>{q.teams.map(t=><section class="mlb-card mlb-grade-card" data-grade-team={t}><h2><MlbTeamBadge teamSlug={rawArchiveKey(q,t)} teamLabel={label(q,t)}/>{label(q,t)}</h2><div class:list={['mlb-grade','mlb-grade-'+displayGrade(q.grades[t]).charAt(0).toLowerCase()]} data-grade>{displayGrade(q.grades[t])}</div></section>)}</div>
 <div class="mlb-score-grid" style={'--team-columns:'+q.teams.length}>{q.teams.map(t=><section class="mlb-card"><h2>{label(q,t)} Received</h2><ul class="mlb-assets">{q.assets.filter(a=>a.toTeam===t).map(a=><li><span class="mlb-pill">{({"ptbnl":"Player to be named","cash":"Cash","player":"Player","rights":"Rights","international_bonus_pool":"Bonus pool money"})[a.type]||a.type.replaceAll('_',' ')}</span>{a.selectedPlayer?<><span>{a.asset}</span><span> (later selected {a.playerSlug?<a href={playerPath(a.playerSlug)}>{a.selectedPlayer}</a>:a.selectedPlayer})</span></>:a.playerSlug?<a href={playerPath(a.playerSlug)}>{a.asset}</a>:a.playerSearch?<a href={'/mlb/search/?q='+encodeURIComponent(a.playerSearch)}>{a.asset}</a>:<span>{a.asset}</span>}{a.settlementDate&&<small> — settlement {a.settlementDate}</small>}</li>)}{!q.assets.some(a=>a.toTeam===t)&&<li>Return not established in the available record.</li>}</ul></section>)}</div>
 {(q.unallocatedAssets?.length>0||q.assets.some(a=>!a.fromTeam||!a.toTeam))&&<section class="mlb-card"><h2>Unconfirmed trade terms</h2><ul>{[...(q.unallocatedAssets||[]),...q.assets.filter(a=>!a.toTeam)].map(a=><li>{a.asset}</li>)}</ul><p>The available records do not establish all the terms of this deal.</p></section>}
-<section class="analysis tv-analysis-card-panel"><div class="tv-analysis-heading"><h2>Trade Analysis</h2></div>{q.showTradeSummary&&readableTradeParagraphs(q.tradeSummary).map(paragraph => <p>{paragraph}</p>)}<div class="tv-analysis-grid">{q.sections.map(z=><div class:list={['tv-analysis-card',{'tv-analysis-card--verdict':verdict(z)}]}><h3>{z.heading}</h3>{readableTradeParagraphs(z.body).map(p=><p>{p}</p>)}</div>)}</div></section>
+<section class="analysis tv-analysis-card-panel"><div class="tv-analysis-heading"><h2>Trade Analysis</h2></div>{q.showTradeSummary&&readableTradeParagraphs(q.tradeSummary).map(paragraph => <p>{paragraph}</p>)}<div class="tv-analysis-grid">{q.sections.filter(z=>cleanReaderCopy(z.body)).map(z=><div class:list={['tv-analysis-card',{'tv-analysis-card--verdict':verdict(z)}]}><h3>{cleanReaderHeading(z.heading)}</h3>{readableTradeParagraphs(z.body).map(p=><p>{p}</p>)}</div>)}</div></section>
 <details class="tv-analysis-sources" style="margin:18px 0"><summary>Sources · {q.sources.length} references</summary><ul>{q.sources.map((u,i)=><li><a href={u} rel="noopener noreferrer" target="_blank">{srcName(u)} ({i+1})</a></li>)}</ul></details>
 {related.length>0&&<section class="mlb-card mlb-related-trades"><h2>Related MLB Trades</h2><div class="mlb-grid">{related.map(({trade,players,samePair})=><a class="mlb-card mlb-related-card" href={tradePath(trade)}><div class="mlb-date">{getDate(trade)}</div><h3>{trade.headline}</h3><small>{players.length?"Involving "+players.join(" and "):samePair?"Same trade partners":"Related trade"}</small></a>)}</div></section>}
 <nav class="mlb-actions"><a class="mlb-button" href="/mlb/">MLB Home</a><a class="mlb-button" href="/mlb/teams/">Browse Teams</a><a class="mlb-button" href="/mlb/players/">Browse Players</a><a class="mlb-button" href="/mlb/search/">Find a Trade</a></nav>

@@ -55,7 +55,7 @@ export function getStaticPaths() {
       const model = archive
         ? {
             ...baseModel,
-            description: `${archive.name} appears in ${archive.total} canonical NBA trade record${archive.total === 1 ? "" : "s"} across its confirmed franchise lineage.`,
+            description: `${archive.name} appears in ${archive.total} NBA trade${archive.total === 1 ? "" : "s"} throughout franchise history.`,
             linkedTradeCount: archive.total,
             lineageSourceSlugs: archive.sourceSlugs,
             links: archive.tradeLinks,

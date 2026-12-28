@@ -1,3 +1,4 @@
+import { cleanReaderCopy, cleanReaderHeading } from './readerCopy.mjs';
 // Presentation only. Preserve every original heading, paragraph and order.
 const verdictHeading = heading => /^(?:final verdict|verdict|final assessment|overall verdict|final judgment|the verdict)\s*:?$/iu.test(String(heading || '').trim());
 
@@ -6,8 +7,8 @@ export function splitNflAnalysis(value) {
     const lines = block.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     const first = lines[0] || '';
     const heading = first.length <= 140 && !/[.!?]$/.test(first);
-    if (heading && lines.length > 1) return [{type:'heading',text:first},{type:'paragraph',text:lines.slice(1).join(' ')}];
-    return [{type:heading?'heading':'paragraph',text:lines.join(' ')}];
+    if (heading && lines.length > 1) return [{type:'heading',text:cleanReaderHeading(first)},{type:'paragraph',text:lines.slice(1).join(' ')}];
+    return [{type:heading?'heading':'paragraph',text:heading?cleanReaderHeading(lines.join(' ')):lines.join(' ')}];
   });
 }
 
@@ -40,7 +41,7 @@ const countWords = value => value.trim().split(/\s+/u).filter(Boolean).length;
 const abbreviation = /(?:\b(?:Jr|Sr|St|Mt|Mr|Mrs|Ms|Dr|Prof|vs|No|Nos|Inc|Ltd|Co|U\.S|U\.K|e\.g|i\.e)|(?:\b[A-Z]\.)*[A-Z])\.$/u;
 
 export function readableTradeParagraphs(value) {
-  return String(value ?? '').split(/\r?\n\s*\r?\n/u).map(x => x.trim()).filter(Boolean).flatMap(block => {
+  return cleanReaderCopy(value).split(/\r?\n\s*\r?\n/u).map(x => x.trim()).filter(Boolean).flatMap(block => {
     const words = countWords(block);
     if (words < 95 && block.length < 620) return [block];
     const sentences = [];

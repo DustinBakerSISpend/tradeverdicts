@@ -7,7 +7,7 @@ export function GET(){
  for(const [day,rows] of datesByDay){
   data[day]=rows.map(q=>({slug:q.slug,headline:q.headline,date:q.date,assessmentClass:assessmentClass(q),teams:q.teams.map(t=>{
    const k=rawArchiveKey(q,t),name=label(q,t),mark=logos.teams[k];
-   return {slug:k,label:name,grade:displayGrade(q.grades[t]),logoSrc:mark?.approvedPrivatePreview&&norm(name)===norm(mark.name)?mark.src:null,badge:mark?.abbreviation||name.split(/\s+/).map(x=>x[0]).join("").slice(0,3),gradeNote:gradeNote(q,t)}
+   return {slug:k,label:name,grade:displayGrade(q.grades[t]),logoSrc:mark?.approvedPrivatePreview&&norm(name)===norm(mark.name)?mark.src:null,badge:mark?.abbreviation||name.split(/\s+/).map(x=>x[0]).join("").slice(0,3)}
   })}));
  }
  return new Response(JSON.stringify(data),{headers:{"content-type":"application/json; charset=utf-8","x-robots-tag":"noindex"}});

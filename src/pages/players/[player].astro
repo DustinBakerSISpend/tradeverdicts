@@ -426,7 +426,7 @@ const description = hasOnlyDirectPlayerTrades
     ? `Explore ${publicProfileName}'s documented player trades and related draft-pick transactions. Compare actual exchanged assets, original grades and verdicts.`
     : draftPickLineageCount > 0
       ? sourcedPublicIdentity?.description || sourcedPickDescription || `See NFL trades of draft selections later linked to ${publicProfileName}. These records trace traded picks, not a documented player transfer. Explore sources and verdicts.`
-      : `Explore NFL transactions linked to ${publicProfileName}, with recorded assets, teams, grades, historical context and source-backed verdicts.`;
+      : `Explore NFL transactions linked to ${publicProfileName}, with recorded assets, teams, grades, historical context and trade verdicts.`;
 
 const pageUrl = new URL(
   `/players/${player.slug}/`,
@@ -637,7 +637,7 @@ const tradeCards = [...relatedTrades].sort(
             ) : (
               <p>
                 The player-to-trade relationship is explicit in the database,
-                although the canonical asset line does not contain an exact
+                although the trade details does not contain an exact
                 normalized name match for {publicProfileName}.
               </p>
             )}

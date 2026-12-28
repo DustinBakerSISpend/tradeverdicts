@@ -1,4 +1,5 @@
 ---
+import { cleanReaderHeading } from "../../utils/readerCopy.mjs";
 import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { splitNflAnalysis, groupAnalysisBlocks } from "../../utils/tradeAnalysisCards.mjs";
@@ -598,7 +599,7 @@ const teamPairPath =
               {analysisCards.map(card => (
                 <div class:list={["analysis-section", "tv-analysis-card", {"tv-analysis-card--verdict": card.verdict}]}>
                   {card.blocks.map(block => block.type === "heading"
-                    ? <h3 class="analysis-subhead">{block.text}</h3>
+                    ? <h3 class="analysis-subhead">{cleanReaderHeading(block.text)}</h3>
                     : readableTradeParagraphs(block.text).map(paragraph => <p>{paragraph}</p>))}
                 </div>
               ))}

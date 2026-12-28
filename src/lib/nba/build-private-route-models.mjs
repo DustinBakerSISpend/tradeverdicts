@@ -113,7 +113,7 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
     routeType: "trade_index",
     path: "/nba/trades/",
     title: previewTitle("NBA Trades"),
-    description: `${activeTrades.length} canonical NBA trade records.`,
+    description: `${activeTrades.length} NBA trades.`,
     entityId: null,
     links: activeTrades
       .slice()
@@ -284,7 +284,7 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
       routeType: "team_detail",
       path: teamPath(team.slug),
       title: previewTitle(`${team.name} Trade History`),
-      description: `${team.name} appears in ${linkedTrades.length} canonical NBA trade record${linkedTrades.length === 1 ? "" : "s"}.`,
+      description: `${team.name} appears in ${linkedTrades.length} NBA trade${linkedTrades.length === 1 ? "" : "s"}.`,
       entityId: team.slug,
       team: {
         slug: team.slug,

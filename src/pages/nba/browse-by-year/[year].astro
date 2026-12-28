@@ -59,7 +59,7 @@ const launchPolicy = getNbaRoutePolicy({
 
 <BaseLayout
   title={`${year} NBA Trades | Trade Verdicts`}
-  description={`Browse ${yearTrades.length} canonical NBA trade records from ${year}.`}
+  description={`Browse ${yearTrades.length} NBA trades from ${year}.`}
   indexEligible={launchPolicy.indexEligible}
   adEligible={launchPolicy.adEligible}
   robots={launchPolicy.robots}
@@ -78,7 +78,7 @@ const launchPolicy = getNbaRoutePolicy({
     <h1>{year} NBA Trades</h1>
 
     <p class="intro">
-      {yearTrades.length.toLocaleString()} canonical NBA
+      {yearTrades.length.toLocaleString()} NBA
       trade{yearTrades.length === 1 ? "" : "s"} from {year}.
     </p>
 
