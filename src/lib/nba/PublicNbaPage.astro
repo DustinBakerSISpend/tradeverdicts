@@ -1,5 +1,8 @@
 ---
-import { cleanReaderHeading } from "../../utils/readerCopy.mjs";
+import ArchivePagination from "../../components/ArchivePagination.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import {cleanReaderCopy,readerSourceLabel,cleanReaderHeading } from "../../utils/readerCopy.mjs";
 import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import trades from "../../data/nba/trades.json";
@@ -15,6 +18,7 @@ import { resolveTeamLogo, teamLogoRegistry, getTeamLogoSeason } from "../../util
 const {
   model,
   renderedLinks: suppliedRenderedLinks = [],
+  archivePagination = null,
 } = Astro.props;
 const publicFacing =
   model?.privacy?.publishStatus === "public";
@@ -154,22 +158,12 @@ const useCanonicalSourceLedAnalysis =
   ) &&
   tradeView.analysisSections.length > 0;
 const canonicalTradeSources = canonicalTrade
-  ? [
-      ...new Map(
-        (Array.isArray(canonicalTrade.sources) ? canonicalTrade.sources : [])
-          .filter((source) => source?.url)
-          .map((source) => [
-            source.url,
-            {
-              url: source.url,
-              label:
-                String(source.label ?? "").trim() ||
-                String(source.sourceType ?? "").trim() ||
-                "Research source",
-            },
-          ]),
-      ).values(),
-    ]
+  ? [...new Map([
+      ...(Array.isArray(canonicalTrade.sources)?canonicalTrade.sources:[]),
+      ...(Array.isArray(tradeEditorial?.sources)?tradeEditorial.sources:[]),
+    ].filter(source=>source?.url && /^https?:\/\//i.test(source.url)).map(source=>[
+      source.url,{url:source.url,label:readerSourceLabel(source,source.url)}
+    ])).values()]
   : [];
 const teamCoverage =
   model.routeType === "team_detail"
@@ -185,7 +179,7 @@ const careerTradeHistory =
         Number(left.number ?? 0) - Number(right.number ?? 0),
       )
     : [];
-const hasCareerTradeHistory = careerTradeHistory.length > 0;
+const hasCareerTradeHistory = !model.nonPlayerAsset && careerTradeHistory.length > 0;
 const details = [];
 
 if (model.routeType === "player_detail") {
@@ -291,7 +285,7 @@ const showFilter = renderedLinks.length > 16;
       tradeView.available ? "true" : "false"
     }
   >
-    <header class:list={["site-header", { "site-header--master": masterHeader }]}>
+    {publicFacing ? <SiteHeader league="nba"/> : (    <header class:list={["site-header", { "site-header--master": masterHeader }]}>
       {masterHeader ? (
         <a class="master-brand" href="/nba/" aria-label="TradeVerdicts NBA home">
           <img src="/logo.png" alt="TradeVerdicts" />
@@ -305,7 +299,7 @@ const showFilter = renderedLinks.length > 16;
         <a href="/nba/players/">Players</a>
         <a href="/nba/search/">Search</a>
       </nav>
-          </header>
+          </header>)}
 
     <main class:list={{ "nba-team-page": teamPage }}>
 
@@ -320,7 +314,6 @@ const showFilter = renderedLinks.length > 16;
             <div class="badges">
               <span>{tradeView.formattedTradeDate}</span>
               <span>{tradeView.teamCards.some(team => hasNbaTeamLogo(team.slug)) ? tradeView.teamCards.map((team, i) => <>{i > 0 && " / "}{hasNbaTeamLogo(team.slug) && <TeamLogo league="nba" teamSlug={team.slug} season={tradeLogoSeason} />}{team.name}</>) : tradeView.teamLabel}</span>
-              <span>Record confidence: {tradeView.confidence}</span>
                           </div>
           </section>
 
@@ -465,20 +458,7 @@ const showFilter = renderedLinks.length > 16;
                 </p>
               </div>
 
-              {tradeEditorial?.sources?.length > 0 && (
-                <details class="analysis trade-editorial-sources">
-                  <summary>Research sources ({tradeEditorial.sources.length})</summary>
-                  <ul>
-                    {tradeEditorial.sources.map((source) => (
-                      <li>
-                        <a href={source.url} target="_blank" rel="noreferrer">
-                          {source.publisher}: {source.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
+
             </section>
           ) : useCanonicalSourceLedAnalysis && !tradeEditorial ? (
             <section
@@ -510,26 +490,7 @@ const showFilter = renderedLinks.length > 16;
                 </div>
               </section>
 
-              {canonicalTradeSources.length > 0 && (
-                <details class="analysis trade-editorial-sources tv-analysis-sources">
-                  <summary>
-                    Research sources ({canonicalTradeSources.length})
-                  </summary>
-                  <ul>
-                    {canonicalTradeSources.map((source) => (
-                      <li>
-                        <a
-                          href={source.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {source.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
+
             </section>
           ) : tradeEditorial ? (
             <section
@@ -579,24 +540,7 @@ const showFilter = renderedLinks.length > 16;
                 </section>
               )}
 
-              <details class="analysis trade-editorial-sources tv-analysis-sources">
-                <summary>
-                  Research sources ({tradeEditorial.sources.length})
-                </summary>
-                <ul>
-                  {tradeEditorial.sources.map((source) => (
-                    <li>
-                      <a
-                        href={source.url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {source.publisher}: {source.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
+
             </section>
           ) : (
             tradeView.analysisSections.length > 0 && (
@@ -615,7 +559,7 @@ const showFilter = renderedLinks.length > 16;
                       )}
                       {section.blocks.map((block) =>
                         block.type === "heading" ? (
-                          <h4 class="analysis-subhead">{block.text}</h4>
+                          <h4 class="analysis-subhead">{cleanReaderHeading(block.text)}</h4>
                         ) : (
                           readableTradeParagraphs(block.text).map(paragraph => <p>{paragraph}</p>)
                         )
@@ -627,6 +571,7 @@ const showFilter = renderedLinks.length > 16;
             )
           )}
 
+          {canonicalTradeSources.length>0&&<details class="analysis trade-editorial-sources tv-analysis-sources"><summary>Research sources ({canonicalTradeSources.length})</summary><ul>{canonicalTradeSources.map(source=><li><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul></details>}
           {tradeView.unmatchedPlayers.length > 0 && (
             <section class="related-players">
               <h2>Related Player Records</h2>
@@ -678,7 +623,7 @@ const showFilter = renderedLinks.length > 16;
                   </div>
                   <div class="nba-team-pair-links">
                     {teamPartners.map((partner) => (
-                      <a href={partner.path} data-team-partner={partner.slug} data-partner-trades={partner.count}>
+                      <a href={partner.staticPath||partner.path} data-team-partner={partner.slug} data-partner-trades={partner.count}>
                         <span>{hasCurrentNbaLogo(partner.slug) && <TeamLogo league="nba" teamSlug={partner.slug} season={logoYear} />}{partner.name}</span>
                         <strong>{partner.count}<small>{partner.count === 1 ? "trade" : "trades"}</small></strong>
                       </a>
@@ -694,13 +639,13 @@ const showFilter = renderedLinks.length > 16;
             </>
           ) : (
             <>
-              <p class="route-label">{model.routeType.replaceAll("_", " ")}</p>
+              <p class="route-label">{model.nonPlayerAsset?"Trade consideration":model.routeType==="player_detail"?"Player trade history":model.routeType==="trade_index"?"Trade database":model.routeType==="team_detail"?"Team trade history":"Browse NBA"}</p>
               <h1>{model.routeType === "team_detail" && hasCurrentNbaLogo(model.team?.slug) && <TeamLogo league="nba" teamSlug={model.team.slug} season={logoYear} />}{model.title}</h1>
               <p class="description">{model.description}</p>
             </>
           )}
 
-          {!teamPage && details.length > 0 && (
+          {!teamPage && !model.nonPlayerAsset && details.length > 0 && (
             <dl>
               {details.map(([label, value]) => (
                 <>
@@ -872,7 +817,7 @@ const showFilter = renderedLinks.length > 16;
 
             {showFilter && (
               <div class="filter-wrap">
-                <label for="record-filter">Filter these records</label>
+                <label for="record-filter">{archivePagination?"Filter this page":"Filter these records"}</label>
                 <input
                   id="record-filter"
                   type="search"
@@ -880,15 +825,16 @@ const showFilter = renderedLinks.length > 16;
                   autocomplete="off"
                 />
                 <p id="record-count">
-                  Showing all {renderedLinks.length.toLocaleString()} records
+                  {archivePagination?"Filter this page; "+archivePagination.total.toLocaleString()+" trades in the full archive.":"Showing all "+renderedLinks.length.toLocaleString()+" records"}
                 </p>
               </div>
             )}
 
+            {archivePagination&&<><p>Showing {archivePagination.start.toLocaleString()}-{archivePagination.end.toLocaleString()} of {archivePagination.total.toLocaleString()} trades. <a href="/nba/search/">Search all NBA trades</a> or <a href="/nba/browse-by-year/">browse by year</a>.</p><ArchivePagination base={archivePagination.base} page={archivePagination.page} totalPages={archivePagination.totalPages}/></>}
             {renderedLinks.length ? (
               <ul class="record-grid">
                 {renderedLinks.map((entry) => {
-                  const title = entry.title ?? entry.path;
+                  const title = cleanReaderHeading(entry.title || "Trade details");
                   const label = relationLabel(entry.relation);
                   const logoParts = logoTitleParts(entry, title);
                   const linkedTrade = entry.relation === "trade_detail" ? logoTradeByPath?.get(entry.path) : null;
@@ -914,7 +860,7 @@ const showFilter = renderedLinks.length > 16;
                             <span class="result-main-assets-label">
                               MAIN ASSETS
                             </span>
-                            <span>{entry.mainAssets}</span>
+                            <span>{cleanReaderCopy(entry.mainAssets)}</span>
                           </span>
                         )}
                       </a>
@@ -925,11 +871,13 @@ const showFilter = renderedLinks.length > 16;
               ) : (
                 <p class="empty">No linked records.</p>
               )}
+              {archivePagination&&<ArchivePagination base={archivePagination.base} page={archivePagination.page} totalPages={archivePagination.totalPages}/>}
             </section>
           )}
         </>
       )}
     </main>
+    {publicFacing && <SiteFooter league="nba" showLogoSources={true}/>}
   <script is:inline>
     (() => {
       const normalizeSearchText = (value) =>

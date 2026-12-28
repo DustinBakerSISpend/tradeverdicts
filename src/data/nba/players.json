@@ -139606,7 +139606,8 @@
     "normalizedName": "darnell hillman",
     "aliases": [],
     "sourceTradeIds": [
-      "BKN-1978-0075"
+      "BKN-1978-0075",
+      "BKN-1977-0069"
     ],
     "roles": [
       "traded-player"
@@ -139627,11 +139628,13 @@
     ],
     "tradeIds": [
       "nba-trade-19780130-9543507aa65e",
-      "nba-trade-den-1978-0062"
+      "nba-trade-den-1978-0062",
+      "nba-trade-19770201-70ab8db2aaf9"
     ],
     "tradeSlugs": [
       "19780130-9543507aa65e",
-      "denver-nuggets-trade-1978-06-26-0062"
+      "denver-nuggets-trade-1978-06-26-0062",
+      "19770201-70ab8db2aaf9"
     ],
     "relationshipReferences": [
       {
@@ -139683,7 +139686,18 @@
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
-    "privateOnly": true
+    "privateOnly": true,
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-19770201-70ab8db2aaf9",
+        "sourceTradeId": "BKN-1977-0069",
+        "assetId": "BKN-1977-0069-received-02",
+        "assetType": "player",
+        "tradeDate": "1977-02-01",
+        "displayText": "Darnell Hillman (player to be named later, delivered April 1977)"
+      }
+    ]
   },
   {
     "id": "nba-player-darrell-arthur-415213e5e5",
@@ -143792,7 +143806,9 @@
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
-    "privateOnly": true
+    "privateOnly": true,
+    "nonPlayerAsset": true,
+    "nonPlayerReason": "This entry describes transaction consideration, not an identified player."
   },
   {
     "id": "nba-player-future-draft-pick-f1a16caca1",
@@ -143845,7 +143861,9 @@
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
-    "privateOnly": true
+    "privateOnly": true,
+    "nonPlayerAsset": true,
+    "nonPlayerReason": "This entry describes transaction consideration, not an identified player."
   },
   {
     "id": "nba-player-george-carter-aafdcf726c",
@@ -156096,7 +156114,9 @@
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
-    "privateOnly": true
+    "privateOnly": true,
+    "nonPlayerAsset": true,
+    "nonPlayerReason": "This entry describes transaction consideration, not an identified player."
   },
   {
     "id": "nba-player-quincy-miller-1cbc2a0fc6",
@@ -345552,10 +345572,10 @@
     "id": "nba-player-future-draft-considerations-in-1973-draft-1639ef13d4",
     "playerId": "nba-player-future-draft-considerations-in-1973-draft-1639ef13d4",
     "slug": "future-draft-considerations-in-1973-draft",
-    "displayName": "future draft considerations in 1973 draft (?-?)",
-    "name": "future draft considerations in 1973 draft (?-?)",
-    "fullName": "future draft considerations in 1973 draft (?-?)",
-    "playerName": "future draft considerations in 1973 draft (?-?)",
+    "displayName": "future draft considerations in 1973 draft (selection not identified)",
+    "name": "future draft considerations in 1973 draft (selection not identified)",
+    "fullName": "future draft considerations in 1973 draft (selection not identified)",
+    "playerName": "future draft considerations in 1973 draft (selection not identified)",
     "normalizedName": "future draft considerations in 1973 draft",
     "league": "nba",
     "aliases": [],
@@ -345595,7 +345615,9 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-31T13:35:42.579Z",
-    "updatedAt": "2026-07-31T13:35:42.579Z"
+    "updatedAt": "2026-07-31T13:35:42.579Z",
+    "nonPlayerAsset": true,
+    "nonPlayerReason": "This entry describes transaction consideration, not an identified player."
   },
   {
     "id": "nba-player-gene-conley-13522c604b",
@@ -359803,6 +359825,15 @@
         "assetType": "player",
         "tradeDate": "1970-08-17",
         "displayText": "Bill Bunting"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-19710122-f5bad0c6c550",
+        "sourceTradeId": "BKN-1971-0037",
+        "assetId": "BKN-1971-0037-sent-01",
+        "assetType": "player",
+        "tradeDate": "1971-01-22",
+        "displayText": "Bill Bunting (player to be named later; completion date disputed)"
       }
     ],
     "relationshipReferences": [
@@ -359822,10 +359853,12 @@
       }
     ],
     "tradeIds": [
-      "nba-trade-19700817-9c7536dd5d14"
+      "nba-trade-19700817-9c7536dd5d14",
+      "nba-trade-19710122-f5bad0c6c550"
     ],
     "tradeSlugs": [
-      "bill-bunting-cougars-nets-trade-1970"
+      "bill-bunting-cougars-nets-trade-1970",
+      "19710122-f5bad0c6c550"
     ],
     "privateOnly": true,
     "publishStatus": "private",

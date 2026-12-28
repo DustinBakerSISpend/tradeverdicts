@@ -1,0 +1,32 @@
+---
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+const sports = [
+  {key:"nfl",label:"NFL",href:"/#nfl-trade-database",description:"Pro football"},
+  {key:"nba",label:"NBA",href:"/nba/",description:"Pro basketball"},
+  ...(isMlbPublicFacing()?[{key:"mlb",label:"MLB",href:"/mlb/",description:"Major League Baseball"}]:[])
+];
+---
+<section class="tv-league-explorer" aria-label="Explore TradeVerdicts by sport">
+  <div class="tv-league-intro">
+    <p>Explore the sports trade databases</p>
+    <a href="/master-search/">Search all sports <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="tv-league-cards" style={"--league-count:"+sports.length}>
+    {sports.map(s => <a class:list={["tv-league-card","tv-card-"+s.key]} href={s.href}><strong>{s.label}</strong><span>{s.description}</span><b aria-hidden="true">&rarr;</b></a>)}
+  </div>
+</section>
+<style>
+  .tv-league-explorer{display:grid;gap:11px;padding:16px 18px;border-bottom:1px solid var(--border);}
+  .tv-league-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .tv-league-intro p{font-weight:800;font-size:.95rem;color:#eef3f8;}
+  .tv-league-intro a{font-size:.84rem;font-weight:800;color:var(--accent);text-decoration:none;}
+  .tv-league-cards{display:grid;grid-template-columns:repeat(var(--league-count),minmax(0,1fr));gap:10px;}
+  .tv-league-card{min-width:0;position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:3px;padding:14px 34px 14px 15px;border-radius:11px;border:1px solid color-mix(in srgb,var(--sport-accent) 55%,var(--border));background:linear-gradient(120deg,color-mix(in srgb,var(--sport-accent) 14%,#0c1018),#0d141d 92%);color:#fff;text-decoration:none;}
+  .tv-card-nfl{--sport-accent:#4ea1ff;}.tv-card-nba{--sport-accent:#f5b544;}.tv-card-mlb{--sport-accent:#92bfa0;}
+  .tv-league-card strong{font-family:var(--font-data);font-size:1.42rem;font-weight:900;line-height:1.1;letter-spacing:.02em;color:var(--sport-accent);}
+  .tv-league-card>span{font-size:.83rem;font-weight:750;color:#e1e8ef;}
+  .tv-league-card>b{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--sport-accent);font-size:1.17rem;}
+  .tv-league-card:hover{border-color:var(--sport-accent);background:linear-gradient(120deg,color-mix(in srgb,var(--sport-accent) 23%,#0c1018),#111824 92%);}
+  .tv-league-explorer a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  @media(max-width:650px){.tv-league-explorer{padding:13px 11px;}.tv-league-intro p{font-size:.85rem;}.tv-league-intro a{font-size:.78rem;}.tv-league-cards{gap:6px;}.tv-league-card{flex-direction:column;align-items:flex-start;padding:10px 8px;min-height:65px;}.tv-league-card>b{display:none;}.tv-league-card strong{font-size:1.22rem;}.tv-league-card>span{font-size:.72rem;}}
+</style>

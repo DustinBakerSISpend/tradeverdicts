@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchivePagination from "../../components/ArchivePagination.astro";
+import {paginateArchive} from "../../utils/archivePagination.mjs";
+import {playerDisplayName} from "./identity-display.mjs";
+import {playerCatalog,playerPath} from "./archive-data.mjs";
+import "./mlb-archive.css";
+const {pageNumber=1}=Astro.props;
+const sorted=[...playerCatalog].sort((a,b)=>b.tradeIds.length-a.tradeIds.length||a.name.localeCompare(b.name)||a.slug.localeCompare(b.slug));
+const page=paginateArchive(sorted,pageNumber,120);
+---
+<BaseLayout title={"MLB Players and Trade Histories"+(pageNumber>1?" - Page "+pageNumber:"")+" | TradeVerdicts"} description={"Browse MLB player trade histories, page "+pageNumber+" of "+page.totalPages+"."} navigationContext="mlb" indexEligible={false} adEligible={false} robots="noindex,follow">
+<main class="mlb-main mlb-directory-shell">
+<section class="mlb-hero mlb-centered-hero"><div class="mlb-eyebrow">MLB Trade Database</div><h1>Browse MLB Players</h1><p>Explore {playerCatalog.length.toLocaleString("en-US")} players and their trade histories. Players who share a name have separate profiles.</p><nav class="mlb-actions"><a class="mlb-button" href="/mlb/search/">Search Trades</a><a class="mlb-button" href="/mlb/teams/">Teams</a><a class="mlb-button" href="/mlb/most-traded-players/">Most-Traded Players</a></nav></section>
+<section class="mlb-card"><h2>Find a Player</h2><input type="search" id="player-filter" class="mlb-input" aria-label="Search all MLB player names" placeholder="Enter a player's name"/><p id="player-count" aria-live="polite"></p><div id="player-results" class="mlb-grid mlb-player-directory" hidden></div></section>
+<section id="player-browse" class="mlb-card"><h2>Browse by Trade Count</h2><p>Showing {page.start.toLocaleString()}-{page.end.toLocaleString()} of {page.total.toLocaleString()} players, most-traded first.</p><ArchivePagination base="/mlb/players/" page={page.page} totalPages={page.totalPages}/><div class="mlb-grid mlb-player-directory">{page.rows.map(p=><a class="mlb-player-tile" href={playerPath(p.slug)}><strong>{playerDisplayName(p)}</strong><span>{p.tradeIds.length} {p.tradeIds.length===1?"trade":"trades"}</span></a>)}</div><ArchivePagination base="/mlb/players/" page={page.page} totalPages={page.totalPages}/></section>
+</main>
+</BaseLayout>
+<script>
+ import {normalizeSearch,matchMasterSearch} from "../../utils/masterSearch.mjs";
+ const i=document.querySelector<HTMLInputElement>("#player-filter")!;
+ const out=document.querySelector<HTMLElement>("#player-results")!;
+ const count=document.querySelector<HTMLElement>("#player-count")!;
+ const browse=document.querySelector<HTMLElement>("#player-browse")!;
+ let data:any[]|null=null,promise:Promise<any[]>|null=null,revision=0;
+ i.addEventListener("input",async()=>{
+   const q=i.value.trim(),v=++revision;
+   if(!q){browse.hidden=false;out.hidden=true;out.replaceChildren();count.textContent="";return;}
+   count.textContent="Searching player names...";
+   try{
+     promise??=fetch("/mlb-player-index.json").then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()});
+     if(!data){const rows=await promise;data=rows.map(x=>({...x,type:"player",name:x.displayName||x.name,aliases:[x.name,...(x.aliases||[])],count:x.tradeCount}));}
+     if(revision!==v)return;
+     const hits=matchMasterSearch(data,q,"player");
+     browse.hidden=true;out.hidden=false;
+     out.replaceChildren(...hits.slice(0,200).map(x=>{const a=document.createElement("a");a.className="mlb-player-tile";a.href="/mlb/players/"+encodeURIComponent(x.slug)+"/";const n=document.createElement("strong"),c=document.createElement("span");n.textContent=x.name;c.textContent=x.tradeCount+" "+(x.tradeCount===1?"trade":"trades");a.append(n,c);return a}));
+     count.textContent=hits.length+" matching players"+(hits.length>200?" - showing first 200":"");
+   }catch{if(revision===v){promise=null;count.textContent="Player results could not load. Try again or use Search Trades.";}}
+ });
+</script>
+<style>
+ [hidden]{display:none!important}
+</style>

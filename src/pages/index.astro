@@ -1,6 +1,8 @@
 ---
-import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import LeagueExplorer from "../components/LeagueExplorer.astro";
+import { createPlayerDirectoryRows } from "../utils/playerDirectory.js";
 import EditorialFeature from "../components/EditorialFeature.astro";
 import TeamLogo from "../components/TeamLogo.astro";
 import TeamLogoStrip from "../components/TeamLogoStrip.astro";
@@ -22,7 +24,7 @@ const hasFeaturedLogo = (trade, teamSlug) => Boolean(resolveTeamLogo({ league: "
 const editorialTrades = getIndexEligibleTrades(publicTrades);
 
 const publicTradeCount = publicTrades.length;
-const trackedPlayerCount = players.length;
+const trackedPlayerCount = createPlayerDirectoryRows(players,trades).length;
 const searchablePlayers = getSearchablePlayerRecords(
   players,
   publicTrades
@@ -198,9 +200,17 @@ const featuredTrade =
   ) ||
   getTrade("herschel-walker-dallas-cowboys-1989");
 
+const fallbackHomepageHeadline = (trade) => {
+  const receiver = Object.entries(trade?.assetsReceived || {}).find(([team, assets]) => (trade?.teams || []).includes(team) && Array.isArray(assets) && assets.some(asset => asset?.type === "player" && String(asset?.asset || "").trim()));
+  const names = receiver?.[1]?.filter(asset => asset?.type === "player").map(asset => String(asset.asset || "").trim()).filter(Boolean).slice(0,2) || [];
+  const team = receiver?.[0] ? formatTeamName(receiver[0]) : "";
+  if (names.length && team) return names.join(" and ") + " to the " + team + ": Trade Grades";
+  const sides = (trade?.teams || []).map(formatTeamName).filter(Boolean);
+  return sides.length ? sides.join(" / ") + " trade grades" : "NFL trade grades";
+};
 const featuredHeadline =
   tradeOverrideBySlug.get(featuredTrade?.slug)?.headline ||
-  `${getKeyNames(featuredTrade).slice(0, 2).join(" / ")} trade verdict`;
+  fallbackHomepageHeadline(featuredTrade);
 
 const featuredYear = String(
   featuredTrade?.tradeDate || featuredTrade?.season || "NFL"
@@ -213,7 +223,7 @@ const recentVerdicts = editorialTradesNewestFirst
     trade,
     label:
       tradeOverrideBySlug.get(trade.slug)?.headline ||
-      `${formatTeamName(trade.teams?.[0] || "NFL")} trade verdict`,
+      fallbackHomepageHeadline(trade),
     eyebrow: `NFL · ${String(trade.tradeDate || trade.season || "").slice(0, 4)}`,
     verdict: getVerdictLabel(trade),
     keyPlayers: getKeyNames(trade).map((name) => ({
@@ -258,27 +268,13 @@ const angleLinks = [
 
 <BaseLayout
   title="NFL Trade History, Grades & Verdicts | TradeVerdicts"
-  description="Explore NFL trade history with team grades, player and draft-pick outcomes, and verdicts on who actually won each deal."
+  description={isMlbPublicFacing() ? "Explore NFL trade history with team grades, player and draft-pick outcomes, and verdicts, plus NBA and MLB trade databases." : "Explore NFL trade history with team grades, player and draft-pick outcomes, and verdicts, plus the NBA trade database."}
 >
   <main class="home-shell">
     <section class="home-card">
-      <!-- nfl-nba-league-switch-v1 -->
-      <div class="league-switch" aria-label="League selector">
-        <a
-          class="league-switch-link active"
-          href="/"
-          aria-current="page"
-        >NFL</a>
-        <a
-          class="league-switch-link"
-          href="/nba/"
-
-        >NBA</a>
-        {isMlbPublicFacing() && <a class="league-switch-link" href="/mlb/">MLB</a>}
-      </div>
-      <!-- /nfl-nba-league-switch-v1 -->
+      <LeagueExplorer />
       <TeamLogoStrip league="nfl" season={2026} teamSlugs={currentNflTeamSlugs} />
-      <section class="hero-panel">
+      <section class="hero-panel" id="nfl-trade-database">
         <p class="hero-eyebrow">Every NFL trade. Every verdict. Searchable.</p>
         <h1>THE NFL TRADE DATABASE</h1>
         <p class="hero-copy">
@@ -510,7 +506,7 @@ const angleLinks = [
       </section>
 
       <footer class="home-footer">
-        <span>{publicTradeCount.toLocaleString()} public NFL trades · {trades.length.toLocaleString()} records in the database · Free to browse</span>
+        <span>{publicTradeCount.toLocaleString()} public NFL trades &middot; {trackedPlayerCount.toLocaleString()} player histories &middot; Free to browse</span>
         <a href="/trades/">Start exploring →</a>
       </footer>
     </section>

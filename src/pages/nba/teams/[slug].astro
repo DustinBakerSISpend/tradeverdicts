@@ -45,6 +45,7 @@ export function getStaticPaths() {
       name: activeBySlug.get(partner).name,
       count,
       path: "/nba/team-to-team-trade-history/?first=" + encodeURIComponent(slug) + "&second=" + encodeURIComponent(partner),
+      staticPath: "/nba/team-to-team-trade-history/"+[slug,partner].sort((l,r)=>l.localeCompare(r,"en")).join("--")+"/",
     }))
     .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name, "en"));
 

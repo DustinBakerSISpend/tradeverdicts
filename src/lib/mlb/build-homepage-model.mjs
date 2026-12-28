@@ -195,7 +195,11 @@ export function buildMlbHomepageModel({trades=[],players=[],teams=[]}={}){
   const candidates=confirmed.filter(t=>dateOf(t)===day&&membership(t).includes(a)&&membership(t).includes(b)&&keyNames(t).some(n=>norm(n)===norm(player)));
   if(candidates.length!==1)continue;
   const row=makeItem(candidates[0],teams);
-  recognized.push({...row,featuredEyebrow:"MLB blockbuster",eyebrow:"MLB blockbuster",landmarkContext:context});
+  const gradeEntries = row.complete ? row.gradeEntries : candidates[0].teams.flatMap(k => {
+     const grade=clean(candidates[0].grades?.[k]).toUpperCase();
+     return Object.hasOwn(MLB_GRADE_RANK,grade) ? [{team:k,teamName:formatMlbTeamName(k,teams,candidates[0].labels),grade}] : [];
+    });
+    recognized.push({...row,gradeEntries,featuredEyebrow:"MLB blockbuster",eyebrow:"MLB blockbuster",landmarkContext:context});
  }
  // Source-recognized blockbusters are not inferred from grade spread; ungraded historical landmarks never show a speculative score.
  const blockbusters=recognized.sort(orderRecent);

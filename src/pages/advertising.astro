@@ -1,4 +1,6 @@
 ---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 const title = "Advertising Policy | TradeVerdicts";
 const description =
   "TradeVerdicts advertising policy explaining ad separation, sponsorship independence, third-party ads, cookies, privacy, and why advertising does not influence trade verdicts or grades.";
@@ -17,13 +19,13 @@ const lastUpdated = "June 30, 2026";
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tradeverdicts.com/advertising" />
+    <meta property="og:url" content="https://tradeverdicts.com/advertising/" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "TradeVerdicts Advertising Policy",
-      "url": "https://tradeverdicts.com/advertising",
+      "url": "https://tradeverdicts.com/advertising/",
       "dateModified": "2026-06-30",
       "description": description,
       "isPartOf": {
@@ -381,21 +383,7 @@ const lastUpdated = "June 30, 2026";
   </head>
 
   <body>
-    <header class="site-header">
-      <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="TradeVerdicts home">
-          <img class="brand-logo" src="/logo.png" alt="TradeVerdicts" />
-        </a>
-
-        <div class="nav-links">
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/methodology/">Methodology</a>
-        </div>
-      </nav>
-    </header>
+    <SiteHeader league="general" />
 
     <main>
       <section class="hero">
@@ -538,24 +526,6 @@ const lastUpdated = "June 30, 2026";
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>© {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.</div>
-        <div>
-          <a href="/">Home</a>
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy-policy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/methodology/">Methodology</a>
-          <a href="/corrections/">Corrections</a>
-          <a href="/advertising/">Advertising</a>
-          <a href="/faq/">FAQ</a>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter league="general" showLogoSources={true} />
   </body>
 </html>

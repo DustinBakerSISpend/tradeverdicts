@@ -310,7 +310,6 @@ const showFilter = renderedLinks.length > 16;
             <div class="badges">
               <span>{tradeView.formattedTradeDate}</span>
               <span>{tradeView.teamCards.some(team => hasNbaTeamLogo(team.slug)) ? tradeView.teamCards.map((team, i) => <>{i > 0 && " / "}{hasNbaTeamLogo(team.slug) && <TeamLogo league="nba" teamSlug={team.slug} season={canonicalTrade?.season} />}{team.name}</>) : tradeView.teamLabel}</span>
-              <span>Record confidence: {tradeView.confidence}</span>
                           </div>
           </section>
 
@@ -561,7 +560,7 @@ const showFilter = renderedLinks.length > 16;
                         </article>
                       ))}
                       <article class="trade-editorial-verdict">
-                        <h3>{vettedTradeFeaturedDeepDive.finalVerdict.heading}</h3>
+                        <h3>Further perspective</h3>
                         {readableTradeParagraphs(vettedTradeFeaturedDeepDive.finalVerdict.body).map(paragraph => <p>{paragraph}</p>)}
                       </article>
                     </div>

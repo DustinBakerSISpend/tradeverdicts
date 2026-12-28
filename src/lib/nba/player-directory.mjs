@@ -1,3 +1,4 @@
+import {isActiveNbaTrade} from "./archive-suppression.mjs";
 import { buildPrivateQueryIndex } from "./build-private-query-index.mjs";
 
 export const NBA_PLAYER_DIRECTORY_PAGE_SIZE = 120;
@@ -21,7 +22,7 @@ const clean = (value = "") =>
 export function isNbaPlayerDirectoryAssetLike(record) {
   const name = clean(record?.name);
 
-  return ASSET_LIKE_NAME_RULES.some((rule) => rule.test(name));
+  return record?.nonPlayerAsset === true || ASSET_LIKE_NAME_RULES.some((rule) => rule.test(name));
 }
 
 export function getNbaPlayerLastInitial(name) {
@@ -66,13 +67,14 @@ export function createNbaPlayerDirectoryRows({
     teams,
   });
 
+  const activeIds=new Set(trades.filter(isActiveNbaTrade).map(t=>t.id));
   return players
     .filter((player) => !isNbaPlayerDirectoryAssetLike(player))
     .map((player) => {
       const name = clean(player.name);
       const slug = clean(player.slug);
       const tradeIds =
-        queryIndex.indexes.tradeIdsByPlayer[player.id] ?? [];
+        (queryIndex.indexes.tradeIdsByPlayer[player.id] ?? []).filter(id=>activeIds.has(id));
 
       return {
         id: clean(player.id),

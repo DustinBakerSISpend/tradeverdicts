@@ -89,6 +89,7 @@ for (const entry of getTeamPairEntries(publicTrades)) {
 const shouldIncludeInSitemap = (page) => {
   const pathname = new URL(page).pathname;
 
+  if (/^\/browse-by-year\/\d{4}\/$/u.test(pathname)) return true;
   if (isStaticPathIndexEligible(pathname)) {
     return true;
   }

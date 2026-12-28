@@ -15,7 +15,7 @@ export function getStaticPaths() {
     .map((model) => ({
       params: { slug: model.path.split("/").filter(Boolean).at(-1) },
       props: {
-        model,
+        model: players.some(p=>p.id===model.entityId&&p.nonPlayerAsset===true) ? {...model,title:"Non-player trade consideration | TradeVerdicts",description:"This record represents trade consideration rather than an individual player. Related transactions appear below.",nonPlayerAsset:true,privacy:{...model.privacy,indexEligible:false,adEligible:false,sitemapEligible:false,robots:model.privacy.publicFacing?"noindex,follow":"noindex,nofollow"}} : model,
         renderedLinks: renderContext.renderLinks(model),
       },
     }));

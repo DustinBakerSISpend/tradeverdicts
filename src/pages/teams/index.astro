@@ -39,7 +39,7 @@ const teamCards = CURRENT_NFL_TEAMS.map(({ name, slug }) => ({
 
 <BaseLayout
   title="NFL Teams | TradeVerdicts"
-  description="Browse complete public NFL team trade histories while SEO/index eligibility remains separately controlled."
+  description="Browse NFL franchise trade histories, including dates, assets, grades and verdicts."
 >
   <main>
     <section class="teams-hero">
@@ -76,7 +76,7 @@ const teamCards = CURRENT_NFL_TEAMS.map(({ name, slug }) => ({
               <span>Even</span>
             </div>
           </div>
-
+          {team.unknown>0&&<p class="unrated-note">{team.unknown} without comparable grades (included in total).</p>}
           <p>View team trades -></p>
         </a>
       ))}

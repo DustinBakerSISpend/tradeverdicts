@@ -1,9 +1,12 @@
 ---
+import SiteHeader from "../components/SiteHeader.astro";
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import SiteFooter from "../components/SiteFooter.astro";
 const title = "FAQ | TradeVerdicts";
 const description =
   "TradeVerdicts FAQ explaining how the sports trade archive works, how verdicts and grades are judged, how old trades are handled, how to search, and how to submit corrections.";
 const contactEmail = "DustinBakerNFL@gmail.com";
-const lastUpdated = "June 30, 2026";
+const lastUpdated = "December 27, 2026";
 
 const faqs = [
   {
@@ -32,7 +35,7 @@ const faqs = [
   },
   {
     question: "How do I search by player or team?",
-    answer: "Use the Search page for direct trade lookup, the Players section for player-specific trade history, and the Teams section for franchise trade pages. Player and team pages are meant to help readers move from one trade to related trades without rebuilding the archive manually."
+    answer: "Use Master Search to look across sports, league Search for direct trade lookup, the Players section for player-specific trade history, and the Teams section for franchise trade pages. Player and team pages are meant to help readers move from one trade to related trades without rebuilding the archive manually."
   },
   {
     question: "What happens when a trade record has conflicting details?",
@@ -48,7 +51,7 @@ const faqs = [
   },
   {
     question: "Will TradeVerdicts cover other sports?",
-    answer: "The long-term goal is a multi-sport trade archive. NFL trade pages are the current focus, with NBA, MLB, and NHL scope planned as the archive expands and the existing data is reviewed."
+    answer: "The long-term goal is a multi-sport trade archive. NFL and NBA databases are available." + (isMlbPublicFacing() ? " MLB coverage is also available." : "") + " NHL coverage is planned as the archive expands."
   }
 ];
 ---
@@ -64,14 +67,14 @@ const faqs = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tradeverdicts.com/faq" />
+    <meta property="og:url" content="https://tradeverdicts.com/faq/" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "name": "TradeVerdicts FAQ",
-      "url": "https://tradeverdicts.com/faq",
-      "dateModified": "2026-06-30",
+      "url": "https://tradeverdicts.com/faq/",
+      "dateModified": "2026-12-27",
       "description": description,
       "isPartOf": {
         "@type": "WebSite",
@@ -396,21 +399,7 @@ const faqs = [
   </head>
 
   <body>
-    <header class="site-header">
-      <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="TradeVerdicts home">
-          <img class="brand-logo" src="/logo.png" alt="TradeVerdicts" />
-        </a>
-
-        <div class="nav-links">
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/methodology/">Methodology</a>
-        </div>
-      </nav>
-    </header>
+    <SiteHeader league="general" />
 
     <main>
       <section class="hero">
@@ -488,24 +477,6 @@ const faqs = [
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>© {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.</div>
-        <div>
-          <a href="/">Home</a>
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy-policy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/methodology/">Methodology</a>
-          <a href="/corrections/">Corrections</a>
-          <a href="/advertising/">Advertising</a>
-          <a href="/faq/">FAQ</a>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter league="general" showLogoSources={true} />
   </body>
 </html>

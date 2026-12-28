@@ -1,3 +1,4 @@
+import { nbaTradeHeadline, nbaTradeSummary } from "./trade-headlines.mjs";
 import { isActiveNbaTrade } from "./archive-suppression.mjs";
 import { createHash } from "node:crypto";
 import { createNbaTeamRegistry } from "./team-registry.mjs";
@@ -157,44 +158,28 @@ export function buildPrivateRouteModels({ trades, players, teams }) {
     routeModelReady: true,
   });
 
-  const tradeTitleCounts = new Map();
-  for (const trade of trades) {
-    const titleKey = `${[...trade.teams].sort().join("|")}|${trade.tradeDate}`;
-    tradeTitleCounts.set(titleKey, (tradeTitleCounts.get(titleKey) ?? 0) + 1);
-  }
-
+  const titleForTrade = trade => nbaTradeHeadline(trade, slug => registry.getBySlug(slug)?.name || slug);
+  const fullTitles = new Map();
+  for (const trade of trades) { const title=titleForTrade(trade); const list=fullTitles.get(title)||[]; list.push(trade); fullTitles.set(title,list); }
   for (const trade of trades) {
     const playerIds = queryIndex.indexes.playerIdsByTrade[trade.id] ?? [];
     const linkedPlayers = playerIds
       .map((playerId) => playerById.get(playerId))
-      .filter(Boolean)
+      .filter(player => player && player.nonPlayerAsset !== true)
       .sort((left, right) => left.name.localeCompare(right.name, "en"));
     const linkedTeams = trade.teams
       .map((teamSlug) => registry.getBySlug(teamSlug))
       .sort((left, right) => left.name.localeCompare(right.name, "en"));
-    const titleKey = `${[...trade.teams].sort().join("|")}|${trade.tradeDate}`;
-    const baseTradeTitle = `${linkedTeams.map((team) => team.name).join(" / ")} Trade — ${trade.tradeDate}`;
-    const firstReceivedAsset = trade.assetsReceived?.[trade.teams[0]]?.[0];
-    const titleDisambiguator = String(
-      firstReceivedAsset?.displayText ??
-        firstReceivedAsset?.asset ??
-        firstReceivedAsset?.playerName ??
-        trade.sourceTradeId,
-    )
-      .replace(/^rights to\s+/i, "")
-      .trim();
+    const baseTradeTitle=titleForTrade(trade);
+    const sameTitle=fullTitles.get(baseTradeTitle)||[];
+    const sameDate=sameTitle.filter(t=>t.tradeDate===trade.tradeDate).sort((a,b)=>a.slug.localeCompare(b.slug));
+    const uniqueTradeTitle=sameTitle.length>1?baseTradeTitle+" - "+trade.tradeDate+(sameDate.length>1?" ("+(sameDate.findIndex(x=>x.id===trade.id)+1)+")":""):baseTradeTitle;
 
     models.push({
       routeType: "trade_detail",
       path: tradePath(trade),
-      title:
-        trade.seoTitle ? trade.seoTitle : (tradeTitleCounts.get(titleKey) ?? 0) > 1
-          ? `${baseTradeTitle} (${titleDisambiguator})`
-          : baseTradeTitle,
-      description: summaryDescription(
-        trade.summary,
-        `NBA trade ${trade.sourceTradeId}.`,
-      ),
+      title: uniqueTradeTitle,
+      description: summaryDescription(nbaTradeSummary(trade), uniqueTradeTitle),
       entityId: trade.id,
       sourceTradeId: trade.sourceTradeId,
       tradeDate: trade.tradeDate,

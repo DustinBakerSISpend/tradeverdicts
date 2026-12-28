@@ -1,3 +1,4 @@
+import { cleanReaderAsset } from "../../utils/readerCopy.mjs";
 const clean = (value = "") => String(value ?? "").trim();
 
 const hasContent = (value) => {
@@ -153,9 +154,9 @@ const extractGrade = (value) => {
 const gradeForTeam = (trade, team, sourceIndex, perspective) =>
   extractGrade(
     firstContent(
+      scopedValue(trade?.grades, team, sourceIndex),
       perspective?.grade,
       perspective?.teamGrade,
-      scopedValue(trade?.grades, team, sourceIndex),
     ),
   );
 
@@ -953,7 +954,7 @@ export function buildPrivateTradeDetailView({ trade, model }) {
         sourceIndex,
         perspective,
       ).map((asset) => {
-        const parts = splitAssetParts(asset.label, linkedPlayers);
+        const parts = splitAssetParts(cleanReaderAsset(asset.label), linkedPlayers);
 
         for (const part of parts) {
           if (part.type === "player" && part.path) {
@@ -1025,7 +1026,7 @@ export function buildPrivateTradeDetailView({ trade, model }) {
     : ungradedTeamCards.map((team) => team.name);
   const gradeCoverageNote =
     unresolvedGradeTeams.length > 0
-      ? `No separate canonical grade is recorded for ${
+      ? `No separate grade is available for ${
           unresolvedGradeTeams.join(", ")
         }.`
       : "";

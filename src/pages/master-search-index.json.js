@@ -7,6 +7,8 @@ import {getPublicTrades} from "../utils/publicRecords.js";
 import {createPlayerSearchRows} from "../utils/playerDirectory.js";
 import {getPublicTeamRouteSlugs,getTeamArchiveTrades,getTeamDisplayName,getTeamArchiveSourceSlugs,getTeamValueClassification} from "../utils/teamRegistry.js";
 import {createNbaPlayerDirectoryRows} from "../lib/nba/player-directory.mjs";
+import {isActiveNbaTrade} from "../lib/nba/archive-suppression.mjs";
+import {buildNbaTeamDirectory} from "../lib/nba/team-directory.mjs";
 import {buildPrivateQueryIndex} from "../lib/nba/build-private-query-index.mjs";
 import {isNbaPublicFacing} from "../lib/nba/launch-controls.mjs";
 import {isMlbPublicFacing} from "../lib/mlb/launch-controls.mjs";
@@ -26,9 +28,11 @@ export function GET(){
    const playerById=new Map(nbaPlayers.map(p=>[p.id,p]));
    const teamsBySlug=new Map(nbaTeams.map(t=>[t.slug,t]));
    const idx=buildPrivateQueryIndex({players:nbaPlayers,trades:nbaTrades,teams:nbaTeams});
+   const activeIds=new Set(nbaTrades.filter(isActiveNbaTrade).map(t=>t.id));
+   const franchiseCount=new Map(buildNbaTeamDirectory({trades:nbaTrades,teams:nbaTeams}).map(t=>[t.slug,t.total]));
    groups.nba=[
     ...createNbaPlayerDirectoryRows({players:nbaPlayers,trades:nbaTrades,teams:nbaTeams}).map(p=>record("nba","player",p.name,p.slug,p.tradeCount,playerById.get(p.id)?.aliases)),
-    ...idx.representedTeams.map(s=>{const t=teamsBySlug.get(s);return record("nba","team",t?.name||s.replaceAll("-"," "),s,(idx.indexes.tradeIdsByTeam[s]||[]).length,[t?.abbreviation,...textAliases(t?.historicalAliases)]);})
+    ...idx.representedTeams.map(s=>{const t=teamsBySlug.get(s);return record("nba","team",t?.name||s.replaceAll("-"," "),s,franchiseCount.get(s)??(idx.indexes.tradeIdsByTeam[s]||[]).filter(id=>activeIds.has(id)).length,[t?.abbreviation,...textAliases(t?.historicalAliases)]);}).filter(r=>r.count>0)
    ];
  }
  if(isMlbPublicFacing()){

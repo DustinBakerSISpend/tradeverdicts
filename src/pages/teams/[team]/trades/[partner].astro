@@ -176,10 +176,7 @@ const getAssets = (trade, team) =>
       <p class="hero-copy">
         TradeVerdicts records {pairTrades.length}
         {` ${pairTrades.length === 1 ? "trade" : "trades"}`} between
-        {` ${teamAName}`} and {teamBName} across {yearSpan}. Historical
-        franchise identities are normalized to the current franchises here,
-        while each underlying trade keeps its own sourced date, assets,
-        grades, and verdict.
+        {` ${teamAName}`} and {teamBName} across {yearSpan}. The history includes earlier franchise names and cities, with the date, assets, grades and verdict for each trade.
       </p>
 
       <div class="team-actions">
@@ -210,7 +207,7 @@ const getAssets = (trade, team) =>
     <section class="pair-overview">
       <div>
         <p class="eyebrow">How This Archive Works</p>
-        <h2>One Permanent Page for the Matchup</h2>
+        <h2>Which trades are included?</h2>
       </div>
       <div class="overview-copy">
         <p>
@@ -219,9 +216,7 @@ const getAssets = (trade, team) =>
           chronology when both clubs are part of the transaction.
         </p>
         <p>
-          The page is rendered at build time, so search engines and readers
-          can reach the full chronology without running the interactive
-          selector. The selector remains available for browsing any matchup.
+          Choose another matchup in the team-to-team history tool, or explore the two team archives above.
         </p>
       </div>
     </section>

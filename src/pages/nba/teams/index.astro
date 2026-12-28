@@ -85,7 +85,7 @@ const hasCurrentLogo = (teamSlug) => Boolean(resolveTeamLogo({ league: "nba", te
               <span>Even</span>
             </div>
           </div>
-
+          {team.unknown>0&&<p class="unrated-note">{team.unknown} without comparable grades (included in total).</p>}
           <p>View team trades -&gt;</p>
         </a>
       ))}

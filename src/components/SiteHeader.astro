@@ -1,0 +1,54 @@
+---
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+const { league = "general" } = Astro.props;
+const currentLeague = ["nfl","nba","mlb"].includes(league) ? league : "general";
+const home = currentLeague === "nba" ? "/nba/" : currentLeague === "mlb" ? "/mlb/" : "/";
+const navRoot = home === "/" ? "" : home.slice(0,-1);
+const links = [
+  { label:"Home", href:home },
+  { label:"Teams", href:navRoot+"/teams/" },
+  { label:"Players", href:navRoot+"/players/" },
+  { label:"Search", href:navRoot+"/search/" }
+];
+const sports = [
+  { key:"nfl", label:"NFL", href:"/" },
+  { key:"nba", label:"NBA", href:"/nba/" },
+  ...(isMlbPublicFacing() || currentLeague === "mlb" ? [{ key:"mlb", label:"MLB", href:"/mlb/" }] : [])
+];
+---
+<header class="tv-site-header">
+  <div class="tv-header-inner">
+    <a class="tv-brand" href={home} aria-label={currentLeague === "general" ? "TradeVerdicts home" : "TradeVerdicts "+currentLeague.toUpperCase()+" home"}>
+      <img src="/logo.png" alt="TradeVerdicts" width="1983" height="793" />
+    </a>
+    <nav class="tv-league-nav" aria-label="Sport databases">
+      {sports.map(s => <a class:list={["tv-league-link","tv-league-"+s.key,{"tv-current-league":s.key===currentLeague}]} href={s.href} aria-current={s.href===Astro.url.pathname ? "page" : undefined}>{s.label}</a>)}
+    </nav>
+    <nav class="tv-primary-nav" aria-label={currentLeague === "general" ? "Primary navigation" : currentLeague.toUpperCase()+" primary navigation"}>
+      {links.map(link => <a href={link.href} aria-current={link.href===Astro.url.pathname ? "page" : undefined}>{link.label}</a>)}
+      <a class="tv-master-search" href="/master-search/" aria-current={Astro.url.pathname==="/master-search/" ? "page" : undefined}>Master Search</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .tv-site-header { width:100%; background:#090d12; border-bottom:1px solid var(--border,var(--line,#283242)); }
+  .tv-header-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px 40px; max-width:1480px; margin:0 auto; box-sizing:border-box; }
+  .tv-brand { display:flex; flex:0 1 300px; min-width:165px; align-items:center; text-decoration:none; }
+  .tv-brand img { display:block; width:100%; height:auto; max-width:300px; }
+  .tv-league-nav,.tv-primary-nav { display:flex; align-items:center; justify-content:center; gap:9px; width:auto; flex-wrap:wrap; }
+  .tv-primary-nav { gap:17px; justify-content:flex-end; }
+  .tv-league-nav a,.tv-primary-nav a { white-space:nowrap; color:var(--muted,#aeb9c8); text-decoration:none; font-size:.95rem; font-weight:700; }
+  .tv-league-nav a { padding:7px 11px; border:1px solid color-mix(in srgb,var(--sport-accent) 45%,#29313d); border-radius:7px; color:#dce5ee; font-size:.88rem; letter-spacing:.04em; }
+  .tv-league-nfl { --sport-accent:#4ea1ff; }
+  .tv-league-nba { --sport-accent:#f5b544; }
+  .tv-league-mlb { --sport-accent:#92bfa0; }
+  .tv-league-nav a.tv-current-league { color:#fff; background:color-mix(in srgb,var(--sport-accent) 18%,transparent); border-color:var(--sport-accent); }
+  .tv-primary-nav a[aria-current=page],.tv-primary-nav a:hover,.tv-league-nav a:hover { color:#fff; }
+  .tv-primary-nav .tv-master-search { border:1px solid var(--accent,#4ea1ff); color:var(--accent,#4ea1ff); border-radius:8px; padding:8px 12px; font-weight:800; }
+  .tv-primary-nav .tv-master-search:hover { background:#151d27; color:#fff; }
+  .tv-site-header a:focus-visible { outline:2px solid var(--accent,#4ea1ff); outline-offset:3px; border-radius:4px; }
+  :global(body[data-league="mlb"]) .tv-site-header { background:#070e0a; border-color:#283b2e; }
+  @media(max-width:1080px) { .tv-header-inner{padding:12px 20px;gap:14px;} .tv-brand{flex-basis:235px;} .tv-primary-nav{gap:12px;} }
+  @media(max-width:850px) { .tv-header-inner{flex-wrap:wrap;justify-content:center;} .tv-brand{flex:0 0 215px;} .tv-league-nav{flex:0 0 auto;} .tv-primary-nav{width:100%;justify-content:center;gap:12px 18px;} }
+  @media(max-width:480px) { .tv-header-inner{padding:13px 12px;gap:12px;flex-direction:column;} .tv-brand{flex:0 0 auto;width:205px;} .tv-league-nav{width:100%;} .tv-primary-nav{gap:10px 13px;} .tv-primary-nav a{font-size:.85rem;} .tv-primary-nav .tv-master-search{padding:6px 9px;} }
+</style>

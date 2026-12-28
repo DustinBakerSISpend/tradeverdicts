@@ -1,4 +1,6 @@
 ---
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
 import { getNbaRoutePolicy } from "./launch-controls.mjs";
 const {
   title = "NBA Player Trade Directory | TradeVerdicts",
@@ -53,7 +55,7 @@ const launchPolicy = getNbaRoutePolicy({
     data-ad-eligible={String(Boolean(launchPolicy.adEligible))}
     data-ads-enabled={String(Boolean(launchPolicy.adEligible))}
   >
-    <header class="site-header">
+    {launchPolicy.publicFacing ? <SiteHeader league="nba"/> : (    <header class="site-header">
       <a class="logo" href="/nba/" aria-label="TradeVerdicts NBA home">
         <img src="/logo.png" alt="TradeVerdicts" />
       </a>
@@ -64,11 +66,11 @@ const launchPolicy = getNbaRoutePolicy({
         <a href="/nba/players/">Players</a>
         <a href="/nba/search/">Search</a>
       </nav>
-    </header>
+    </header>)}
 
     <slot />
 
-    <footer
+    {launchPolicy.publicFacing ? <SiteFooter league="nba" showLogoSources={true}/> : (    <footer
       class="sitewide-footer"
       aria-label="TradeVerdicts trust and policy links"
     >
@@ -86,7 +88,7 @@ const launchPolicy = getNbaRoutePolicy({
           <a href="/methodology/">Methodology</a>
         </nav>
       </div>
-    </footer>
+    </footer>)}
   </body>
 </html>
 

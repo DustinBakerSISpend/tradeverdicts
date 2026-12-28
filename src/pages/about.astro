@@ -1,4 +1,7 @@
 ---
+import SiteHeader from "../components/SiteHeader.astro";
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import SiteFooter from "../components/SiteFooter.astro";
 const title = "About TradeVerdicts | The Sports Trade Archive";
 const description =
   "TradeVerdicts is building the who, what, when, and where of every sports trade in history, with searchable trade details, team pages, player pages, grades, verdicts, and context.";
@@ -15,13 +18,13 @@ const description =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tradeverdicts.com/about" />
+    <meta property="og:url" content="https://tradeverdicts.com/about/" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "AboutPage",
       "name": "About TradeVerdicts",
-      "url": "https://tradeverdicts.com/about",
+      "url": "https://tradeverdicts.com/about/",
       "description": description,
       "isPartOf": {
         "@type": "WebSite",
@@ -337,21 +340,7 @@ const description =
   </head>
 
   <body>
-    <header class="site-header">
-      <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="TradeVerdicts home">
-          <img class="brand-logo" src="/logo.png" alt="TradeVerdicts" />
-        </a>
-
-        <div class="nav-links">
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/methodology/">Methodology</a>
-        </div>
-      </nav>
-    </header>
+    <SiteHeader league="general" />
 
     <main>
       <section class="hero">
@@ -414,7 +403,7 @@ const description =
             </div>
             <div class="feature">
               <strong>Outcome</strong>
-              <span>A verdict, grade, and confidence level based on hindsight.</span>
+              <span>A verdict and team grades based on the available evidence and trade outcomes.</span>
             </div>
           </div>
         </article>
@@ -435,11 +424,18 @@ const description =
         <article class="panel">
           <h2>Current scope</h2>
           <p>
-            TradeVerdicts is being built league by league and trade by trade. The long-term mission is ambitious: the who, what, when, and where of every sports trade in history.
+            TradeVerdicts covers the NFL and NBA{isMlbPublicFacing() && ", plus MLB"}. NHL coverage is planned. The long-term goal is to make sports trade history easy to explore by league, team, player and date.
           </p>
           <p>
             That kind of archive takes time. Older trades can be messy, especially when records are incomplete, franchise names changed, draft-pick chains moved through multiple teams, or contemporary reporting was limited. The site is designed to improve over time as more trades are added, reviewed, corrected, and organized.
           </p>
+        </article>
+
+        <article class="panel">
+          <h2>Who is behind TradeVerdicts?</h2>
+          <p>TradeVerdicts is operated by Dustin Baker, a sports writer and editor. Research draws on transaction archives, contemporary reporting, league and club announcements, and documented player or draft histories where available.</p>
+          <p>AI-assisted research, organization and drafting help make a large historical archive possible. The aim is to distinguish documented transaction facts from editorial judgments and to correct errors when better evidence is found. Not every historical transaction has the same depth of available information.</p>
+          <p>Read the <a href="/methodology/">grading methodology</a> and <a href="/corrections/">corrections policy</a> for how trades are assessed and how readers can flag mistakes.</p>
         </article>
 
         <article class="panel">
@@ -458,14 +454,14 @@ const description =
             Trade history is complicated, especially across older eras. Some records use former team names, some deals involve conditional or undisclosed consideration, and some draft assets were later traded again before becoming a known player.
           </p>
           <p>
-            The goal is to present each trade as clearly as possible while acknowledging uncertainty where the historical record is incomplete. If a trade has missing details, conflicting records, or unclear asset paths, the site may use confidence labels, notes, or cautious wording rather than pretending every historical transaction is perfectly settled.
+            The goal is to present each trade as clearly as possible while acknowledging uncertainty where the historical record is incomplete. If a trade has missing details, conflicting records, or unclear asset paths, the site may explain limitations or use cautious wording rather than pretending every historical transaction is perfectly settled.
           </p>
           <p>
             TradeVerdicts is independent and is not affiliated with the NFL, NBA, MLB, NHL, NCAA, any league, any team, or any player association. Team names, player names, and league references are used for identification and historical discussion.
           </p>
 
           <div class="cta-row">
-            <a class="button primary" href="/search/">Search the archive</a>
+            <a class="button primary" href="/master-search/">Search the archive</a>
             <a class="button" href="/players/">Browse players</a>
             <a class="button" href="/teams/">Browse teams</a>
           </div>
@@ -473,24 +469,6 @@ const description =
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>© {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.</div>
-        <div>
-          <a href="/">Home</a>
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy-policy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/methodology/">Methodology</a>
-          <a href="/corrections/">Corrections</a>
-          <a href="/advertising/">Advertising</a>
-          <a href="/faq/">FAQ</a>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter league="general" showLogoSources={true} />
   </body>
 </html>

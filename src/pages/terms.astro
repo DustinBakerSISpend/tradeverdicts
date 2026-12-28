@@ -1,11 +1,18 @@
 ---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import teamLogoRegistry from "../data/team-logos.json";
-const logoSourceRows = ["nfl","nba"].flatMap(league => Object.values(teamLogoRegistry[league]).flatMap(team => team.assets.map(asset => ({ team: team.name, league: league.toUpperCase(), source: asset.provenance, label: asset.sourceCopyrightLabel }))));
+import mlbLogoRegistry from "../data/mlb/team-logos.json";
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+const logoSourceRows = [
+  ...["nfl","nba"].flatMap(league => Object.values(teamLogoRegistry[league]).flatMap(team => team.assets.map(asset => ({ team: team.name, league: league.toUpperCase(), source: asset.provenance, label: asset.sourceCopyrightLabel })))),
+  ...(isMlbPublicFacing() ? Object.values(mlbLogoRegistry.teams).map(team => ({team:team.name, league:"MLB", source:team.assetSource, label:team.sourceCopyrightLabel})) : [])
+];
 const title = "Terms of Use | TradeVerdicts";
 const description =
   "TradeVerdicts Terms of Use covering the sports trade archive, editorial verdicts, permitted use, corrections, third-party links, advertising, and site limitations.";
 const contactEmail = "DustinBakerNFL@gmail.com";
-const lastUpdated = "June 29, 2026";
+const lastUpdated = "December 27, 2026";
 ---
 
 <html lang="en">
@@ -19,14 +26,14 @@ const lastUpdated = "June 29, 2026";
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tradeverdicts.com/terms" />
+    <meta property="og:url" content="https://tradeverdicts.com/terms/" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "TradeVerdicts Terms of Use",
-      "url": "https://tradeverdicts.com/terms",
-      "dateModified": "2026-06-29",
+      "url": "https://tradeverdicts.com/terms/",
+      "dateModified": "2026-12-27",
       "isPartOf": {
         "@type": "WebSite",
         "name": "TradeVerdicts",
@@ -336,21 +343,7 @@ const lastUpdated = "June 29, 2026";
   </head>
 
   <body>
-    <header class="site-header">
-      <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="TradeVerdicts home">
-          <img class="brand-logo" src="/logo.png" alt="TradeVerdicts" />
-        </a>
-
-        <div class="nav-links">
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/methodology/">Methodology</a>
-        </div>
-      </nav>
-    </header>
+    <SiteHeader league="general" />
 
     <main>
       <section class="hero">
@@ -502,8 +495,8 @@ const lastUpdated = "June 29, 2026";
           <section id="team-logo-sources">
             <h2>Team logo sources</h2>
             <p>Team marks are used as small editorial identifiers. Modern franchise logos may accompany historical trades involving the same identified franchise; they do not necessarily represent the artwork worn at the time of the trade. Source descriptions are provided for transparency and do not imply that a league licenses or endorses TradeVerdicts. For corrections or removal requests, please <a href="/contact/">contact us</a>.</p>
-            <details><summary>View source credits for the {logoSourceRows.length} team marks</summary><ul>{logoSourceRows.map(row => <li>{row.league}: {row.team} — <a href={row.source} rel="noopener noreferrer">source artwork and copyright-status details</a></li>)}</ul></details>
-          <p>MLB team marks are sourced from official MLB team-logo assets and used only to identify the subjects of independent editorial coverage.</p></section>
+            <details><summary>View source credits for the {logoSourceRows.length} team marks</summary><ul>{logoSourceRows.map(row => <li>{row.league}: {row.team} — <a href={row.source} rel="noopener noreferrer">source artwork and copyright-status details</a>{row.league === "MLB" && <span> (official current team artwork; no licence asserted)</span>}</li>)}</ul></details>
+          {isMlbPublicFacing() && <p>MLB team marks are sourced from official MLB team-logo assets and used only to identify the subjects of independent editorial coverage.</p>}</section>
 
           <section id="disclaimers">
             <h2>Disclaimers</h2>
@@ -557,24 +550,6 @@ const lastUpdated = "June 29, 2026";
       </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>© {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.</div>
-        <div>
-          <a href="/">Home</a>
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy-policy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/methodology/">Methodology</a>
-          <a href="/corrections/">Corrections</a>
-          <a href="/advertising/">Advertising</a>
-          <a href="/faq/">FAQ</a>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter league="general" showLogoSources={true} />
   </body>
 </html>

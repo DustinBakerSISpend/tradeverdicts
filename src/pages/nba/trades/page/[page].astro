@@ -1,0 +1,23 @@
+---
+import trades from "../../../../data/nba/trades.json";
+import players from "../../../../data/nba/players.json";
+import teams from "../../../../data/nba/teams.json";
+import PublicNbaPage from "../../../../lib/nba/PublicNbaPage.astro";
+import {buildPrivateRouteModels} from "../../../../lib/nba/build-private-route-models.mjs";
+import {buildPrivatePageRenderContext} from "../../../../lib/nba/build-private-page-render-context.mjs";
+import {getNbaRoutePolicy} from "../../../../lib/nba/launch-controls.mjs";
+import {paginateArchive,TRADE_ARCHIVE_PAGE_SIZE,sortTradeArchiveLinks} from "../../../../utils/archivePagination.mjs";
+export function getStaticPaths(){
+ const models=buildPrivateRouteModels({trades,players,teams}).models;
+ const base=models.find(m=>m.path==="/nba/trades/");
+ if(!base)throw Error("Missing NBA trade archive");
+ const links=sortTradeArchiveLinks(buildPrivatePageRenderContext(models,trades).renderLinks(base));
+ const count=Math.ceil(links.length/TRADE_ARCHIVE_PAGE_SIZE);
+ return Array.from({length:Math.max(0,count-1)},(_,i)=>{
+  const page=i+2,path="/nba/trades/page/"+page+"/",pagination=paginateArchive(links,page);
+  return {params:{page:String(page)},props:{model:{...base,path,title:"NBA Trades - Page "+page,description:"Browse NBA trades, newest first. Page "+page+" of "+count+".",privacy:getNbaRoutePolicy({path,routeType:"trade_index"})},renderedLinks:pagination.rows,archivePagination:{...pagination,base:"/nba/trades/"}}};
+ });
+}
+const {model, renderedLinks,archivePagination}=Astro.props;
+---
+<PublicNbaPage {model} {renderedLinks} {archivePagination}/>

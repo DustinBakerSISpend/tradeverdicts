@@ -1,9 +1,11 @@
 ---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 const title = "Corrections Policy | TradeVerdicts";
 const description =
   "TradeVerdicts corrections policy explaining how readers can report wrong trade dates, players, teams, picks, duplicate assets, verdict disagreements, and historical sports trade issues.";
 const contactEmail = "DustinBakerNFL@gmail.com";
-const lastUpdated = "June 30, 2026";
+const lastUpdated = "December 27, 2026";
 ---
 
 <html lang="en">
@@ -17,14 +19,14 @@ const lastUpdated = "June 30, 2026";
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tradeverdicts.com/corrections" />
+    <meta property="og:url" content="https://tradeverdicts.com/corrections/" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "TradeVerdicts Corrections Policy",
-      "url": "https://tradeverdicts.com/corrections",
-      "dateModified": "2026-06-30",
+      "url": "https://tradeverdicts.com/corrections/",
+      "dateModified": "2026-12-27",
       "description": description,
       "isPartOf": {
         "@type": "WebSite",
@@ -381,21 +383,7 @@ const lastUpdated = "June 30, 2026";
   </head>
 
   <body>
-    <header class="site-header">
-      <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="TradeVerdicts home">
-          <img class="brand-logo" src="/logo.png" alt="TradeVerdicts" />
-        </a>
-
-        <div class="nav-links">
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/methodology/">Methodology</a>
-        </div>
-      </nav>
-    </header>
+    <SiteHeader league="general" />
 
     <main>
       <section class="hero">
@@ -442,7 +430,7 @@ const lastUpdated = "June 30, 2026";
         <article class="panel">
           <h2>What to report</h2>
           <p>
-            Useful corrections can be factual, structural, or editorial. The best reports identify the specific page and the specific issue.
+            Useful corrections can be factual, structural, or editorial. The best reports identify the specific page and the specific issue. Verified corrections should update the affected transaction and related archive pages without introducing unrelated changes.
           </p>
 
           <div class="feature-list">
@@ -496,7 +484,7 @@ const lastUpdated = "June 30, 2026";
             Corrections may result in a page edit, grade change, verdict change, asset correction, wording update, duplicate cleanup, confidence-level change, or deeper review.
           </p>
           <p>
-            Some reports are simple. Others require comparing multiple sources, checking old franchise names, tracing draft-pick outcomes, or holding a page back from public output until the record is clearer.
+            Some reports are simple. Others require comparing multiple sources, checking old franchise names, tracing draft-pick outcomes, or withholding a page until the facts are clearer.
           </p>
           <div class="callout">
             Not every disagreement will lead to a change, but every credible correction can help improve the archive.
@@ -518,30 +506,12 @@ const lastUpdated = "June 30, 2026";
           <div class="cta-row">
             <a class="button primary" href="mailto:DustinBakerNFL@gmail.com">Email a correction</a>
             <a class="button" href="/methodology/">Read the methodology</a>
-            <a class="button" href="/search/">Search the archive</a>
+            <a class="button" href="/master-search/">Search the archive</a>
           </div>
         </article>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>© {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.</div>
-        <div>
-          <a href="/">Home</a>
-          <a href="/search/">Search</a>
-          <a href="/players/">Players</a>
-          <a href="/teams/">Teams</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy-policy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/methodology/">Methodology</a>
-          <a href="/corrections/">Corrections</a>
-          <a href="/advertising/">Advertising</a>
-          <a href="/faq/">FAQ</a>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter league="general" showLogoSources={true} />
   </body>
 </html>

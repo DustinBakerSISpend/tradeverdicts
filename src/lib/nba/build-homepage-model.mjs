@@ -1,3 +1,4 @@
+import { nbaTradeHeadline, nbaTradeSummary } from "./trade-headlines.mjs";
 import { isActiveNbaTrade } from "./archive-suppression.mjs";
 import { buildPrivateRelationshipGraph } from "./build-private-relationship-graph.mjs";
 const GRADE_RANK = Object.freeze({
@@ -41,6 +42,9 @@ const CURATED_BLOCKBUSTER_SLUGS = Object.freeze([
   "denver-nuggets-trade-2011-02-22-0180",
   "20210116-656453a876f3",
   "milwaukee-bucks-trade-2003-02-20-0119",
+  "20230206-9637cb24d30e",
+  "denver-nuggets-trade-2013-06-27-0187",
+  "minnesota-timberwolves-trade-2022-07-06-0109",
 ]);
 
 export const NBA_BLOCKBUSTER_RESEARCH_SOURCES = Object.freeze([
@@ -164,7 +168,7 @@ function displayPerspective(trade) {
 
 function gradeMap(trade, perspective) {
   const output = {};
-  const sources = [trade?.grades, perspective?.grades];
+  const sources = [perspective?.grades, trade?.grades];
 
   for (const source of sources) {
     if (!source || typeof source !== "object") continue;
@@ -180,11 +184,11 @@ function gradeMap(trade, perspective) {
 }
 
 function summaryFor(trade, perspective) {
-  return clean(perspective?.summary || trade?.summary);
+  return nbaTradeSummary(trade, perspective?.summary);
 }
 
 function verdictFor(trade, perspective) {
-  return clean(perspective?.verdict || trade?.verdict) || "Verdict pending";
+  return clean(trade?.verdict || perspective?.verdict) || "No verdict";
 }
 
 function tierFor(trade, perspective) {
@@ -334,29 +338,7 @@ function featureScore(item) {
 }
 
 function titleFor(item, teams) {
-  const ledger = Array.isArray(item.trade?.assetLedger)
-    ? item.trade.assetLedger
-    : [];
-  const preferredTypes = ["player", "rights", "draft_rights"];
-
-  for (const type of preferredTypes) {
-    const asset = ledger.find((entry) =>
-      clean(entry?.type).toLowerCase() === type &&
-      clean(entry?.displayText) &&
-      clean(entry?.toTeam),
-    );
-
-    if (asset) {
-      const assetText = clean(asset.displayText)
-        .replace(/^rights to\s+/iu, "Rights to ");
-      return `${assetText} to the ${formatNbaTeamName(asset.toTeam, teams)}`;
-    }
-  }
-
-  const firstSentence = item.summary.split(/[.!?]/u)[0]?.trim();
-  if (firstSentence && firstSentence.length <= 96) return firstSentence;
-
-  return `${item.teams.map((team) => formatNbaTeamName(team, teams)).join(" / ")} trade`;
+  return nbaTradeHeadline(item.trade, slug => formatNbaTeamName(slug, teams));
 }
 
 function itemForTrade(trade, teams) {
@@ -636,20 +618,25 @@ export function buildNbaAngleCollections({ trades, teams }) {
 
   const disasters = gradedItems
     .filter((item) =>
+      item.tradeDate < new Date(Date.now() - 365 * 86400000).toISOString().slice(0,10) &&
+      (item.sourceRecognized || ["blockbuster","landmark","historic"].includes(item.tier)) &&
+      item.gradeEntries.every(entry => entry.synthetic !== true) &&
       gradeRank(item.bestGrade) >= gradeRank("B+") &&
       gradeRank(item.worstGrade) <= gradeRank("D+") &&
       item.gradeSpread >= 5,
     )
-    .sort(angleDateSort)
-    .slice(0, 60);
+    .sort((a,b)=>Number(b.sourceRecognized)-Number(a.sourceRecognized)||b.gradeSpread-a.gradeSpread||featureScore(b)-featureScore(a)||angleDateSort(a,b))
+    .slice(0, 60)
+    .sort(angleDateSort);
 
   const blockbusters = items
     .filter((item) =>
       item.sourceRecognized ||
       ["blockbuster", "landmark", "historic"].includes(item.tier),
     )
-    .sort(angleDateSort)
-    .slice(0, 60);
+    .sort((a,b)=>Number(b.sourceRecognized)-Number(a.sourceRecognized)||b.sourcePriority-a.sourcePriority||featureScore(b)-featureScore(a)||angleDateSort(a,b))
+    .slice(0, 60)
+    .sort(angleDateSort);
 
   return {
     lopsidedWins,

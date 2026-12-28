@@ -3,6 +3,7 @@ import { isMlbPublicFacing } from "../../lib/mlb/launch-controls.mjs";
 import { isActiveNbaTrade } from "../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { createNbaPlayerDirectoryRows } from "../../lib/nba/player-directory.mjs";
 import TeamLogo from "../../components/TeamLogo.astro";
 import TeamLogoStrip from "../../components/TeamLogoStrip.astro";
 import { resolveTeamLogo, getTeamLogoSeason } from "../../utils/teamLogos.mjs";
@@ -16,6 +17,7 @@ import {
 } from "../../lib/nba/build-homepage-model.mjs";
 
 const homepage = buildNbaHomepageModel({ trades, players, teams });
+const directoryPlayerCount = createNbaPlayerDirectoryRows({ players, trades, teams }).length;
 const activeTrades = trades.filter(isActiveNbaTrade);
 const rawTradeBySlug = new Map(trades.map(trade => [trade.slug, trade]));
 const logoTradeSeason = (trade, teamSlug) => { const raw = rawTradeBySlug.get(trade?.slug); return raw?.teams?.includes(teamSlug) ? getTeamLogoSeason(raw) : undefined; };
@@ -120,6 +122,7 @@ const launchPolicy = getNbaRoutePolicy({
   robots={launchPolicy.robots}
   navigationContext="nba"
 >
+  <Fragment slot="head"><style is:inline>html,body{overflow-x:clip}</style></Fragment>
   <main class="home-shell">
     <section class="home-card">
       <!-- nfl-nba-league-switch-v1 -->
@@ -187,7 +190,7 @@ const launchPolicy = getNbaRoutePolicy({
         </a>
         <a class="stat-action" href="/nba/players/">
           <span>
-            <strong>{homepage.canonicalPlayerCount.toLocaleString()}</strong>
+            <strong>{directoryPlayerCount.toLocaleString()}</strong>
             <small>Players tracked</small>
           </span>
           <em>Browse players <b aria-hidden="true">→</b></em>

@@ -12,7 +12,7 @@ const leagues=["nfl",...(isNbaPublicFacing()?["nba"]:[]),...(isMlbPublicFacing()
     <p>Find a player or team across {leagues.map(l=>l.toUpperCase()).join(", ")}. Open any result to explore its trade history.</p>
     <form id="master-search-form" role="search">
       <label for="master-query">Player or team name</label>
-      <div class="input-row"><input id="master-query" name="q" type="search" placeholder="Try Bo Jackson, Minnesota or Lakers" autocomplete="off"/><button type="submit">Search</button></div>
+      <div class="input-row"><input id="master-query" name="q" type="search" placeholder="Try Nolan Ryan, Minnesota or Lakers" autocomplete="off"/><button type="submit">Search</button></div>
       <div class="filter-row">
         <label>Sport <select id="master-league"><option value="all">All sports</option>{leagues.map(l=><option value={l}>{l.toUpperCase()}</option>)}</select></label>
         <label>Type <select id="master-type"><option value="all">Players and teams</option><option value="player">Players</option><option value="team">Teams</option></select></label>
@@ -22,7 +22,7 @@ const leagues=["nfl",...(isNbaPublicFacing()?["nba"]:[]),...(isMlbPublicFacing()
   </section>
   <div id="master-results" class="master-results"></div>
   <noscript><p>JavaScript is needed for Master Search. Browse individual league directories instead.</p></noscript>
-  <section class="league-fallback"><h2>Search a single league</h2><div>{leagues.map(l=><a href={(l==="nfl"?"":"/"+l)+"/search/"}>{l.toUpperCase()} Trade Search</a>)}</div></section>
+  <section class="league-fallback"><h2>Search or browse a single league</h2><div>{leagues.map(l=><><a href={(l==="nfl"?"":"/"+l)+"/search/"}>{l.toUpperCase()} Trade Search</a><a href={(l==="nfl"?"":"/"+l)+"/teams/"}>{l.toUpperCase()} Teams</a><a href={(l==="nfl"?"":"/"+l)+"/players/"}>{l.toUpperCase()} Players</a></>)}</div></section>
 </main>
 </BaseLayout>
 <script>
@@ -42,6 +42,8 @@ async function render(){
  const q=input.value.trim();
  const url=new URL(location.href);
  if(q)url.searchParams.set("q",q);else url.searchParams.delete("q");
+ if(league.value!=="all")url.searchParams.set("sport",league.value);else url.searchParams.delete("sport");
+ if(type.value!=="all")url.searchParams.set("type",type.value);else url.searchParams.delete("type");
  history.replaceState(null,"",url);
  if(!q){out.replaceChildren();status.textContent="Enter a name to get started.";return;}
  status.textContent="Searching...";
@@ -76,7 +78,10 @@ async function render(){
 form.addEventListener("submit",e=>{e.preventDefault();clearTimeout(timer);render();});
 input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(render,150);});
 league.addEventListener("change",render);type.addEventListener("change",render);
-input.value=new URL(location.href).searchParams.get("q")||"";
+const params=new URL(location.href).searchParams;
+input.value=params.get("q")||"";
+if([...league.options].some(o=>o.value===params.get("sport")))league.value=params.get("sport")!;
+if([...type.options].some(o=>o.value===params.get("type")))type.value=params.get("type")!;
 if(input.value)render();
 </script>
 <style>

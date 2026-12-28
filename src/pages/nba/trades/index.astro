@@ -2,6 +2,7 @@
 import trades from "../../../data/nba/trades.json";
 import players from "../../../data/nba/players.json";
 import teams from "../../../data/nba/teams.json";
+import {paginateArchive,sortTradeArchiveLinks} from "../../../utils/archivePagination.mjs";
 import PublicNbaPage from "../../../lib/nba/PublicNbaPage.astro";
 import { buildPrivateRouteModels } from "../../../lib/nba/build-private-route-models.mjs";
 import { buildPrivatePageRenderContext } from "../../../lib/nba/build-private-page-render-context.mjs";
@@ -11,6 +12,7 @@ const model = models.find((entry) => entry.path === "/nba/trades/");
 if (!model) throw new Error("Missing private route model: /nba/trades/");
 
 const renderContext = buildPrivatePageRenderContext(models, trades);
-const renderedLinks = renderContext.renderLinks(model);
+const pagination = paginateArchive(sortTradeArchiveLinks(renderContext.renderLinks(model)),1);
+const renderedLinks = pagination.rows;
 ---
-<PublicNbaPage {model} {renderedLinks} />
+<PublicNbaPage {model} {renderedLinks} archivePagination={{...pagination,base:"/nba/trades/"}} />

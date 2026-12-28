@@ -1,0 +1,16 @@
+---
+import NflTradeIndex from "../../lib/nfl/NflTradeIndex.astro";
+import trades from "../../data/nfl/trades.json";
+import {getPublicTrades} from "../../utils/publicRecords.js";
+export function getStaticPaths(){
+ const groups=new Map();
+ for(const trade of getPublicTrades(trades)){
+  const year=String(trade.tradeDate||"").slice(0,4);
+  if(!/^\d{4}$/.test(year))continue;
+  const rows=groups.get(year)||[];rows.push(trade);groups.set(year,rows);
+ }
+ return [...groups].map(([year,tradeRows])=>({params:{year},props:{year,tradeRows}}));
+}
+const {year,tradeRows}=Astro.props;
+---
+<NflTradeIndex {year} {tradeRows}/>

@@ -1,4 +1,5 @@
 ---
+import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
 import TeamLabel from "../../components/TeamLabel.astro";
@@ -74,7 +75,7 @@ const heroEyebrow = isCurrentFranchise
     ? "Historical Football Trade Archive"
     : "Legacy Record Review";
 
-const { wins, losses, even } = getTeamStats(
+const { wins, losses, even, unknown } = getTeamStats(
   renderPublicTrades,
   team
 );
@@ -180,6 +181,7 @@ const eraGroups = eraDefinitions.map((era) => ({
         <strong>{even}</strong>
       </div>
     </section>
+    {unknown > 0 && <p class="archive-note">{unknown} trade{unknown===1?"":"s"} without comparable grades; included in the total above.</p>}
 
     {isCurrentFranchise && pairPartners.length > 0 && (
       <section class="pair-browser" aria-labelledby="pair-browser-title">
@@ -189,8 +191,7 @@ const eraGroups = eraDefinitions.map((era) => ({
             <h2 id="pair-browser-title">Browse by Trade Partner</h2>
           </div>
           <p>
-            Open a permanent matchup page with the complete server-rendered
-            chronology between {teamDisplayName} and that franchise.
+            Explore the complete recorded trade history between {teamDisplayName} and that franchise.
           </p>
         </div>
 
@@ -210,13 +211,19 @@ const eraGroups = eraDefinitions.map((era) => ({
       </section>
     )}
 
+    {teamTrades.length>0&&<section class="pair-browser" aria-labelledby="recent-trades-heading">
+      <div class="era-heading"><div><div class="eyebrow">Latest Transactions</div><h2 id="recent-trades-heading">Recent {teamDisplayName} trades</h2></div></div>
+      <div class="pair-links">
+        {teamTrades.slice(0,5).map(t=><a href={"/trades/"+t.slug+"/"}><span>{cleanReaderCopy(t.title||t.headline||t.summary||t.verdict).split(/\.\s+/)[0]}</span><strong>{t.tradeDate}</strong></a>)}
+      </div>
+    </section>}
     <section class="era-browser" aria-labelledby="era-browser-title">
       <div class="era-heading">
         <div>
           <div class="eyebrow">Team Trade Archive</div>
           <h2 id="era-browser-title">Browse Trades by Era</h2>
         </div>
-        <p>Choose a decade to view the complete public trade record.</p>
+        <p>Browse the latest trades below, or select another decade.</p>
       </div>
 
       <div class="era-buttons" role="group" aria-label="Trade history eras">
@@ -240,19 +247,18 @@ const eraGroups = eraDefinitions.map((era) => ({
     </section>
 
     <section class="archive-shell" aria-live="polite">
-      <div id="archivePlaceholder" class="archive-placeholder">
+      <div id="archivePlaceholder" class="archive-placeholder" hidden>
         <h2>Select an era above.</h2>
         <p>
           The selected {teamDisplayName} public trade archive will appear here.
         </p>
       </div>
 
-      {eraGroups.map((era) => (
+      {eraGroups.filter(era=>era.trades.length>0).map((era) => (
         <section
           id={`era-panel-${era.id}`}
           class="era-panel"
           data-era-panel={era.id}
-          hidden
         >
           <div class="archive-header">
             <div>
@@ -273,7 +279,7 @@ const eraGroups = eraDefinitions.map((era) => ({
                   <time datetime={trade.tradeDate}>{trade.tradeDate}</time>
                 </div>
                 <p>{(trade.teams || []).map((teamSlug, i) => <>{i > 0 && " / "}<TeamLogo teamSlug={teamSlug} season={trade.season} />{getTeamDisplayName(teamSlug)}</>)}</p>
-                <p>{trade.summary}</p>
+                <p>{cleanReaderCopy(trade.summary)}</p>
               </a>
             ))}
           </div>
@@ -321,7 +327,7 @@ const eraGroups = eraDefinitions.map((era) => ({
       window.history.replaceState({}, "", url);
     }
 
-    document
+    if (updateUrl) document
       .querySelector(`[data-era-panel="${eraId}"]`)
       ?.scrollIntoView({
         behavior: "smooth",
@@ -337,9 +343,8 @@ const eraGroups = eraDefinitions.map((era) => ({
 
   const initialEra = new URL(window.location.href).searchParams.get("era");
 
-  if (initialEra && validEraIds.has(initialEra)) {
-    showEra(initialEra, false);
-  }
+  const firstEra = initialEra && validEraIds.has(initialEra) ? initialEra : [...validEraIds][0];
+  if (firstEra) showEra(firstEra, false);
 </script>
 
 <style>

@@ -1,5 +1,5 @@
 ---
-import { cleanReaderHeading } from "../../utils/readerCopy.mjs";
+import { cleanReaderHeading, cleanReaderCopy, readerSourceLabel, cleanReaderAsset } from "../../utils/readerCopy.mjs";
 import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { splitNflAnalysis, groupAnalysisBlocks } from "../../utils/tradeAnalysisCards.mjs";
@@ -26,10 +26,12 @@ import {
   getIndexEligiblePlayers,
 } from "../../utils/playerEligibility.js";
 
-const tradeEligibilityContext = createEligibilityContext(trades);
+import { buildNflTitleIndex, normalizePublicCopy } from "../../lib/nfl/trade-title-index.mjs";
 
 export function getStaticPaths() {
   const staticPublicTrades = getPublicTrades(trades);
+  const {baseTitles,pageTitles,tradeOverridesBySlug}=buildNflTitleIndex(staticPublicTrades,tradeOverrides);
+  const tradeEligibilityContext = createEligibilityContext(trades);
   const staticPublicPlayers = getPublicPlayerRecords(
     players,
     staticPublicTrades
@@ -86,6 +88,17 @@ export function getStaticPaths() {
     }
   }
 
+  const activeBySlug = new Map(staticPublicTrades.map(t => [t.slug,t]));
+  const playersBySlug = new Map(staticIndexEligiblePlayers.map(p => [p.slug,p]));
+  const pairKey = t => getCurrentFranchiseSlugsForTrade(t).sort().join("|");
+  const byPair = new Map();
+  for (const t of staticPublicTrades) {
+    const key = pairKey(t);
+    if (!key.includes("|")) continue;
+    if (!byPair.has(key)) byPair.set(key, []);
+    byPair.get(key).push(t);
+  }
+  for (const group of byPair.values()) group.sort((a,b)=>String(b.tradeDate).localeCompare(String(a.tradeDate)));
   return staticPublicTrades.map((trade) => {
     const assetTexts = Object.values(trade.assetsReceived || {})
       .flatMap((items) => (Array.isArray(items) ? items : []))
@@ -158,20 +171,34 @@ export function getStaticPaths() {
         matchedPlayers.set("Sam Williams", { name: "Sam Williams", slug: exactHistoricalPlayer.slug });
       }
     }
+    const related = new Map();
+    for (const linked of matchedPlayers.values()) {
+      const player = playersBySlug.get(linked.slug);
+      if (!player?.tradeSlugs?.includes(trade.slug)) continue;
+      for (const slug of player.tradeSlugs) {
+        const candidate=activeBySlug.get(slug);
+        if(candidate && slug!==trade.slug && !related.has(slug) && related.size<3)
+          related.set(slug,{trade:candidate,reason:"Involving "+linked.name});
+      }
+    }
+    for (const candidate of byPair.get(pairKey(trade)) || []) {
+      if (candidate.slug!==trade.slug && !related.has(candidate.slug) && related.size<4)
+        related.set(candidate.slug,{trade:candidate,reason:"Same trade partners"});
+    }
     return {
       params: { slug: trade.slug },
       props: {
         trade,
         playerLinks: [...matchedPlayers.values()],
+        relatedTrades:[...related.values()].map(({trade:related,reason})=>({slug:related.slug,tradeDate:related.tradeDate,title:baseTitles.get(related.slug),reason})),
+        pageTitle:pageTitles.get(trade.slug),
+        override:tradeOverridesBySlug.get(trade.slug),
+        tradeEligibility:getTradeEligibility(trade,tradeEligibilityContext),
       },
     };
   });
 }
-const { trade, playerLinks = [] } = Astro.props;
-const tradeEligibility = getTradeEligibility(
-  trade,
-  tradeEligibilityContext
-);
+const { trade, playerLinks = [], relatedTrades = [], pageTitle, override, tradeEligibility } = Astro.props;
 const mb042NflPilotSlugs = new Set(["1983-first-round-pick-2-eric-dickerson-houston-oilers-tennessee-titans-1983","2016-1st-round-pick-1st-overall-jared-goff-2016-4th-round-pick-113th-overall-sub"]);
 const showMb042NflLocalPilot =
   import.meta.env.PUBLIC_MB042_NFL_LINEAGE_PILOT === "enabled" &&
@@ -179,64 +206,9 @@ const showMb042NflLocalPilot =
   tradeEligibility.publicRoute === true &&
   tradeEligibility.indexEligible === true &&
   mb042NflPilotSlugs.has(trade.slug);
-const override = tradeOverrides.find((item) => item.slug === trade.slug);
 
 const heroTitleOverride = override?.headline || "";
 const heroSummary = override?.dek || trade.summary;
-
-const normalizePublicCopy = (value) =>
-  String(value || "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-const tradeOverridesBySlug = new Map(
-  tradeOverrides.map((item) => [item.slug, item])
-);
-
-const getBasePageTitle = (item) => {
-  const itemOverride = tradeOverridesBySlug.get(item.slug);
-
-  if (itemOverride?.seoTitle) {
-    return normalizePublicCopy(itemOverride.seoTitle);
-  }
-
-  const source = normalizePublicCopy(
-    itemOverride?.dek || item.summary || item.verdict || item.slug
-  );
-  const limit = 62;
-  const subject =
-    source.length <= limit
-      ? source
-      : `${source.slice(0, limit).replace(/\s+\S*$/, "")}…`;
-
-  return `${subject || item.verdict} | TradeVerdicts`;
-};
-
-const pageTitleGroups = new Map();
-
-for (const item of getPublicTrades(trades)) {
-  const baseTitle = getBasePageTitle(item);
-  const bucket = pageTitleGroups.get(baseTitle) || [];
-  bucket.push(item.slug);
-  pageTitleGroups.set(baseTitle, bucket);
-}
-
-for (const bucket of pageTitleGroups.values()) {
-  bucket.sort((a, b) => a.localeCompare(b));
-}
-
-const basePageTitle = getBasePageTitle(trade);
-const pageTitleGroup = pageTitleGroups.get(basePageTitle) || [trade.slug];
-const pageTitlePosition = Math.max(1, pageTitleGroup.indexOf(trade.slug) + 1);
-const pageTitle =
-  pageTitleGroup.length > 1
-    ? /\s*\|\s*TradeVerdicts$/.test(basePageTitle)
-      ? basePageTitle.replace(
-          /\s*\|\s*TradeVerdicts$/,
-          ` #${pageTitlePosition} | TradeVerdicts`
-        )
-      : `${basePageTitle} #${pageTitlePosition}`
-    : basePageTitle;
 
 const heroTitle =
   heroTitleOverride ||
@@ -285,7 +257,7 @@ const sourceLinks = sourceUrls.map((url) => {
 
   return {
     url,
-    label: host,
+    label: readerSourceLabel(host, url),
   };
 });
 
@@ -497,7 +469,7 @@ const teamPairPath =
 
 <BaseLayout
   title={pageTitle}
-  description={override?.seoDescription || heroSummary}
+  description={cleanReaderCopy(override?.seoDescription || heroSummary)}
   indexEligible={tradeEligibility.indexEligible}
   adEligible={tradeEligibility.adEligible}
 >
@@ -524,19 +496,7 @@ const teamPairPath =
           </span>
         )}
 
-        <span>
-          <a href="/methodology/#confidence">
-            Record confidence: {formatConfidence(trade.confidence)}
-          </a>
-        </span>
-
-        {override?.locked && <span class="feature-badge">Editorial Locked</span>}
-
-        {trade.publishStatus !== "ready" && trade.publishStatus !== "provisional" && (
-          <span class="warning-badge">
-            Review Pending
-          </span>
-        )}
+        {trade.publishStatus !== "ready" && trade.publishStatus !== "provisional" && <span class="warning-badge">Details incomplete</span>}
       </div>
     </section>
 
@@ -551,7 +511,7 @@ const teamPairPath =
             {getUniqueAssetsForTeam(trade, team).map((item) => (
               <li>
                 <span class="asset-type">{item.type}</span>
-                {renderAssetWithPlayerLinks(item.asset).map((part) =>
+                {renderAssetWithPlayerLinks(cleanReaderAsset(item.asset)).map((part) =>
                   part.type === "player" ? (
                     <a class="player-link" href={`/players/${part.slug}/`}>
                       {part.value}
@@ -618,7 +578,7 @@ const teamPairPath =
           {sourceLinks.map((source, index) => (
             <li>
               <a href={source.url} target="_blank" rel="noopener noreferrer">
-                {source.label}{sourceLinks.length > 1 ? ` — Source ${index + 1}` : ""}
+                {source.label}
               </a>
             </li>
           ))}
@@ -632,12 +592,18 @@ const teamPairPath =
 
         {override.sections.map((section) => (
           <article>
-            <h2>{section.heading}</h2>
+            <h2>{analysisCards.some(card => card.verdict) && /\bverdict\b/i.test(section.heading) ? "Further perspective" : cleanReaderHeading(section.heading)}</h2>
             {readableTradeParagraphs(section.body).map(paragraph => <p>{paragraph}</p>)}
           </article>
         ))}
       </section>
     )}
+    {relatedTrades.length > 0 && <section class="analysis"><h2>Related NFL Trades</h2>
+      <div class="tv-analysis-grid">{relatedTrades.map(({slug,tradeDate,title,reason})=><a class="tv-analysis-card" href={'/trades/'+slug+'/'}>
+        <strong>{title.replace(/\s*\|\s*TradeVerdicts$/i,"")}</strong>
+        <p>{formatDate(tradeDate)} - {reason}</p>
+      </a>)}</div>
+    </section>}
   </main>
 </BaseLayout>
 

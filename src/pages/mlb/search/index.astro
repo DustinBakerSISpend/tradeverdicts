@@ -8,10 +8,10 @@ const count=trades.filter(t=>!t.duplicateOf&&!t.suppressed&&!t.suppressedFromArc
  <main id="mlbSearchPage" class="tv-mlb-search">
    <section id="searchControls" class="search-hero">
      <p class="search-eyebrow">TradeVerdicts Search</p>
-     <h1 id="searchHeading">Do It - Search Any Player, Team, Year, Month, or Date</h1>
+     <h1 id="searchHeading">Search MLB Trades</h1>
      <p id="searchIntro">Search MLB trade verdicts by player, franchise, season, month, exact trade date, or any combination.</p>
      <form class="big-search" id="universalForm" action="/mlb/search/" method="get">
-       <label for="q">Universal Search</label>
+       <label for="q">MLB Trade Search</label>
        <div><input id="q" name="q" type="search" placeholder="Type any player, team, year, month, or date..." maxlength="160" autocomplete="off" /><button type="submit">Search</button></div>
      </form>
    </section>
@@ -33,7 +33,7 @@ const count=trades.filter(t=>!t.duplicateOf&&!t.suppressed&&!t.suppressedFromArc
        <div class="search-result-actions"><a href="#searchControls" id="modifySearch">Modify search</a><a href="/mlb/search/" id="clearSearch">Clear search</a></div>
      </div>
      <div id="resultsGrid" class="results-grid"></div>
-     <div id="emptyState" class="search-empty" hidden><h3>No trade verdicts matched that search.</h3><p>Try a broader player name, team name, year, or universal search term.</p></div>
+     <div id="emptyState" class="search-empty" hidden><h3>No trade verdicts matched that search.</h3><p>Try a broader player name, team name, year, or trade search term.</p></div>
      <div id="errorState" class="search-empty" hidden><h3>Search couldn't load.</h3><p>Try again in a moment, or browse trades by team, player or year.</p><button id="retrySearch" type="button">Try Again</button></div>
      <div id="moreRow" class="more-row" hidden><p id="resultShown" aria-live="polite"></p><button id="showMore" type="button">Show More Trades</button></div>
    </section>

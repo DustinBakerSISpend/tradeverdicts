@@ -1,0 +1,588 @@
+---
+import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TeamLogo from "../../components/TeamLogo.astro";
+import TeamLabel from "../../components/TeamLabel.astro";
+import {resolveTeamLogo} from "../../utils/teamLogos.mjs";
+import {isNbaPublicFacing,getNbaRoutePolicy} from "./launch-controls.mjs";
+import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
+import {activeTeams,pairs,nbaPairPath,nbaPairSlug} from "./nba-matchup-data.mjs";
+const {pair=null}=Astro.props;
+const logoYear=new Date().getUTCFullYear();
+const hasCurrentLogo=teamSlug=>isNbaPublicFacing()&&Boolean(resolveTeamLogo({league:"nba",teamSlug,season:logoYear}));
+const launchPolicy=getNbaRoutePolicy({path:Astro.url.pathname,routeType:pair?"team_pair_detail":"team_to_team_tool"});
+const heading=pair?pair.firstName+" vs. "+pair.secondName+" Trade History":"Team-to-Team Trade History";
+const description=pair?"Browse "+pair.trades.length+" recorded NBA trades between "+pair.firstName+" and "+pair.secondName+".":"Select two current NBA franchises and browse every recorded trade between them.";
+---
+
+<BaseLayout
+  title={"NBA "+heading+" | TradeVerdicts"}
+  description={description}
+  indexEligible={launchPolicy.indexEligible}
+  adEligible={launchPolicy.adEligible}
+  robots={launchPolicy.robots}
+  navigationContext="nba"
+>
+  <main class="matchup-page">
+
+    <p class="eyebrow">NBA TRADE DATABASE</p>
+    <h1>{heading}</h1>
+    <p class="intro">
+      {description} Team histories include earlier names and cities. Defunct clubs have separate archives.
+    </p>
+
+    <section class="matchup-search" aria-labelledby="matchup-search-title">
+      <p class="panel-label">MATCHUP SEARCH</p>
+      <h2 id="matchup-search-title">Choose two teams</h2>
+
+      <div class="matchup-controls">
+        <label>
+          <span>First team</span>
+          <select id="first-team" name="first">
+            <option value="">Select a team</option>
+            {activeTeams.map((team) => (
+              <option value={team.slug} selected={pair?.first===team.slug}>{team.name}</option>
+            ))}
+          </select>
+        </label>
+
+        <span class="versus" aria-hidden="true">VS.</span>
+
+        <label>
+          <span>Second team</span>
+          <select id="second-team" name="second">
+            <option value="">Select a team</option>
+            {activeTeams.map((team) => (
+              <option value={team.slug} selected={pair?.second===team.slug}>{team.name}</option>
+            ))}
+          </select>
+        </label>
+
+        <button id="view-history" type="button" disabled>
+          View Trade History
+        </button>
+      </div>
+
+      <p class="matchup-note">
+        Multi-team trades are included whenever both selected franchises
+        participated.
+      </p>
+    </section>
+
+    <section
+      id="matchup-result"
+      class="matchup-result"
+      aria-live="polite"
+      aria-busy="false"
+    >
+      <div id="empty-result" class="empty-result" hidden={Boolean(pair)}>
+        <h2>Select two teams to begin</h2>
+        <p>The complete matchup archive will appear here.</p>
+      </div>
+
+      <div id="no-result" class="empty-result" hidden>
+        <h2>No recorded trades found</h2>
+        <p id="no-result-copy">
+          No NBA trades currently match this pairing.
+        </p>
+      </div>
+
+      <div id="pair-results">
+        {pair && (
+          <article
+            class="pair-result"
+            data-pair-result
+            data-pair-key={pair.key}
+            data-first-name={pair.firstName}
+            data-second-name={pair.secondName}
+          >
+            <div class="result-heading">
+              <div>
+                <p class="panel-label">MATCHUP ARCHIVE</p>
+                <h2>{hasCurrentLogo(pair.first) && <TeamLogo league="nba" teamSlug={pair.first} season={logoYear} />}{pair.firstName} vs. {hasCurrentLogo(pair.second) && <TeamLogo league="nba" teamSlug={pair.second} season={logoYear} />}{pair.secondName}</h2>
+                <p>
+                  {pair.trades.length.toLocaleString()} recorded trade{
+                    pair.trades.length === 1 ? "" : "s"
+                  }, newest first.
+                </p>
+              </div>
+              <strong>
+                {pair.trades.length.toLocaleString()} trade{
+                  pair.trades.length === 1 ? "" : "s"
+                }
+              </strong>
+            </div>
+
+            <nav class="related-teams" aria-label="Team archives"><a href={"/nba/teams/"+pair.first+"/"}>{pair.firstName} trade history</a><a href={"/nba/teams/"+pair.second+"/"}>{pair.secondName} trade history</a></nav>
+            <ol class="trade-list">
+              {pair.trades.map((trade) => (
+                <li class="matchup-trade-card" data-trade-slug={trade.slug}>
+                    <div class="trade-meta">
+                      <time datetime={trade.date}>
+                        {trade.formattedDate}
+                      </time>
+                      {trade.verdict && <span>{isNbaPublicFacing() && Object.hasOwn(logoLaunchLedger.tradeRoutes, trade.slug) ? <TeamLabel league="nba" text={trade.verdict} teamSlugs={[pair.first, pair.second]} season={logoYear} /> : trade.verdict}</span>}
+                    </div>
+                    <h3>
+                      {hasCurrentLogo(pair.first) && <TeamLogo league="nba" teamSlug={pair.first} season={logoYear} />}{pair.firstName} / {hasCurrentLogo(pair.second) && <TeamLogo league="nba" teamSlug={pair.second} season={logoYear} />}{pair.secondName} Trade
+                    </h3>
+                    {trade.view && (
+                      <div class="matchup-breakdown">
+                        {trade.view.teams.length > 2 && <p class="multi-team-note">Multi-team transaction — all participating teams are shown.</p>}
+                        {trade.view.grades.length > 0 && (
+                          <div class="matchup-grades" aria-label="Recorded trade grades">
+                            {trade.view.grades.map((grade) => (
+                              <div class="matchup-grade" data-grade-team={grade.name}>
+                                <div>{grade.logo && <TeamLogo league="nba" teamSlug={grade.slug} season={trade.view.season} />}{grade.name}{grade.subtitle && <small>{grade.subtitle}</small>}</div>
+                                <strong>{grade.grade}</strong>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        <div class="matchup-assets" aria-label="Assets received by team">
+                          {trade.view.teams.map((team) => (
+                            <section class="matchup-asset-panel" data-receiving-team={team.slug}>
+                              <h4>{team.logo && <TeamLogo league="nba" teamSlug={team.slug} season={trade.view.season} />}{team.name} received</h4>
+                              {team.assets.length > 0 ? (
+                                <ul>
+                                  {team.assets.map((asset) => <li><span class="asset-kind">{asset.type}</span>{asset.label}</li>)}
+                                </ul>
+                              ) : <p>No additional itemized assets are listed for this team.</p>}
+                            </section>
+                          ))}
+                        </div>
+                        {trade.view.gradeNote && <p class="grade-note">{trade.view.gradeNote}</p>}
+                      </div>
+                    )}
+                    <p>
+                      {cleanReaderCopy(trade.summary) || "Open the NBA trade record."}
+                    </p>
+                    <a class="trade-detail-link" href={`/nba/trades/${trade.slug}/`}>Read the full trade verdict →</a>
+
+                </li>
+              ))}
+            </ol>
+          </article>
+        )}
+      </div>
+    </section>
+    {!pair&&<section class="pair-directory" aria-label="Browse recorded matchups">
+      <details><summary>Browse all {pairs.length} recorded franchise matchups</summary>
+        <div class="pair-directory-links">{pairs.map(p=><a href={nbaPairPath(p)} data-pair-slug={nbaPairSlug(p)}>{p.firstName} vs. {p.secondName} ({p.trades.length})</a>)}</div>
+      </details>
+    </section>}
+    {pair&&<p><a href="/nba/team-to-team-trade-history/">Browse all recorded NBA matchups</a></p>}
+  </main>
+</BaseLayout>
+
+<script is:inline>
+ (() => {
+   const first=document.querySelector("#first-team"),second=document.querySelector("#second-team"),button=document.querySelector("#view-history");
+   const results=document.querySelector("#pair-results"),empty=document.querySelector("#empty-result"),noResult=document.querySelector("#no-result"),message=document.querySelector("#no-result-copy"),region=document.querySelector("#matchup-result");
+   const known=new Set([...document.querySelectorAll("[data-pair-slug]")].map(a=>a.dataset.pairSlug));
+   function sync(){
+     for(const o of first.options)o.disabled=Boolean(second.value)&&o.value===second.value;
+     for(const o of second.options)o.disabled=Boolean(first.value)&&o.value===first.value;
+     button.disabled=!first.value||!second.value||first.value===second.value;
+   }
+   let revision=0;
+   async function showSelectedPair(){
+     sync();
+     const a=first.value,b=second.value,v=++revision;
+     if(!a||!b||a===b)return;
+     const key=[a,b].sort((l,r)=>l.localeCompare(r,"en")).join("--");
+     const path="/nba/team-to-team-trade-history/"+key+"/";
+     const url=new URL(location.href);
+     // The existing query-address workflow remains shareable, while each pair also has a static landing page.
+     url.pathname="/nba/team-to-team-trade-history/";
+     url.searchParams.set("first",a);url.searchParams.set("second",b);
+     if(location.pathname!==url.pathname){location.assign(url.pathname+url.search);return;}
+     history.replaceState({},"",url.pathname+url.search);
+     empty.hidden=true;noResult.hidden=true;results.replaceChildren();
+     if(!known.has(key)){
+       message.textContent="No NBA trades are recorded between "+first.selectedOptions[0].textContent+" and "+second.selectedOptions[0].textContent+".";
+       noResult.hidden=false;return;
+     }
+     region.setAttribute("aria-busy","true");
+     const loading=document.createElement("p");loading.textContent="Loading trade history...";results.append(loading);
+     try{
+       const response=await fetch(path,{credentials:"same-origin"});
+       if(!response.ok||new URL(response.url).pathname!==path)throw Error("Unavailable");
+       const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+       const article=doc.querySelector("[data-pair-result]");
+       if(!article||article.dataset.pairKey!==key.replace("--","::"))throw Error("Unexpected matchup");
+       article.querySelectorAll("script,iframe,object,embed").forEach(el=>el.remove());
+       if(v!==revision)return;
+       results.replaceChildren(document.importNode(article,true));
+     }catch{if(v===revision){results.replaceChildren();message.textContent="Trade history couldn't load. Try again or choose a matchup below.";noResult.hidden=false;}}
+     finally{if(v===revision)region.setAttribute("aria-busy","false");}
+   }
+   first.addEventListener("change",sync);second.addEventListener("change",sync);
+   button.addEventListener("click",showSelectedPair);
+   const params=new URLSearchParams(location.search),a=params.get("first"),b=params.get("second");
+   if(a&&[...first.options].some(o=>o.value===a))first.value=a;
+   if(b&&[...second.options].some(o=>o.value===b))second.value=b;
+   sync();if(a&&b&&first.value&&second.value&&first.value!==second.value)showSelectedPair();
+ })();
+</script>
+
+<style>
+  .pair-directory{margin-top:24px;border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--panel)}
+  .pair-directory summary{cursor:pointer;font-weight:800;color:var(--accent)}
+  .pair-directory-links,.related-teams{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .pair-directory-links a,.related-teams a{border:1px solid var(--border);border-radius:8px;padding:10px;text-decoration:none;color:var(--text)}
+  .pair-directory-links a:hover,.related-teams a:hover{border-color:var(--accent)}
+
+  :global(body) {
+    background: #080d12;
+  }
+
+  .matchup-page {
+    width: min(900px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 42px 0 76px;
+  }
+
+  .guard {
+    margin-bottom: 32px;
+    border: 1px solid #d7aa3e;
+    border-radius: 10px;
+    padding: 10px 13px;
+    background: rgba(215, 170, 62, 0.08);
+    color: #f0cd72;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .eyebrow,
+  .panel-label {
+    margin: 0 0 8px;
+    color: #d7aa3e;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+  }
+
+  h1 {
+    max-width: 760px;
+    margin: 0;
+    color: #f2f4f8;
+    font-size: clamp(3rem, 7vw, 5.35rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+  }
+
+  .intro {
+    max-width: 700px;
+    margin: 20px 0 30px;
+    color: #a9c9e8;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .matchup-search,
+  .matchup-result {
+    border: 1px solid #344557;
+    border-radius: 14px;
+    background: #151d26;
+  }
+
+  .matchup-search {
+    padding: 24px;
+  }
+
+  .matchup-search h2,
+  .matchup-result h2 {
+    margin: 0;
+    color: #f2f4f8;
+    font-size: 1.35rem;
+  }
+
+  .matchup-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+    margin-top: 22px;
+  }
+
+  .matchup-controls label {
+    display: grid;
+    gap: 8px;
+  }
+
+  .matchup-controls label > span {
+    color: #f2f4f8;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  select,
+  button {
+    min-height: 48px;
+    border: 1px solid #40546a;
+    border-radius: 10px;
+    font: inherit;
+  }
+
+  select {
+    width: 100%;
+    padding: 0 42px 0 14px;
+    background: #0b1118;
+    color: #f2f4f8;
+    font-weight: 700;
+  }
+
+  select:focus-visible {
+    border-color: #d7aa3e;
+    outline: 2px solid rgba(215, 170, 62, 0.16);
+  }
+
+  .versus {
+    align-self: end;
+    padding-bottom: 15px;
+    color: #91b5d8;
+    font-weight: 900;
+  }
+
+  button {
+    padding: 0 20px;
+    border-color: #6b5420;
+    background: #d7aa3e;
+    color: #0a0d11;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  button:hover:not(:disabled),
+  button:focus-visible:not(:disabled) {
+    background: #f0cd72;
+  }
+
+  button:disabled {
+    border-color: #344557;
+    background: #263342;
+    color: #91a3b5;
+    cursor: not-allowed;
+  }
+
+  .matchup-note {
+    margin: 14px 0 0;
+    color: #91b5d8;
+    font-size: 0.82rem;
+  }
+
+  .matchup-result {
+    min-height: 124px;
+    margin-top: 22px;
+    padding: 28px;
+  }
+
+  .empty-result {
+    display: grid;
+    place-items: center;
+    min-height: 70px;
+    text-align: center;
+  }
+
+  .empty-result p {
+    margin: 8px 0 0;
+    color: #a9c9e8;
+  }
+
+  .result-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 22px;
+  }
+
+  .result-heading p:not(.panel-label) {
+    margin: 8px 0 0;
+    color: #a9c9e8;
+  }
+
+  .result-heading > strong {
+    color: #f0cd72;
+    white-space: nowrap;
+  }
+
+  .trade-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .matchup-trade-card {
+    display: block;
+    border: 1px solid #344557;
+    border-radius: 11px;
+    padding: 17px 18px;
+    background: #0d141c;
+    color: #f2f4f8;
+    text-decoration: none;
+  }
+
+  .matchup-trade-card:focus-within {
+    border-color: #d7aa3e;
+  }
+
+  .trade-detail-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #f0cd72;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .trade-detail-link:hover,
+  .trade-detail-link:focus-visible {
+    color: #fff0b8;
+  }
+
+  .matchup-breakdown {
+    margin: 14px 0;
+  }
+
+  .matchup-grades,
+  .matchup-assets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .matchup-grades {
+    margin-bottom: 12px;
+  }
+
+  .matchup-grade,
+  .matchup-asset-panel {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #344557;
+    border-radius: 9px;
+    background: #101923;
+    overflow-wrap: anywhere;
+  }
+
+  .matchup-grade {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+    color: #a9c9e8;
+  }
+
+  .matchup-grade strong {
+    flex: 0 0 auto;
+    color: #f2f4f8;
+    font-size: 1rem;
+  }
+
+  .matchup-grade small {
+    margin-top: 4px;
+  }
+
+  .matchup-asset-panel h4 {
+    color: #f2f4f8;
+    font-size: 0.92rem;
+    margin: 0 0 8px;
+  }
+
+  .matchup-asset-panel ul {
+    margin: 0;
+    padding-left: 17px;
+    color: #a9c9e8;
+  }
+
+  .matchup-asset-panel li {
+    margin: 5px 0;
+    line-height: 1.45;
+  }
+
+  .asset-kind {
+    display: inline-block;
+    color: #f0cd72;
+    font-size: 0.69rem;
+    font-weight: 800;
+    margin-right: 6px;
+    text-transform: uppercase;
+  }
+
+  .matchup-breakdown p.multi-team-note,
+  .matchup-breakdown p.grade-note {
+    margin: 8px 0;
+    font-size: 0.8rem;
+  }
+
+  .trade-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .trade-meta time,
+  .trade-meta span {
+    border: 1px solid #40546a;
+    border-radius: 999px;
+    padding: 4px 8px;
+    color: #a9c9e8;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .trade-meta span {
+    border-color: #6b5420;
+    color: #f0cd72;
+  }
+
+  .trade-list h3 {
+    margin: 12px 0 7px;
+    font-size: 1rem;
+  }
+
+  .trade-list p {
+    margin: 0;
+    color: #a9c9e8;
+    line-height: 1.55;
+  }
+
+  .trade-list small {
+    display: block;
+    margin-top: 9px;
+    color: #70869a;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 760px) {
+    .matchup-controls,
+    .matchup-grades,
+    .matchup-assets {
+      grid-template-columns: 1fr;
+    }
+
+    .versus {
+      justify-self: center;
+      padding: 0;
+    }
+
+    button {
+      width: 100%;
+    }
+
+    .result-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import NflTradeIndex from "../../../lib/nfl/NflTradeIndex.astro";
+import trades from "../../../data/nfl/trades.json";
+import {getPublicTrades} from "../../../utils/publicRecords.js";
+import {TRADE_ARCHIVE_PAGE_SIZE} from "../../../utils/archivePagination.mjs";
+export function getStaticPaths(){
+ const count=Math.ceil(getPublicTrades(trades).length/TRADE_ARCHIVE_PAGE_SIZE);
+ return Array.from({length:Math.max(0,count-1)},(_,i)=>({params:{page:String(i+2)},props:{pageNumber:i+2}}));
+}
+const {pageNumber}=Astro.props;
+---
+<NflTradeIndex {pageNumber}/>

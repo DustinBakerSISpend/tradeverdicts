@@ -1,0 +1,7 @@
+---
+import NbaMatchupPage from "../../../lib/nba/NbaMatchupPage.astro";
+import {pairs,nbaPairSlug} from "../../../lib/nba/nba-matchup-data.mjs";
+export function getStaticPaths(){return pairs.map(pair=>({params:{slug:nbaPairSlug(pair)},props:{pair}}));}
+const {pair}=Astro.props;
+---
+<NbaMatchupPage {pair}/>

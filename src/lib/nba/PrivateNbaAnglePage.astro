@@ -109,7 +109,7 @@ const hasAngleLogo = (item, entry) => Boolean(resolveTeamLogo({ league: "nba", t
           <a class="trade-card" href={item.path}>
             <div class="trade-topline">
               <span>
-                #{index + 1} · {item.featuredEyebrow}
+                {item.featuredEyebrow}
               </span>
               <time datetime={item.tradeDate}>
                 {formatDate(item.tradeDate)}

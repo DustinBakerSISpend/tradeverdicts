@@ -1,0 +1,16 @@
+---
+import {archivePageHref,nearbyPages} from "../utils/archivePagination.mjs";
+const {base,page=1,totalPages=1}=Astro.props;
+const pages=nearbyPages(page,totalPages);
+---
+{totalPages>1&&<nav class="archive-pagination" aria-label="Archive pagination">
+  {page>1&&<a href={archivePageHref(base,page-1)}>Previous</a>}
+  {pages.map((n,i)=><>{i>0&&n-pages[i-1]>1&&<span aria-hidden="true">...</span>}{n===page?<span aria-current="page">{n}</span>:<a href={archivePageHref(base,n)} aria-label={"Page "+n}>{n}</a>}</>)}
+  {page < totalPages &&<a href={archivePageHref(base,page+1)}>Next</a>}
+</nav>}
+<style>
+ .archive-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:22px 0}
+ .archive-pagination a,.archive-pagination span[aria-current]{border:1px solid var(--border);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--text);font-weight:700;background:var(--panel)}
+ .archive-pagination span[aria-current]{border-color:var(--accent);color:var(--accent)}
+ .archive-pagination a:hover,.archive-pagination a:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+</style>

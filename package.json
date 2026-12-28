@@ -1,22 +1,24 @@
 {
-  "name": "tradeverdicts",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "scripts": {
-    "dev": "astro dev",
-    "build": "npm run validate:strict-public-records && node scripts/quality/test-reader-copy.mjs && astro build && node scripts/seo/finalize-mlb-release.mjs && node scripts/seo/generate-nfl-sitemaps.mjs && node scripts/seo/generate-mlb-sitemaps.mjs && npm run audit:nfl-seo && npm run audit:nba-seo",
-    "audit:nfl-seo": "node scripts/seo/audit-nfl-search-surfaces.mjs",
-    "audit:nba-seo": "node scripts/seo/audit-nba-search-surfaces.mjs",
-    "preview": "astro preview",
-    "astro": "astro",
-    "validate:strict-public-records": "node scripts/adsense/validate-strict-public-records.mjs"
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "3.7.3",
-    "astro": "^6.4.2",
-    "xlsx": "^0.18.5"
-  }
+    "name":  "tradeverdicts",
+    "type":  "module",
+    "version":  "0.0.1",
+    "engines":  {
+                    "node":  "\u003e=22.12.0"
+                },
+    "scripts":  {
+                    "dev":  "astro dev",
+                    "build":  "npm run validate:strict-public-records \u0026\u0026 node scripts/quality/test-reader-copy.mjs \u0026\u0026 npm run audit:integrity \u0026\u0026 astro build \u0026\u0026 node scripts/seo/finalize-mlb-release.mjs \u0026\u0026 node scripts/seo/generate-nfl-sitemaps.mjs \u0026\u0026 node scripts/seo/generate-mlb-sitemaps.mjs \u0026\u0026 npm run audit:nfl-seo \u0026\u0026 npm run audit:nba-seo \u0026\u0026 node scripts/quality/test-public-navigation.mjs \u0026\u0026 node scripts/quality/test-archive-eligibility.mjs",
+                    "audit:nfl-seo":  "node scripts/seo/audit-nfl-search-surfaces.mjs",
+                    "audit:nba-seo":  "node scripts/seo/audit-nba-search-surfaces.mjs",
+                    "preview":  "astro preview",
+                    "astro":  "astro",
+                    "validate:strict-public-records":  "node scripts/adsense/validate-strict-public-records.mjs",
+                    "audit:integrity":  "node scripts/quality/audit-nfl-integrity.mjs \u0026\u0026 node scripts/quality/audit-nba-integrity.mjs \u0026\u0026 node scripts/quality/audit-mlb-integrity.mjs \u0026\u0026 node scripts/quality/test-audit-redirects.mjs \u0026\u0026 node scripts/quality/test-trade-render-integrity.mjs \u0026\u0026 node scripts/quality/test-archive-discovery.mjs \u0026\u0026 node scripts/quality/test-nfl-title-index.mjs",
+                    "audit:rendered-release":  "node scripts/quality/audit-rendered-release.cjs dist reports/rendered-release-audit.json"
+                },
+    "dependencies":  {
+                         "@astrojs/sitemap":  "3.7.3",
+                         "astro":  "^6.4.2",
+                         "xlsx":  "^0.18.5"
+                     }
 }

@@ -70,7 +70,20 @@ const escapeRE = s => s.replace(/[.*+?^${\}()|[\]\\]/g, "\\$&");
 const literalRules = boilerplate.map(s => new RegExp(escapeRE(s).replace(/['\u2019']/g,"['\u2019']"), "gi"));
 const rewriteRules = rewrites.map(([a,b])=>[new RegExp(escapeRE(a).replace(/['\u2019']/g,"['\u2019']"),"gi"),b]);
 function cleanReaderCopyOnce(value) {
-  let result=String(value ?? '');
+  let result=cleanReaderAsset(String(value ?? ''));
+  // Translate production vocabulary without changing facts, names, or stated uncertainty.
+  result=result
+    .replace(/Seattle['\u2019]s earlier row listed No\. 52 twice; the clean return is/giu,'Seattle received')
+    .replace(/The earlier row duplicated Atlanta['\u2019]s return; the clean package is/giu,'Atlanta received')
+    .replace(/\b(?:in|on) the locked record\b/giu,'')
+    .replace(/\bcurrent-read\b/giu,'early')
+    .replace(/\bthe source export\b/giu,'one transaction listing')
+    .replace(/\bgrade-ledger adjudication\b/giu,'further review')
+    .replace(/\bdaily-log adjudication\b/giu,'a check of daily game logs')
+    .replace(/\bcontractual adjudication\b/giu,'confirmation of the contract terms')
+    .replace(/\bsource adjudication\b/giu,'further research')
+    .replace(/\b(?:separate )?adjudication\b/giu,'further review')
+    .replace(/\bpublic archive records?\b/giu,'trade history');
   // The entire "before the deal" sentence has statistics; preserve those, remove the editorial rationale.
   result=result.replace(/Before the deal, ([^\n]+?) \(age (\d+) in the trade year\) \(([^\n]+?)\) helps establish the asset['\u2019']s value at the time\./gu,
     (_,name,age,stats)=>`Before the trade, ${name} was ${age}. His earlier numbers: ${stats.replace(/\ba (8|11|18)\./g,'an $1.')}.`);
@@ -162,5 +175,41 @@ export function cleanReaderHeading(value) {
     .replace(/^Canonical Record Already Exists$/i,'Related Trade')
     .replace(/^Source[- ]Led Analysis$/i,'Trade Analysis')
     .replace(/\bcanonical\s+/gi,'')
-    .replace(/\bsource[- ]backed\s+/gi,'');
+    .replace(/\bsource[- ]backed\s+/gi,'')
+    .replace(/\bcurrent-read\b/gi,'early')
+    .replace(/^The Player Name Needed a Correction$/i,'Player Identity')
+    .replace(/^The Record Gives /i,'')
+    .replace(/^The Grades Strongly Favor /i,'Why the Trade Favored ');
+}
+
+
+/** Render an explicit unknown rather than a database placeholder. Keep the asset itself. */
+export function cleanReaderAsset(value) {
+  return String(value ?? '')
+    .replace(/\(\s*\?\s*-\s*\?\s*\)/gu,'(selection not specified)')
+    .replace(/(\p{L})\?s(?=\s|[.,;:]|$)/gu,"$1's");
+}
+
+/** Use an existing descriptive citation; otherwise derive a readable label from the actual URL.
+ *  A URL-derived label describes the linked page path, not an invented source title. */
+export function readerSourceLabel(source, href='') {
+  const raw = typeof source === 'string' ? source : source?.title || source?.label || '';
+  const url = href || (typeof source === 'object' && source?.url) || '';
+  let parsed;
+  try { parsed=new URL(url); } catch { return String(raw || 'Research source'); }
+  const host=parsed.hostname.replace(/^www\./i,'');
+  const existing=String(raw).trim();
+  if(existing && existing!==host && !/^(?:source(?:\s+\d+)?|research source|official|reference|https?:\/\/)/i.test(existing)) return cleanReaderCopy(existing);
+  if(host==='statsapi.mlb.com') {
+    if(parsed.pathname.includes('transactions'))return 'MLB transaction records';
+    if(parsed.pathname.includes('stats'))return 'MLB statistical records';
+    return 'MLB official data';
+  }
+  let leaf=parsed.pathname.split('/').filter(Boolean).pop()||'';
+  try{leaf=decodeURIComponent(leaf)}catch{}
+  const words=leaf.replace(/\.(?:html?|php|aspx|shtml)$/i,'').replace(/[-_]+/g,' ').replace(/\s+\d{5,}$/,'').trim();
+  if(words && /[A-Za-z]{3}/.test(words) && words.length<=105 && !/^[a-f0-9]{12,}$/i.test(words)) {
+    return host+' - '+words;
+  }
+  return host+(parsed.pathname==='/'?'':parsed.pathname);
 }

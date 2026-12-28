@@ -1,6 +1,8 @@
 ---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { ADS_SERVING_ENABLED } from "../config/ads.js";
-import { getMlbRoutePolicy } from "../lib/mlb/launch-controls.mjs";
+import { getMlbRoutePolicy, isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
 
 const {
   title = "TradeVerdicts",
@@ -43,32 +45,11 @@ if (!["nfl", "nba", "mlb"].includes(normalizedNavigationContext)) {
   );
 }
 
-const isNbaNavigation = normalizedNavigationContext === "nba";
 const isMlbNavigation = normalizedNavigationContext === "mlb";
-const navigationHome = isMlbNavigation ? "/mlb/" : isNbaNavigation ? "/nba/" : "/";
-const navigationLabel = isMlbNavigation
-  ? "MLB primary navigation"
-  : isNbaNavigation ? "NBA primary navigation" : "NFL primary navigation";
-const navigationLinks = isMlbNavigation
-  ? [
-      { label: "Home", href: "/mlb/" },
-      { label: "Teams", href: "/mlb/teams/" },
-      { label: "Players", href: "/mlb/players/" },
-      { label: "Search", href: "/mlb/search/" },
-    ]
-  : isNbaNavigation
-    ? [
-        { label: "Home", href: "/nba/" },
-        { label: "Teams", href: "/nba/teams/" },
-        { label: "Players", href: "/nba/players/" },
-        { label: "Search", href: "/nba/search/" },
-      ]
-    : [
-        { label: "Home", href: "/" },
-        { label: "Teams", href: "/teams/" },
-        { label: "Players", href: "/players/" },
-        { label: "Search", href: "/search/" },
-      ];
+
+const homepageSocialDescription = isMlbPublicFacing()
+  ? "Explore NFL trade history, team grades and player outcomes, plus NBA and MLB trade databases."
+  : "Explore NFL trade history, team grades and player outcomes, plus the NBA trade database.";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
@@ -129,7 +110,7 @@ if (
   <>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="NFL Trade Database | TradeVerdicts" />
-    <meta property="og:description" content="Search every NFL trade and see who won each deal, with team grades, player histories, and long-term verdicts." />
+    <meta property="og:description" content={homepageSocialDescription} />
     <meta property="og:url" content="https://tradeverdicts.com/" />
     <meta property="og:image" content="https://tradeverdicts.com/social/tradeverdicts-home-card-1200x630.jpg" />
     <meta property="og:image:secure_url" content="https://tradeverdicts.com/social/tradeverdicts-home-card-1200x630.jpg" />
@@ -139,7 +120,7 @@ if (
     <meta property="og:image:alt" content="Trade Verdicts NFL trade database logo" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="NFL Trade Database | TradeVerdicts" />
-    <meta name="twitter:description" content="Search every NFL trade and see who won each deal, with team grades, player histories, and long-term verdicts." />
+    <meta name="twitter:description" content={homepageSocialDescription} />
     <meta name="twitter:image" content="https://tradeverdicts.com/social/tradeverdicts-home-card-1200x630.jpg" />
     <meta name="twitter:image:alt" content="Trade Verdicts NFL trade database logo" />
   </>
@@ -171,42 +152,11 @@ if (
     data-ads-enabled={String(Boolean(adsAllowed))}
     data-league={normalizedNavigationContext}
   >
-    <header class="site-header">
-      <a
-        class="logo"
-        href={navigationHome}
-        aria-label={`TradeVerdicts ${isMlbNavigation ? "MLB" : isNbaNavigation ? "NBA" : "NFL"} home`}
-      >
-        <img src="/logo.png" alt="TradeVerdicts" width="1983" height="793" />
-      </a>
-
-      <nav aria-label={navigationLabel}>
-        {navigationLinks.map((link) => (
-          <a href={link.href}>{link.label}</a>
-        ))}
-        <a class="master-search-link" href="/master-search/">Master Search</a>
-      </nav>
-    </header>
+    <SiteHeader league={normalizedNavigationContext} />
 
     {adsAllowed && <slot name="ads-body" />}
     <slot />
-    <footer class="sitewide-footer" aria-label="TradeVerdicts trust and policy links">
-      <div class="sitewide-footer-inner">
-        <div class="sitewide-footer-copy">
-          &copy; {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.
-          {isMlbNavigation && <p class="mlb-source-credit">The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org/">www.retrosheet.org</a>.</p>}
-          {((indexEligible && !isMlbNavigation) || (isMlbNavigation && mlbPolicy?.publicFacing)) && <span> Team logos identify the subjects of editorial coverage; marks belong to their respective owners. No league or team affiliation. <a href="/terms/#team-logo-sources">Logo sources</a>.</span>}
-        </div>
-
-        <nav class="sitewide-footer-links" aria-label="Footer">
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="/privacy-policy/">Privacy Policy</a>
-          <a href="/terms/">Terms</a>
-          <a href={isMlbNavigation ? "/mlb/methodology/" : "/methodology/"}>Methodology</a>
-        </nav>
-      </div>
-    </footer>
+    <SiteFooter league={normalizedNavigationContext} showLogoSources={(indexEligible && !isMlbNavigation) || (isMlbNavigation && mlbPolicy?.publicFacing)} />
   </body>
 </html>
 

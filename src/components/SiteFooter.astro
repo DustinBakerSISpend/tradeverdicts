@@ -1,0 +1,46 @@
+---
+import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+const { league="general", showLogoSources=false, showMlbCredit=league==="mlb" } = Astro.props;
+const sports = [
+  { label:"NFL", href:"/" },
+  { label:"NBA", href:"/nba/" },
+  ...(isMlbPublicFacing() || league === "mlb" ? [{ label:"MLB", href:"/mlb/" }] : [])
+];
+const policies = [
+  {label:"About",href:"/about/"},
+  {label:"Methodology",href:league==="mlb"?"/mlb/methodology/":"/methodology/"},
+  {label:"Corrections",href:"/corrections/"},
+  {label:"Contact",href:"/contact/"},
+  {label:"Advertising",href:"/advertising/"},
+  {label:"FAQ",href:"/faq/"},
+  {label:"Privacy Policy",href:"/privacy-policy/"},
+  {label:"Terms",href:"/terms/"}
+];
+---
+<footer class="tv-site-footer" aria-label="TradeVerdicts trust and policy links">
+  <div class="tv-footer-inner">
+    <div class="tv-footer-copy">
+      &copy; {new Date().getFullYear()} TradeVerdicts. Independent sports trade analysis and archive.
+      {showMlbCredit && <p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org/">www.retrosheet.org</a>.</p>}
+      {showLogoSources && <p>Team logos identify the subjects of editorial coverage; marks belong to their respective owners. No league or team affiliation. <a href="/terms/#team-logo-sources">Logo sources</a>.</p>}
+    </div>
+    <nav class="tv-footer-sports" aria-label="Sport databases">
+      {sports.map(link => <a href={link.href}>{link.label}</a>)}<a href="/master-search/">Master Search</a>
+    </nav>
+    <nav class="tv-footer-policies" aria-label="Policies">
+      {policies.map(link => <a href={link.href} aria-current={Astro.url.pathname===link.href?"page":undefined}>{link.label}</a>)}
+    </nav>
+  </div>
+</footer>
+<style>
+  .tv-site-footer{width:100%;margin-top:auto;border-top:1px solid var(--border,var(--line,#283242));background:#0d131b;}
+  .tv-footer-inner{display:grid;gap:13px;max-width:1200px;width:100%;margin:0 auto;padding:22px 20px;box-sizing:border-box;}
+  .tv-footer-copy{color:var(--muted,#aeb9c8);font-size:.9rem;line-height:1.5;}
+  .tv-footer-copy p{margin:4px 0 0;}
+  .tv-footer-sports,.tv-footer-policies{display:flex;flex-wrap:wrap;gap:11px 16px;justify-content:flex-start;align-items:center;width:auto;}
+  .tv-footer-sports a,.tv-footer-policies a{font-size:.9rem;font-weight:700;color:#dce5ee;text-decoration:none;}
+  .tv-site-footer a:hover{color:#fff;text-decoration:underline;}
+  .tv-site-footer a:focus-visible{outline:2px solid var(--accent,#4ea1ff);outline-offset:3px;border-radius:3px;}
+  :global(body[data-league="mlb"]) .tv-site-footer{background:#070e0a;border-color:#283b2e;}
+  @media(max-width:480px){.tv-footer-inner{padding:19px 15px;}.tv-footer-sports,.tv-footer-policies{gap:11px 14px;}}
+</style>
