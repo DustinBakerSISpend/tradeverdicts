@@ -47,3 +47,24 @@ assert.ok(mlb.lopsidedWins.every(t=>t.complete===true));
 assert.equal(cleanReaderAsset('2025 selection (?-?)'),'2025 selection (selection not specified)');
 assert.equal(readerSourceLabel('', 'https://statsapi.mlb.com/api/v1/transactions?teamId=147'),'MLB transaction records');
 console.log('Trade rendering, 50 ranking links, NBA landmark/disaster eligibility, MLB grade cards and source labels passed.');
+
+import {getTradeEligibility} from '../../src/utils/eligibility.js';
+const factualArchiveFixture={
+  slug:'example-confirmed-historical-trade',
+  teams:['new-york-giants','chicago-bears'],
+  assetsReceived:{'new-york-giants':[{asset:'Named player one'}],'chicago-bears':[{asset:'Named player two'}]},
+  grades:{'new-york-giants':'N/A','chicago-bears':'B'},
+  summary:'Example verified exchange',
+  verdict:'N/A',
+  analysis:Array.from({length:160},(_,i)=>'fact'+i).join(' '),
+  perspectives:[{},{}],
+  publishStatus:'ready'
+};
+const historicalPolicy=getTradeEligibility(factualArchiveFixture);
+assert.equal(historicalPolicy.publicRoute,true);
+assert.equal(historicalPolicy.indexEligible,true);
+assert.equal(historicalPolicy.adEligible,false);
+assert.equal(historicalPolicy.classification,'factual-archive');
+assert.ok(historicalPolicy.archiveReasons.includes('grade-not-assessable'));
+assert.equal(getTradeEligibility({...factualArchiveFixture,suppressed:true}).publicRoute,false);
+console.log('Confirmed but ungraded historical records retain public archive eligibility, not ad-approved editorial status.');

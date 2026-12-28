@@ -1,0 +1,6 @@
+---
+import NhlPage from "../../lib/nhl/NhlPage.astro";
+import { getNhlRoutes } from "../../lib/nhl/routes.mjs";
+export function getStaticPaths(){return getNhlRoutes()}
+---
+<NhlPage {...Astro.props}/>

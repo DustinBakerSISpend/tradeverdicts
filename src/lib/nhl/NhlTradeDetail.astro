@@ -1,0 +1,84 @@
+---
+import {nhlSourceLabel} from "./source-label.mjs";
+import NhlBreadcrumbs from "./NhlBreadcrumbs.astro";
+import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
+import {displayTeam,formatDate,assetLabel,playerMap} from "./model.mjs";
+import {cleanReaderHeading,cleanReaderCopy,cleanReaderAsset} from "../../utils/readerCopy.mjs";
+import {readableTradeParagraphs} from "../../utils/tradeAnalysisCards.mjs";
+import "../../utils/tradeAnalysisCards.css";
+const {trade,related=[],pairLinks=[],crumbItems=[],seoTitle=cleanReaderHeading(trade.headline)}=Astro.props;
+const assetTypes={"player":"Player","rights":"Player rights","draft-pick":"Draft pick","cash":"Cash","future":"Future considerations","conditional":"Conditional consideration","other":"Other consideration"};
+const teamHref=k=>"/nhl/teams/"+k+"/";
+const playerHref=id=>"/nhl/players/"+playerMap.get(id).slug+"/";
+const teamName=k=>displayTeam(k,trade);
+const assetText=a=>cleanReaderAsset(assetLabel(a));
+const linkedPlayer=a=>a.playerId&&playerMap.has(a.playerId)?a.playerId:a.resolvedPlayerId&&playerMap.has(a.resolvedPlayerId)?a.resolvedPlayerId:null;
+const relatedReason=t=>{
+ if(trade.relatedTradeIds?.includes(t.id))return "Related transaction";
+ const shared=t.assets.flatMap(a=>[a.playerId,a.resolvedPlayerId]).filter(Boolean).find(id=>trade.assets.some(a=>a.playerId===id||a.resolvedPlayerId===id));
+ if(shared&&playerMap.has(shared))return "Involving "+playerMap.get(shared).name;
+ return t.teams.filter(k=>trade.teams.includes(k)).length>=2?"Same trade partners":"Related trade";
+};
+---
+<main class="nhl-trade-detail" data-trade-id={trade.id}>
+  <NhlBreadcrumbs items={crumbItems}/>
+  <section class="trade-hero">
+    <div class="eyebrow">NHL Trade Verdict</div>
+    <h1>{seoTitle}</h1>
+    {readableTradeParagraphs(cleanReaderCopy(trade.summary)).map(p=><p>{p}</p>)}
+    <div class="badges">
+      <span class="trade-date"><time datetime={trade.date}>{formatDate(trade.date)}</time></span>
+      <span class="trade-teams">{trade.teams.map((team,i)=><>{i>0&&<span class="team-separator"> - </span>}<a href={teamHref(team)}><NhlTeamBadge teamSlug={team} teamLabel={teamName(team)}/>{teamName(team)}</a></>)}</span>
+      {pairLinks.map(key=><span><a href={"/nhl/team-to-team-trade-history/"+key+"/"}>{pairLinks.length===1?key.split("--").map(k=>teamName(k)).join(" / ")+" trade history":key.split("--").map(k=>teamName(k)).join(" / ")+" trade history"}</a></span>)}
+    </div>
+  </section>
+  <section class="trade-assets" aria-label="Trade returns" style={"--team-columns:"+trade.teams.length}>
+    {trade.teams.map(team=><div class="asset-panel">
+      <h2><a href={teamHref(team)}><NhlTeamBadge teamSlug={team} teamLabel={teamName(team)}/>{teamName(team)}</a> Received</h2>
+      <ul>{!trade.assets.some(a=>a.toTeam===team)&&<li>No specific return was confirmed.</li>}{trade.assets.filter(a=>a.toTeam===team).map(a=>{
+        const id=linkedPlayer(a),direct=a.playerId&&id===a.playerId,selected=!direct&&id&&a.selectionName;
+        const label=assetText(a),name=selected?playerMap.get(id).name:"";
+        const selection=selected?String(a.selectionName):"";
+        let displayPick=label;
+        if(selection&&label.endsWith(" - "+selection))displayPick=label.slice(0,-selection.length-3);
+        else if(selection&&label.endsWith(", "+selection+")"))displayPick=label.slice(0,-selection.length-3)+")";
+        return <li><span class="asset-type">{assetTypes[a.type]||"Consideration"}</span>{direct?<a class="player-link" href={playerHref(id)}>{label}</a>:<><span>{displayPick}</span>{selected&&<> <span class="draft-selection">({a.selectedBy&&a.selectedBy!==teamName(team)?"later selected":"selected"} <a class="player-link" href={playerHref(id)}>{name}</a>)</span></>}</>}</li>;
+      })}</ul>
+    </div>)}
+  </section>
+  <section class="scoreboard" aria-label="Trade grades" style={"--team-columns:"+trade.teams.length}>
+    {trade.teams.map(team=><div class="team-panel" data-grade-team={team}>
+      <h2><a href={teamHref(team)}><NhlTeamBadge teamSlug={team} teamLabel={teamName(team)}/>{teamName(team)}</a></h2>
+      <div class:list={["grade",["D","F"].includes(trade.grades[team]?.[0])&&"bad",trade.grades[team]==="N/A"&&"neutral"]} data-grade>{trade.grades[team]}</div>
+    </div>)}
+  </section>
+  <section class="analysis tv-analysis-card-panel" data-tv-analysis-layout="cards">
+    <div class="tv-analysis-heading"><h2>Trade Analysis</h2></div>
+    <div class="analysis-sections tv-analysis-grid">
+      {trade.sections.map(s=><div class="analysis-section tv-analysis-card"><h3 class="analysis-subhead">{cleanReaderHeading(s.heading)}</h3>{readableTradeParagraphs(cleanReaderCopy(s.body)).map(p=><p>{p}</p>)}</div>)}
+      <div class="analysis-section tv-analysis-card tv-analysis-card--verdict"><h3 class="analysis-subhead">The Verdict</h3>{readableTradeParagraphs(cleanReaderCopy(trade.verdict)).map(p=><p>{p}</p>)}</div>
+    </div>
+  </section>
+  {trade.usesHockeyDatabank&&<p class="historical-credit">The information used herein was obtained free of charge from and is copyrighted by the Hockey Databank project. For more information about the Hockey Databank project please visit <a href="http://sports.groups.yahoo.com/group/hockey-databank">sports.groups.yahoo.com/group/hockey-databank</a>.</p>}
+  {trade.sources?.length>0&&<details class="analysis sources source-dropdown tv-analysis-sources"><summary>Research sources ({trade.sources.length})</summary><ul>{trade.sources.map(url=><li><a href={url} target="_blank" rel="noopener noreferrer">{nhlSourceLabel(url)}</a></li>)}</ul></details>}
+  {related.length>0&&<section class="analysis related-trades"><h2>Related NHL Trades</h2><div class="tv-analysis-grid">{related.map(t=><a class="tv-analysis-card" href={"/nhl/trades/"+t.slug+"/"}><strong>{cleanReaderHeading(t.headline)}</strong><p>{formatDate(t.date)} - {relatedReason(t)}</p></a>)}</div></section>}
+  <nav class="trade-nav" aria-label="Browse NHL trades"><a href="/nhl/">NHL Home</a><a href="/nhl/teams/">Browse Teams</a><a href="/nhl/players/">Browse Players</a><a href={"/nhl/browse-by-year/"+trade.date.slice(0,4)+"/"}>{trade.date.slice(0,4)} NHL Trades</a><a href="/nhl/search/">Find a Trade</a><a href="/corrections/">Suggest a correction</a></nav>
+</main>
+<style>
+.trade-hero{margin-bottom:32px}.eyebrow{color:var(--accent);font-weight:800;margin-bottom:12px}h1{font-size:clamp(2.3rem,5vw,4.2rem);margin-bottom:14px;overflow-wrap:anywhere}
+a{color:inherit}.player-link{color:var(--accent);font-weight:700;text-decoration:none}
+.player-link:hover,.asset-panel h2 a:hover,.team-panel h2 a:hover,.badges a:hover{text-decoration:underline}
+.asset-panel h2 a,.team-panel h2 a,.badges a{text-decoration:none}
+.trade-hero p,.analysis p,.asset-panel li{color:var(--muted);line-height:1.6}.trade-hero p{max-width:860px;margin-bottom:22px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}.badges>span{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:8px 12px;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
+.badges a{display:inline-flex;align-items:center;gap:5px}.badges :global(.nhl-team-badge){width:25px;height:25px}.trade-teams{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.team-separator{color:var(--muted)}
+.trade-assets,.scoreboard{display:grid;grid-template-columns:repeat(var(--team-columns,2),minmax(0,1fr));gap:18px;margin-bottom:28px}
+.asset-panel,.team-panel,.analysis{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px;min-width:0;overflow-wrap:anywhere}
+.asset-panel h2,.team-panel h2,.analysis h2{margin-bottom:14px}.asset-panel h2 :global(.nhl-team-badge),.team-panel h2 :global(.nhl-team-badge){width:30px;height:30px;margin-right:8px}
+.asset-panel ul{list-style:none;padding:0;margin:0}.asset-panel li{margin-bottom:10px}.asset-type{display:inline-block;font-size:.75rem;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:3px 8px;margin-right:8px;font-weight:800}
+.grade{font-size:3rem;font-weight:900;color:var(--good);margin-bottom:12px}.grade.bad{color:var(--bad)}.grade.neutral{color:var(--muted)}
+.analysis h2:not(:first-child){margin-top:24px}.source-dropdown,.related-trades{margin-top:28px}.source-dropdown a{color:var(--accent)}.related-trades .tv-analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.related-trades .tv-analysis-card{display:block;text-decoration:none;background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:15px;color:var(--text)}.related-trades .tv-analysis-card:hover{border-color:var(--accent)}.related-trades .tv-analysis-card p{margin:7px 0 0}
+.historical-credit{margin:20px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5}.historical-credit a{color:var(--accent);overflow-wrap:anywhere}.trade-nav{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}.trade-nav a{border:1px solid var(--border);border-radius:9px;padding:9px 13px;background:var(--panel);color:var(--accent);font-weight:750;text-decoration:none}
+@media(max-width:800px){.trade-assets,.scoreboard,.related-trades .tv-analysis-grid{grid-template-columns:1fr}.asset-panel,.team-panel,.analysis{padding:18px}.trade-hero h1{font-size:clamp(2rem,7vw,3.2rem)}}
+</style>

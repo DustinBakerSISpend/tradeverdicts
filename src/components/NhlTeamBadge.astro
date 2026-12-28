@@ -1,0 +1,17 @@
+---
+import {teamMap,displayTeam} from "../lib/nhl/model.mjs";
+const {teamSlug,teamLabel="",variant="normal"}=Astro.props;
+const team=teamMap.get(teamSlug);
+const label=teamLabel||displayTeam(teamSlug);
+const historical=teamLabel&&teamLabel!==team?.name;
+const showLogo=team?.current&&team.logo&&!historical;
+---
+<span class:list={["nhl-team-badge",variant==="strip"&&"strip"]} title={label}>
+ {showLogo?<img src={team.logo} alt="" width="52" height="52" loading={variant==="strip"?"eager":"lazy"}/>:<span class="fallback">{team?.abbreviation||label.slice(0,3).toUpperCase()}</span>}
+</span>
+<style>
+.nhl-team-badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;vertical-align:middle}
+.nhl-team-badge.strip{width:35px;height:35px}
+img{width:100%;height:100%;object-fit:contain}
+.fallback{font-family:var(--font-data);display:grid;place-items:center;width:100%;height:100%;font-weight:800;font-size:.92rem;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;color:var(--accent)}
+</style>

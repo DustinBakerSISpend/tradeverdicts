@@ -1,5 +1,6 @@
 ---
 import { isMlbPublicFacing } from "../../lib/mlb/launch-controls.mjs";
+import { isNhlVisible } from "../../lib/nhl/launch-controls.mjs";
 import { isActiveNbaTrade } from "../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -140,6 +141,7 @@ const launchPolicy = getNbaRoutePolicy({
           aria-current="page"
         >NBA</a>
         {isMlbPublicFacing() && <a class="league-switch-link" href="/mlb/">MLB</a>}
+        {isNhlVisible() && <a class="league-switch-link" href="/nhl/">NHL</a>}
       </div>
       <!-- /nfl-nba-league-switch-v1 -->
       {launchPolicy.publicFacing && <TeamLogoStrip league="nba" season={2026} teamSlugs={teams.filter(team => team.active === true).map(team => team.slug)} />}

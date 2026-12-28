@@ -204,6 +204,9 @@ export function getTradeEligibility(
   if (archiveAssetCount > 0) {
     archiveReasons.push("historically-incomplete-consideration");
   }
+  if ([verdict, ...Object.values(grades)].some(value => /^(?:N\/?A|NOT_ASSESSABLE)$/i.test(String(value ?? "").trim()))) {
+    archiveReasons.push("grade-not-assessable");
+  }
 
   const genericPhraseHits = GENERIC_ANALYSIS_PHRASES.filter((phrase) =>
     analysis.toLowerCase().includes(phrase)
@@ -245,7 +248,7 @@ export function getTradeEligibility(
   } else if (status === "provisional") {
     classification = "provisional";
     validationStatus = "provisional";
-  } else if (marquee) {
+  } else if (marquee && !uniqueArchiveReasons.includes("grade-not-assessable")) {
     classification = "editorial-verdict";
     validationStatus = "marquee-preserved";
     indexEligible = true;

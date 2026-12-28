@@ -1,8 +1,9 @@
 ---
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
 const { league = "general" } = Astro.props;
-const currentLeague = ["nfl","nba","mlb"].includes(league) ? league : "general";
-const home = currentLeague === "nba" ? "/nba/" : currentLeague === "mlb" ? "/mlb/" : "/";
+const currentLeague = ["nfl","nba","mlb","nhl"].includes(league) ? league : "general";
+const home = currentLeague === "nba" ? "/nba/" : currentLeague === "mlb" ? "/mlb/" : currentLeague === "nhl" ? "/nhl/" : "/";
 const navRoot = home === "/" ? "" : home.slice(0,-1);
 const links = [
   { label:"Home", href:home },
@@ -13,7 +14,8 @@ const links = [
 const sports = [
   { key:"nfl", label:"NFL", href:"/" },
   { key:"nba", label:"NBA", href:"/nba/" },
-  ...(isMlbPublicFacing() || currentLeague === "mlb" ? [{ key:"mlb", label:"MLB", href:"/mlb/" }] : [])
+  ...(isMlbPublicFacing() || currentLeague === "mlb" ? [{ key:"mlb", label:"MLB", href:"/mlb/" }] : []),
+  ...(isNhlVisible() ? [{ key:"nhl", label:"NHL", href:"/nhl/" }] : [])
 ];
 ---
 <header class="tv-site-header">
@@ -42,12 +44,14 @@ const sports = [
   .tv-league-nfl { --sport-accent:#4ea1ff; }
   .tv-league-nba { --sport-accent:#f5b544; }
   .tv-league-mlb { --sport-accent:#92bfa0; }
+  .tv-league-nhl { --sport-accent:#e2a3b2; }
   .tv-league-nav a.tv-current-league { color:#fff; background:color-mix(in srgb,var(--sport-accent) 18%,transparent); border-color:var(--sport-accent); }
   .tv-primary-nav a[aria-current=page],.tv-primary-nav a:hover,.tv-league-nav a:hover { color:#fff; }
   .tv-primary-nav .tv-master-search { border:1px solid var(--accent,#4ea1ff); color:var(--accent,#4ea1ff); border-radius:8px; padding:8px 12px; font-weight:800; }
   .tv-primary-nav .tv-master-search:hover { background:#151d27; color:#fff; }
   .tv-site-header a:focus-visible { outline:2px solid var(--accent,#4ea1ff); outline-offset:3px; border-radius:4px; }
   :global(body[data-league="mlb"]) .tv-site-header { background:#070e0a; border-color:#283b2e; }
+  :global(body[data-league="nhl"]) .tv-site-header { background:#100b0e; border-color:#46303a; }
   @media(max-width:1080px) { .tv-header-inner{padding:12px 20px;gap:14px;} .tv-brand{flex-basis:235px;} .tv-primary-nav{gap:12px;} }
   @media(max-width:850px) { .tv-header-inner{flex-wrap:wrap;justify-content:center;} .tv-brand{flex:0 0 215px;} .tv-league-nav{flex:0 0 auto;} .tv-primary-nav{width:100%;justify-content:center;gap:12px 18px;} }
   @media(max-width:480px) { .tv-header-inner{padding:13px 12px;gap:12px;flex-direction:column;} .tv-brand{flex:0 0 auto;width:205px;} .tv-league-nav{width:100%;} .tv-primary-nav{gap:10px 13px;} .tv-primary-nav a{font-size:.85rem;} .tv-primary-nav .tv-master-search{padding:6px 9px;} }

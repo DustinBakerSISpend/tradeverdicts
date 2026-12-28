@@ -1,0 +1,85 @@
+---
+import {model} from "./model.mjs";
+const {playerRows,page,totalPages}=Astro.props;
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const pageHref=n=>n===1?"/nhl/players/":"/nhl/players/page/"+n+"/";
+---
+<section class="panel nhl-player-directory" id="nhl-player-directory">
+ <h2>Player Directory</h2>
+ <p class="lede">Browse and search all {model.playerRows.length.toLocaleString()} players by name or last-name initial.</p>
+ <form action="/nhl/search/" method="get" class="searchbar" id="nhl-player-filter-form">
+  <input name="q" type="search" id="nhl-player-filter" aria-label="Search all NHL players" placeholder="Find a player..." autocomplete="off"/>
+  <input type="hidden" name="type" value="player"/><button>Search</button>
+ </form>
+ <div class="nhl-alphabet" role="group" aria-label="Filter by last-name initial">
+  {alphabet.map(letter=><button type="button" data-nhl-letter={letter} aria-pressed="false">{letter}</button>)}
+ </div>
+ <section id="nhl-player-matches" hidden>
+  <h3>Matching Players</h3><p id="nhl-player-count" aria-live="polite"></p>
+  <div id="nhl-player-grid" class="team-grid"></div>
+  <nav id="nhl-player-filter-pagination" class="pagination" aria-label="Filtered player directory pages" hidden>
+   <button id="nhl-player-prev" type="button">Previous</button>
+   <span id="nhl-player-page"></span>
+   <button id="nhl-player-next" type="button">Next</button>
+  </nav>
+ </section>
+ <section id="nhl-player-browse">
+  <p class="lede">Showing {((page-1)*120+1).toLocaleString()}-{Math.min(page*120,model.playerRows.length).toLocaleString()} of {model.playerRows.length.toLocaleString()} players.</p>
+  <div class="team-grid">{playerRows.map(p=><a class="team-tile" href={"/nhl/players/"+p.slug+"/"}><div><strong>{p.name}</strong><small>{model.byPlayer.get(p.id).length} {model.byPlayer.get(p.id).length===1?"trade":"trades"}</small></div></a>)}</div>
+  {totalPages>1&&<nav class="pagination" aria-label="Player directory pages">{page>1&&<a class="button" rel="prev" href={pageHref(page-1)}>Previous</a>}<span>Page {page} of {totalPages}</span>{page < totalPages&&<a class="button" rel="next" href={pageHref(page+1)}>Next</a>}</nav>}
+ </section>
+</section>
+<script>
+ import {matchMasterSearch,normalizeSearch} from "../../utils/masterSearch.mjs";
+ import {NHL_PLAYER_PAGE_SIZE as size} from "./player-directory.mjs";
+ const root=document.querySelector<HTMLElement>("#nhl-player-directory");
+ if(root){
+  const form=root.querySelector<HTMLFormElement>("#nhl-player-filter-form")!;
+  const input=root.querySelector<HTMLInputElement>("#nhl-player-filter")!;
+  const buttons=[...root.querySelectorAll<HTMLButtonElement>("[data-nhl-letter]")];
+  const matches=root.querySelector<HTMLElement>("#nhl-player-matches")!;
+  const browse=root.querySelector<HTMLElement>("#nhl-player-browse")!;
+  const count=root.querySelector<HTMLElement>("#nhl-player-count")!;
+  const grid=root.querySelector<HTMLElement>("#nhl-player-grid")!;
+  const pagination=root.querySelector<HTMLElement>("#nhl-player-filter-pagination")!;
+  const prev=root.querySelector<HTMLButtonElement>("#nhl-player-prev")!;
+  const next=root.querySelector<HTMLButtonElement>("#nhl-player-next")!;
+  const pageLabel=root.querySelector<HTMLElement>("#nhl-player-page")!;
+  let promise:Promise<any[]>|null=null,activeLetter="",revision=0,hits:any[]=[],currentPage=1;
+  function select(letter:string){activeLetter=letter;for(const b of buttons){const active=b.dataset.nhlLetter===letter;b.setAttribute("aria-pressed",String(active));b.classList.toggle("is-active",active)}}
+  function renderPage(){
+   const totalPages=Math.ceil(hits.length/size);
+   currentPage=Math.min(Math.max(1,currentPage),Math.max(1,totalPages));
+   const start=(currentPage-1)*size,end=Math.min(hits.length,start+size);
+   grid.replaceChildren(...hits.slice(start,end).map(p=>{
+    const a=document.createElement("a");a.className="team-tile";a.href="/nhl/players/"+encodeURIComponent(p.slug)+"/";
+    const d=document.createElement("div"),n=document.createElement("strong"),c=document.createElement("small");n.textContent=p.name;c.textContent=p.count+" "+(p.count===1?"trade":"trades");d.append(n,c);a.append(d);return a
+   }));
+   count.textContent=hits.length?hits.length.toLocaleString()+" matching "+(hits.length===1?"player":"players")+" (showing "+(start+1).toLocaleString()+"-"+end.toLocaleString()+")":"No NHL players match that filter.";
+   pagination.hidden=totalPages<=1;pageLabel.textContent="Page "+currentPage+" of "+totalPages;prev.disabled=currentPage<=1;next.disabled=currentPage>=totalPages;
+  }
+  async function render(){
+   const query=normalizeSearch(input.value),letter=activeLetter,v=++revision;
+   if(!query&&!letter){matches.hidden=true;browse.hidden=false;return}
+   matches.hidden=false;browse.hidden=true;grid.replaceChildren();pagination.hidden=true;count.textContent="Searching player names...";
+   try{
+    promise??=fetch("/nhl/player-index.json").then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()});
+    const rows=await promise;if(v!==revision)return;
+    hits=letter?rows.filter(p=>p.lastInitial===letter):matchMasterSearch(rows,query,"player");currentPage=1;renderPage();
+   }catch{if(v===revision){promise=null;count.textContent="Player results could not load. Try again or use Search Trades.";browse.hidden=false}}
+  }
+  input.addEventListener("input",()=>{select("");render()});
+  form.addEventListener("submit",e=>{e.preventDefault();select("");render()});
+  for(const b of buttons)b.addEventListener("click",()=>{const letter=b.dataset.nhlLetter||"";input.value="";select(activeLetter===letter?"":letter);render()});
+  prev.addEventListener("click",()=>{currentPage--;renderPage();matches.scrollIntoView({block:"start"})});
+  next.addEventListener("click",()=>{currentPage++;renderPage();matches.scrollIntoView({block:"start"})});
+ }
+</script>
+<style>
+ .nhl-player-directory [hidden]{display:none!important}
+ .nhl-player-directory .nhl-alphabet{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+ .nhl-player-directory .nhl-alphabet button{min-width:38px;min-height:38px;border:1px solid var(--border);border-radius:9px;padding:9px;background:var(--panel-2);color:var(--text);font-weight:800}
+ .nhl-player-directory .nhl-alphabet button:hover,.nhl-player-directory .nhl-alphabet button.is-active{border-color:var(--accent);color:var(--accent)}
+ #nhl-player-filter-pagination button:disabled{opacity:.35;cursor:default}
+ @media(max-width:420px){.nhl-player-directory .nhl-alphabet{gap:6px}.nhl-player-directory .nhl-alphabet button{min-width:36px;padding:7px}.nhl-player-directory .pagination{gap:7px;flex-wrap:wrap}}
+</style>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { isNhlVisible } from "../../lib/nhl/launch-controls.mjs";
 import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
 import {directTradeRankings} from "../../lib/mlb/most-traded-players.mjs";
 import trades from "../../data/mlb/trades.json";
@@ -41,6 +42,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
         <a class="league-switch-link" href="/">NFL</a>
         <a class="league-switch-link" href="/nba/">NBA</a>
         <a class="league-switch-link active" href="/mlb/" aria-current="page">MLB</a>
+        {isNhlVisible() && <a class="league-switch-link" href="/nhl/">NHL</a>}
       </div>
       <nav class="mlb-team-strip" aria-label="Current MLB franchise navigation">
         <ul class="mlb-team-strip-list" style={'--team-count:'+homepage.teamCards.length}>
@@ -49,7 +51,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
         <span class="mlb-team-strip-cue" aria-hidden="true">Swipe for all teams →</span>
       </nav>
       <section class="hero-panel">
-        <p class="hero-eyebrow">MLB trade history. Researched verdicts. Searchable.</p>
+        <p class="hero-eyebrow">Every MLB trade. Every verdict. Searchable.</p>
         <h1>THE MLB TRADE DATABASE</h1>
         <p class="hero-copy">
           The who, what, when, and where of {activeTrades.length.toLocaleString()} MLB trades,

@@ -8,7 +8,7 @@ unique(t,'id');unique(t,'slug');unique(p,'id');unique(p,'slug');unique(e,'tradeS
 const active=t.filter(x=>!x.archiveWithdrawn&&!(x.archiveSuppressed&&x.supersededBy));
 const slugs=new Set(active.map(x=>x.slug)),ids=new Set(active.map(x=>x.id));
 for(let x of t.filter(x=>x.archiveWithdrawn)){assert.ok(x.withdrawalReason&&x.withdrawalSources?.length,x.slug);assert.ok(!slugs.has(x.slug));}
-for(let x of t.filter(x=>x.archiveSuppressed&&x.supersededBy))assert.ok(ids.has(x.supersededBy)||t.some(y=>y.id===x.supersededBy&&y.archiveSuppressed),x.slug+' redirect target');
+for(let x of t.filter(x=>x.archiveSuppressed&&x.supersededBy))assert.ok(ids.has(x.supersededBy)||t.some(y=>y.id===x.supersededBy&&(y.archiveSuppressed||y.archiveWithdrawn)),x.slug+' redirect target');
 const em=new Map(e.map(x=>[x.tradeSlug,x]));
 const urls=o=>JSON.stringify(o??[]).includes('https://')||JSON.stringify(o??[]).includes('http://');
 const bad=/O\?Neal|O\?Bryant|Da\?Sean|E\?Twaun|De\?Aaron|De\?Andre|Schr\?der|Fox\?LaVine|\(\?-\?\)|\ufffd/u;

@@ -34088,13 +34088,15 @@
       "ATL-1982-0144",
       "ATL-1982-0146",
       "BOS-1977-0067",
-      "BOS-1978-0069"
+      "BOS-1978-0069",
+      "NBA-HISTORY-1976-08-05-GOODRICH"
     ],
     "canonicalTradeIds": [
       "nba-trade-19771227-f7c1a661e3f7",
       "nba-trade-19780707-5f6e707f585f",
       "nba-trade-19820120-8f76949e25b8",
-      "nba-trade-19820902-493d94cc84fd"
+      "nba-trade-19820902-493d94cc84fd",
+      "nba-trade-history-19760805-goodrich"
     ],
     "referenceTypes": [
       "direct_player",
@@ -34224,6 +34226,15 @@
         "edgeId": "preview-player-trade-a51413b601be46",
         "edgeFreezeSha256": "0543629d310db014465b7c454d347da64a0b9e77fabf829c83c0813ea027f47a",
         "relationshipStatus": "active-frozen-canonical-import"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-2",
+        "assetType": "draft_pick",
+        "tradeDate": "1976-08-05",
+        "displayText": "1978 first-round pick (No. 8, Freeman Williams; later traded to Boston)"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -34268,12 +34279,14 @@
     "tradeIds": [
       "nba-trade-19771227-f7c1a661e3f7",
       "nba-trade-19780707-5f6e707f585f",
-      "nba-trade-19820120-8f76949e25b8"
+      "nba-trade-19820120-8f76949e25b8",
+      "nba-trade-history-19760805-goodrich"
     ],
     "tradeSlugs": [
       "atlanta-hawks-1982-01-20-8f76949e25b8",
       "boston-celtics-1977-12-27-f7c1a661e3f7",
-      "boston-celtics-1978-07-07-5f6e707f585f"
+      "boston-celtics-1978-07-07-5f6e707f585f",
+      "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976"
     ],
     "relationshipReferences": [
       {
@@ -34322,6 +34335,20 @@
         "packageId": "los-angeles-lakers-phase-16h-LAL-1977-0093",
         "sourceTeam": "los-angeles-lakers",
         "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "NBA-HISTORY-1976-08-05-GOODRICH:nba-trade-history-19760805-goodrich-asset-2:nba-player-freeman-williams-41c4828d29",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19760805-goodrich",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "tradeSlug": "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-2",
+        "assetReference": "nba-trade-history-19760805-goodrich-asset-2",
+        "sourceAssetId": "nba-trade-history-19760805-goodrich-asset-2",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "sourceTeam": "los-angeles-lakers",
         "privateOnly": true
       }
     ]
@@ -185013,10 +185040,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-chi-1970-0018"
+      "nba-trade-chi-1970-0018",
+      "nba-trade-history-19751016-ed-manning"
     ],
     "tradeSlugs": [
-      "chicago-bulls-trade-1970-01-05-0018"
+      "chicago-bulls-trade-1970-01-05-0018",
+      "ed-manning-nets-pacers-trade-1975"
     ],
     "relationshipReferences": [
       {
@@ -185033,6 +185062,20 @@
         "packageId": "chicago-bulls-phase-7h-CHI-1970-0018",
         "sourceTeam": "chicago-bulls",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "BKN-1975-0058:nba-trade-history-19751016-ed-manning-asset-1:nba-player-ed-manning",
+        "referenceType": "direct_player",
+        "relationshipRole": "traded-player",
+        "tradeId": "nba-trade-history-19751016-ed-manning",
+        "canonicalTradeId": "nba-trade-history-19751016-ed-manning",
+        "tradeSlug": "ed-manning-nets-pacers-trade-1975",
+        "assetId": "nba-trade-history-19751016-ed-manning-asset-1",
+        "assetReference": "nba-trade-history-19751016-ed-manning-asset-1",
+        "sourceAssetId": "nba-trade-history-19751016-ed-manning-asset-1",
+        "sourceTradeId": "BKN-1975-0058",
+        "sourceTeam": "brooklyn-nets",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -185047,7 +185090,18 @@
     "externalIds": {
       "basketballReference": "mannied01"
     },
-    "externalIdentityStatus": "verified-basketball-reference-b361"
+    "externalIdentityStatus": "verified-basketball-reference-b361",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-history-19751016-ed-manning",
+        "sourceTradeId": "BKN-1975-0058",
+        "assetId": "nba-trade-history-19751016-ed-manning-asset-1",
+        "assetType": "player",
+        "tradeDate": "1975-10-16",
+        "displayText": "Ed Manning (Utah intermediary reported; see analysis)"
+      }
+    ]
   },
   {
     "id": "nba-player-ed-nealy",
@@ -197881,13 +197935,15 @@
       "nba-trade-chi-1984-0082",
       "nba-trade-chi-1985-0085",
       "nba-trade-min-1990-0004",
-      "nba-trade-cle-1980-0040"
+      "nba-trade-cle-1980-0040",
+      "nba-trade-history-19781004-webster"
     ],
     "tradeSlugs": [
       "chicago-bulls-trade-1984-02-15-0082",
       "chicago-bulls-trade-1985-06-17-0085",
       "minnesota-timberwolves-trade-1990-02-22-0004",
-      "cleveland-cavaliers-trade-1980-09-25-0040"
+      "cleveland-cavaliers-trade-1980-09-25-0040",
+      "marvin-webster-lonnie-shelton-vinnie-johnson-knicks-sonics-compensation-1978"
     ],
     "relationshipReferences": [
       {
@@ -197950,6 +198006,20 @@
         "sourceTeam": "new-york-knicks",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "NBA-HISTORY-1978-10-04-WEBSTER:nba-trade-history-19781004-webster-asset-4:nba-player-steve-johnson",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19781004-webster",
+        "canonicalTradeId": "nba-trade-history-19781004-webster",
+        "tradeSlug": "marvin-webster-lonnie-shelton-vinnie-johnson-knicks-sonics-compensation-1978",
+        "assetId": "nba-trade-history-19781004-webster-asset-4",
+        "assetReference": "nba-trade-history-19781004-webster-asset-4",
+        "sourceAssetId": "nba-trade-history-19781004-webster-asset-4",
+        "sourceTradeId": "NBA-HISTORY-1978-10-04-WEBSTER",
+        "sourceTeam": "new-york-knicks",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -197979,6 +198049,15 @@
         "assetType": "draft_pick",
         "tradeDate": "1980-09-25",
         "displayText": "1981 Seattle-origin first-round pick (No. 7 Steve Johnson)"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19781004-webster",
+        "sourceTradeId": "NBA-HISTORY-1978-10-04-WEBSTER",
+        "assetId": "nba-trade-history-19781004-webster-asset-4",
+        "assetType": "draft_pick",
+        "tradeDate": "1978-10-04",
+        "displayText": "1981 first-round pick (No. 7, Steve Johnson; awarded in 1980 modification and later traded to Kansas City)"
       }
     ]
   },
@@ -212936,17 +213015,20 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "direct_player"
+      "direct_player",
+      "draft_outcome"
     ],
     "tradeIds": [
       "nba-trade-cle-1979-0035",
       "nba-trade-cle-1982-0051",
-      "nba-trade-det-1982-0124"
+      "nba-trade-det-1982-0124",
+      "nba-trade-history-19760805-goodrich"
     ],
     "tradeSlugs": [
       "cleveland-cavaliers-trade-1979-10-24-0035",
       "cleveland-cavaliers-trade-1982-02-16-0051",
-      "detroit-pistons-trade-30125-0124"
+      "detroit-pistons-trade-30125-0124",
+      "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976"
     ],
     "relationshipReferences": [
       {
@@ -213026,6 +213108,20 @@
         "sourceTeam": "los-angeles-lakers",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "NBA-HISTORY-1976-08-05-GOODRICH:nba-trade-history-19760805-goodrich-asset-1:nba-player-kenny-carr",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19760805-goodrich",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "tradeSlug": "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-1",
+        "assetReference": "nba-trade-history-19760805-goodrich-asset-1",
+        "sourceAssetId": "nba-trade-history-19760805-goodrich-asset-1",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "sourceTeam": "los-angeles-lakers",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -213046,6 +213142,15 @@
         "assetType": "player",
         "tradeDate": "1979-10-24",
         "displayText": "Kenny Carr"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-1",
+        "assetType": "draft_pick",
+        "tradeDate": "1976-08-05",
+        "displayText": "1977 first-round pick (No. 6, Kenny Carr)"
       }
     ]
   },
@@ -214842,10 +214947,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-cle-1983-0059"
+      "nba-trade-cle-1983-0059",
+      "nba-trade-history-19781004-webster"
     ],
     "tradeSlugs": [
-      "cleveland-cavaliers-trade-1983-06-27-0059"
+      "cleveland-cavaliers-trade-1983-06-27-0059",
+      "marvin-webster-lonnie-shelton-vinnie-johnson-knicks-sonics-compensation-1978"
     ],
     "relationshipReferences": [
       {
@@ -214862,6 +214969,20 @@
         "packageId": "cleveland-cavaliers-phase-8h-CLE-1983-0059",
         "sourceTeam": "cleveland-cavaliers",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "NBA-HISTORY-1978-10-04-WEBSTER:nba-trade-history-19781004-webster-asset-1:nba-player-lonnie-shelton",
+        "referenceType": "direct_player",
+        "relationshipRole": "traded-player",
+        "tradeId": "nba-trade-history-19781004-webster",
+        "canonicalTradeId": "nba-trade-history-19781004-webster",
+        "tradeSlug": "marvin-webster-lonnie-shelton-vinnie-johnson-knicks-sonics-compensation-1978",
+        "assetId": "nba-trade-history-19781004-webster-asset-1",
+        "assetReference": "nba-trade-history-19781004-webster-asset-1",
+        "sourceAssetId": "nba-trade-history-19781004-webster-asset-1",
+        "sourceTradeId": "NBA-HISTORY-1978-10-04-WEBSTER",
+        "sourceTeam": "new-york-knicks",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -214872,7 +214993,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T23:00:00.000Z",
-    "updatedAt": "2026-07-26T23:00:00.000Z"
+    "updatedAt": "2026-07-26T23:00:00.000Z",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-history-19781004-webster",
+        "sourceTradeId": "NBA-HISTORY-1978-10-04-WEBSTER",
+        "assetId": "nba-trade-history-19781004-webster-asset-1",
+        "assetType": "player",
+        "tradeDate": "1978-10-04",
+        "displayText": "Lonnie Shelton"
+      }
+    ]
   },
   {
     "id": "nba-player-lou-amundson",
@@ -280848,11 +280980,13 @@
     ],
     "tradeIds": [
       "nba-trade-det-1981-0122",
-      "nba-trade-19780608-dcb1af4e414b"
+      "nba-trade-19780608-dcb1af4e414b",
+      "nba-trade-history-19781004-webster"
     ],
     "tradeSlugs": [
       "detroit-pistons-trade-29911-0122",
-      "phil-jackson-winford-boynes-micheal-ray-richardson-nets-knicks-trade-1978"
+      "phil-jackson-winford-boynes-micheal-ray-richardson-nets-knicks-trade-1978",
+      "marvin-webster-lonnie-shelton-vinnie-johnson-knicks-sonics-compensation-1978"
     ],
     "relationshipReferences": [
       {
@@ -280884,6 +281018,20 @@
         "sourceTradeId": "BKN-RECOVERY-EXTERNAL-006",
         "sourceTeam": "new-york-knicks",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "NBA-HISTORY-1978-10-04-WEBSTER:nba-trade-history-19781004-webster-asset-2:nba-player-vinnie-johnson-e3983dbeee",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19781004-webster",
+        "canonicalTradeId": "nba-trade-history-19781004-webster",
+        "tradeSlug": "marvin-webster-lonnie-shelton-vinnie-johnson-knicks-sonics-compensation-1978",
+        "assetId": "nba-trade-history-19781004-webster-asset-2",
+        "assetReference": "nba-trade-history-19781004-webster-asset-2",
+        "sourceAssetId": "nba-trade-history-19781004-webster-asset-2",
+        "sourceTradeId": "NBA-HISTORY-1978-10-04-WEBSTER",
+        "sourceTeam": "new-york-knicks",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -280903,6 +281051,15 @@
         "assetId": "BKN-RECOVERY-EXTERNAL-006-04",
         "assetType": "draft_pick",
         "tradeDate": "1978-06-08",
+        "displayText": "1979 first-round pick (No. 7, Vinnie Johnson)"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19781004-webster",
+        "sourceTradeId": "NBA-HISTORY-1978-10-04-WEBSTER",
+        "assetId": "nba-trade-history-19781004-webster-asset-2",
+        "assetType": "draft_pick",
+        "tradeDate": "1978-10-04",
         "displayText": "1979 first-round pick (No. 7, Vinnie Johnson)"
       }
     ]
@@ -359477,12 +359634,25 @@
         "assetType": "draft_pick",
         "tradeDate": "1977-10-13",
         "displayText": "Jack Givens"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-6",
+        "assetType": "draft_pick",
+        "tradeDate": "1976-08-05",
+        "displayText": "1978 first-round pick (No. 16, Jack Givens; later traded to Atlanta)"
       }
     ],
     "referenceCount": 0,
     "sourceTradeCount": 0,
-    "sourceTradeIds": [],
-    "canonicalTradeIds": [],
+    "sourceTradeIds": [
+      "NBA-HISTORY-1976-08-05-GOODRICH"
+    ],
+    "canonicalTradeIds": [
+      "nba-trade-history-19760805-goodrich"
+    ],
     "referenceTypes": [
       "draft_outcome"
     ],
@@ -359501,10 +359671,12 @@
     "playerImportPerformed": false,
     "privateOnly": true,
     "tradeIds": [
-      "nba-trade-atl-1977-0128"
+      "nba-trade-atl-1977-0128",
+      "nba-trade-history-19760805-goodrich"
     ],
     "tradeSlugs": [
-      "joe-meriweather-hawks-jazz-trade-1977"
+      "joe-meriweather-hawks-jazz-trade-1977",
+      "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976"
     ],
     "relationshipReferences": [
       {
@@ -359519,6 +359691,20 @@
         "sourceAssetId": "atl-history-128-02",
         "sourceTradeId": "ATL-1977-0128",
         "sourceTeam": "atlanta-hawks",
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "NBA-HISTORY-1976-08-05-GOODRICH:nba-trade-history-19760805-goodrich-asset-6:nba-player-jack-givens",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19760805-goodrich",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "tradeSlug": "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-6",
+        "assetReference": "nba-trade-history-19760805-goodrich-asset-6",
+        "sourceAssetId": "nba-trade-history-19760805-goodrich-asset-6",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "sourceTeam": "los-angeles-lakers",
         "privateOnly": true
       }
     ],
@@ -373741,5 +373927,186 @@
     "publicationReady": false,
     "createdAt": "2026-12-24T18:08:03.300701+00:00",
     "updatedAt": "2026-12-24T18:08:03.300701+00:00"
+  },
+  {
+    "id": "nba-player-magic-johnson",
+    "playerId": "nba-player-magic-johnson",
+    "slug": "magic-johnson",
+    "name": "Magic Johnson",
+    "displayName": "Magic Johnson",
+    "fullName": "Magic Johnson",
+    "playerName": "Magic Johnson",
+    "normalizedName": "magic johnson",
+    "league": "nba",
+    "aliases": [
+      "Earvin Johnson",
+      "Earvin Magic Johnson",
+      "Earvin \"Magic\" Johnson"
+    ],
+    "referenceTypes": [
+      "draft_outcome"
+    ],
+    "tradeIds": [
+      "nba-trade-history-19760805-goodrich"
+    ],
+    "tradeSlugs": [
+      "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "NBA-HISTORY-1976-08-05-GOODRICH:nba-trade-history-19760805-goodrich-asset-3:nba-player-magic-johnson",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19760805-goodrich",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "tradeSlug": "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-3",
+        "assetReference": "nba-trade-history-19760805-goodrich-asset-3",
+        "sourceAssetId": "nba-trade-history-19760805-goodrich-asset-3",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "sourceTeam": "los-angeles-lakers",
+        "privateOnly": true
+      }
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-3",
+        "assetType": "draft_pick",
+        "tradeDate": "1976-08-05",
+        "displayText": "1979 first-round pick (No. 1, Magic Johnson)"
+      }
+    ],
+    "identityEvidence": [
+      "https://www.nba.com/lakers/history/alumni/earvin-magic-johnson"
+    ],
+    "privateOnly": true,
+    "publishStatus": "private",
+    "reviewStatus": "source-reviewed",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "createdAt": "2026-12-28T21:20:00Z",
+    "updatedAt": "2026-12-28T21:20:00Z"
+  },
+  {
+    "id": "nba-player-sam-worthen",
+    "playerId": "nba-player-sam-worthen",
+    "slug": "sam-worthen",
+    "name": "Sam Worthen",
+    "displayName": "Sam Worthen",
+    "fullName": "Sam Worthen",
+    "playerName": "Sam Worthen",
+    "normalizedName": "sam worthen",
+    "league": "nba",
+    "aliases": [],
+    "referenceTypes": [
+      "draft_outcome"
+    ],
+    "tradeIds": [
+      "nba-trade-history-19760805-goodrich"
+    ],
+    "tradeSlugs": [
+      "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "NBA-HISTORY-1976-08-05-GOODRICH:nba-trade-history-19760805-goodrich-asset-4:nba-player-sam-worthen",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19760805-goodrich",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "tradeSlug": "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-4",
+        "assetReference": "nba-trade-history-19760805-goodrich-asset-4",
+        "sourceAssetId": "nba-trade-history-19760805-goodrich-asset-4",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "sourceTeam": "los-angeles-lakers",
+        "privateOnly": true
+      }
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-4",
+        "assetType": "draft_pick",
+        "tradeDate": "1976-08-05",
+        "displayText": "1980 second-round pick (No. 26, Sam Worthen; later traded to Chicago)"
+      }
+    ],
+    "identityEvidence": [
+      "https://www.prosportstransactions.com/basketball/DraftTrades/Years/1980.htm"
+    ],
+    "privateOnly": true,
+    "publishStatus": "private",
+    "reviewStatus": "source-reviewed",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "createdAt": "2026-12-28T21:20:00Z",
+    "updatedAt": "2026-12-28T21:20:00Z"
+  },
+  {
+    "id": "nba-player-essie-hollis",
+    "playerId": "nba-player-essie-hollis",
+    "slug": "essie-hollis",
+    "name": "Essie Hollis",
+    "displayName": "Essie Hollis",
+    "fullName": "Essie Hollis",
+    "playerName": "Essie Hollis",
+    "normalizedName": "essie hollis",
+    "league": "nba",
+    "aliases": [],
+    "referenceTypes": [
+      "draft_outcome"
+    ],
+    "tradeIds": [
+      "nba-trade-history-19760805-goodrich"
+    ],
+    "tradeSlugs": [
+      "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "NBA-HISTORY-1976-08-05-GOODRICH:nba-trade-history-19760805-goodrich-asset-5:nba-player-essie-hollis",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-history-19760805-goodrich",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "tradeSlug": "gail-goodrich-magic-johnson-pick-lakers-jazz-compensation-1976",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-5",
+        "assetReference": "nba-trade-history-19760805-goodrich-asset-5",
+        "sourceAssetId": "nba-trade-history-19760805-goodrich-asset-5",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "sourceTeam": "los-angeles-lakers",
+        "privateOnly": true
+      }
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-history-19760805-goodrich",
+        "sourceTradeId": "NBA-HISTORY-1976-08-05-GOODRICH",
+        "assetId": "nba-trade-history-19760805-goodrich-asset-5",
+        "assetType": "draft_pick",
+        "tradeDate": "1976-08-05",
+        "displayText": "1977 second-round pick (No. 44, Essie Hollis)"
+      }
+    ],
+    "identityEvidence": [
+      "https://www.basketball-reference.com/players/h/hollies01.html"
+    ],
+    "privateOnly": true,
+    "publishStatus": "private",
+    "reviewStatus": "source-reviewed",
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "createdAt": "2026-12-28T21:20:00Z",
+    "updatedAt": "2026-12-28T21:20:00Z"
   }
 ]

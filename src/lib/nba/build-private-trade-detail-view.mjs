@@ -125,6 +125,7 @@ const extractGrade = (value) => {
 
   if (typeof value === "string" || typeof value === "number") {
     const candidate = clean(value).toUpperCase();
+    if (candidate === "N/A" || candidate === "NA" || candidate === "HELD") return "N/A";
     return /^(?:A[+-]?|B[+-]?|C[+-]?|D[+-]?|F)$/u.test(candidate) ? candidate : "";
   }
 
@@ -151,14 +152,13 @@ const extractGrade = (value) => {
   return "";
 };
 
-const gradeForTeam = (trade, team, sourceIndex, perspective) =>
-  extractGrade(
-    firstContent(
-      scopedValue(trade?.grades, team, sourceIndex),
-      perspective?.grade,
-      perspective?.teamGrade,
-    ),
-  );
+const gradeForTeam = (trade, team, sourceIndex, perspective) => {
+  // Canonical grade absence must not be overridden by a stale prior perspective.
+  if (trade?.grades && typeof trade.grades === "object") {
+    return extractGrade(scopedValue(trade.grades, team, sourceIndex)) || "N/A";
+  }
+  return extractGrade(firstContent(perspective?.grade, perspective?.teamGrade)) || "N/A";
+};
 
 const perspectiveEntries = (trade) => {
   const value = trade?.perspectives;
@@ -887,13 +887,7 @@ const displayVerdictForTrade = (rawVerdict, teamCards) => {
   const graded = rankedTeams.filter((team) => team.rank !== null);
   const ungraded = rankedTeams.filter((team) => team.rank === null);
 
-  if (graded.length === 1 && ungraded.length === 1) {
-    return verdict === "Partner Win"
-      ? `${ungraded[0].name} Win`
-      : `Slight ${ungraded[0].name} Edge`;
-  }
-
-  if (graded.length === 0) return verdict;
+  if (ungraded.length || graded.length === 0) return "No Comparative Grade";
 
   const topRank = Math.max(...graded.map((team) => team.rank));
   const leaders = graded.filter((team) => team.rank === topRank);
@@ -970,6 +964,11 @@ export function buildPrivateTradeDetailView({ trade, model }) {
 
       return {
         ...team,
+        name: team.slug === "oklahoma-city-thunder" && trade.tradeDate < "2008-07-02"
+          ? "Seattle SuperSonics"
+          : team.slug === "utah-jazz" && trade.tradeDate < "1979-06-01"
+            ? "New Orleans Jazz"
+            : team.name,
         grade,
         gradeTone: gradeTone(grade),
         assets,
@@ -989,14 +988,12 @@ export function buildPrivateTradeDetailView({ trade, model }) {
       gradeTone: team.gradeTone,
     }));
   const ungradedTeamCards = teamCards.filter(
-    (team) => !team.grade,
+    (team) => gradeRank(team.grade) === null,
   );
   const partnerAggregateGrade =
     partnerAggregateGradeForTrade(trade);
-  const canUsePartnerAggregate =
-    explicitGradePanels.length === 1 &&
-    ungradedTeamCards.length > 0 &&
-    Boolean(partnerAggregateGrade);
+  // A combined partner grade cannot replace a team-specific grade.
+  const canUsePartnerAggregate = false;
   const aggregateGradePanel = canUsePartnerAggregate
     ? {
         type: "aggregate",
@@ -1026,7 +1023,7 @@ export function buildPrivateTradeDetailView({ trade, model }) {
     : ungradedTeamCards.map((team) => team.name);
   const gradeCoverageNote =
     unresolvedGradeTeams.length > 0
-      ? `No separate grade is available for ${
+      ? `A comparable grade is not available for ${
           unresolvedGradeTeams.join(", ")
         }.`
       : "";

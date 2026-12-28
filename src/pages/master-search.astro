@@ -2,7 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {isNbaPublicFacing} from "../lib/nba/launch-controls.mjs";
 import {isMlbPublicFacing} from "../lib/mlb/launch-controls.mjs";
-const leagues=["nfl",...(isNbaPublicFacing()?["nba"]:[]),...(isMlbPublicFacing()?["mlb"]:[])];
+import {isNhlVisible} from "../lib/nhl/launch-controls.mjs";
+const leagues=["nfl",...(isNbaPublicFacing()?["nba"]:[]),...(isMlbPublicFacing()?["mlb"]:[]),...(isNhlVisible()?["nhl"]:[])];
 ---
 <BaseLayout title="Master Search | TradeVerdicts" description="Search player and team trade histories across TradeVerdicts." indexEligible={false} adEligible={false}>
 <main class="master-search">
@@ -103,7 +104,8 @@ button:hover{background:#22517a;}
 .master-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start;margin:20px 0;}
 :global(.result-group){border:1px solid #34485c;border-top:4px solid #4d91d2;border-radius:14px;padding:18px;background:#111a23;min-width:0;}
 :global(.result-group[data-sport="nba"]){border-top-color:#b68a42;}
-:global(.result-group[data-sport="mlb"]){border-top-color:#426f50;}
+ :global(.result-group[data-sport="mlb"]){border-top-color:#426f50;}
+:global(.result-group[data-sport="nhl"]){border-top-color:#9c5264;}
 :global(.result-list){display:grid;gap:8px;}
 :global(.master-result){display:flex;flex-direction:column;gap:5px;text-decoration:none;border:1px solid #2d3d4d;padding:12px;border-radius:8px;background:#0a1219;overflow-wrap:anywhere;}
 :global(.master-result:hover),:global(.master-result:focus-visible){border-color:#82a8d0;background:#1b2b39;}

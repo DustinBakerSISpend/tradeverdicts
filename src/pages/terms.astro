@@ -4,9 +4,12 @@ import SiteFooter from "../components/SiteFooter.astro";
 import teamLogoRegistry from "../data/team-logos.json";
 import mlbLogoRegistry from "../data/mlb/team-logos.json";
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
+import nhlTeams from "../data/nhl/teams.json";
 const logoSourceRows = [
   ...["nfl","nba"].flatMap(league => Object.values(teamLogoRegistry[league]).flatMap(team => team.assets.map(asset => ({ team: team.name, league: league.toUpperCase(), source: asset.provenance, label: asset.sourceCopyrightLabel })))),
-  ...(isMlbPublicFacing() ? Object.values(mlbLogoRegistry.teams).map(team => ({team:team.name, league:"MLB", source:team.assetSource, label:team.sourceCopyrightLabel})) : [])
+  ...(isMlbPublicFacing() ? Object.values(mlbLogoRegistry.teams).map(team => ({team:team.name, league:"MLB", source:team.assetSource, label:team.sourceCopyrightLabel})) : []),
+  ...(isNhlVisible()?nhlTeams.filter(t=>t.current).map(t=>({team:t.name,league:"NHL",source:t.logoSource,label:"Official NHL team logo; marks belong to their respective owners"})):[])
 ];
 const title = "Terms of Use | TradeVerdicts";
 const description =

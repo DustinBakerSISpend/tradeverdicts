@@ -1,14 +1,16 @@
 ---
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
 const { league="general", showLogoSources=false, showMlbCredit=league==="mlb" } = Astro.props;
 const sports = [
   { label:"NFL", href:"/" },
   { label:"NBA", href:"/nba/" },
-  ...(isMlbPublicFacing() || league === "mlb" ? [{ label:"MLB", href:"/mlb/" }] : [])
+  ...(isMlbPublicFacing() || league === "mlb" ? [{ label:"MLB", href:"/mlb/" }] : []),
+  ...(isNhlVisible() ? [{label:"NHL",href:"/nhl/"}] : [])
 ];
 const policies = [
   {label:"About",href:"/about/"},
-  {label:"Methodology",href:league==="mlb"?"/mlb/methodology/":"/methodology/"},
+  {label:"Methodology",href:league==="mlb"?"/mlb/methodology/":league==="nhl"?"/nhl/methodology/":"/methodology/"},
   {label:"Corrections",href:"/corrections/"},
   {label:"Contact",href:"/contact/"},
   {label:"Advertising",href:"/advertising/"},
@@ -41,6 +43,7 @@ const policies = [
   .tv-footer-sports a,.tv-footer-policies a{font-size:.9rem;font-weight:700;color:#dce5ee;text-decoration:none;}
   .tv-site-footer a:hover{color:#fff;text-decoration:underline;}
   .tv-site-footer a:focus-visible{outline:2px solid var(--accent,#4ea1ff);outline-offset:3px;border-radius:3px;}
-  :global(body[data-league="mlb"]) .tv-site-footer{background:#070e0a;border-color:#283b2e;}
+   :global(body[data-league="mlb"]) .tv-site-footer{background:#070e0a;border-color:#283b2e;}
+  :global(body[data-league="nhl"]) .tv-site-footer{background:#100b0e;border-color:#46303a;}
   @media(max-width:480px){.tv-footer-inner{padding:19px 15px;}.tv-footer-sports,.tv-footer-policies{gap:11px 14px;}}
 </style>

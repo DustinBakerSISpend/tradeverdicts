@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "./nhl.css";
+import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
+import NhlTradeCard from "./NhlTradeCard.astro";
+import NhlHome from "./NhlHome.astro";
+import NhlPlayerDirectory from "./NhlPlayerDirectory.astro";
+import NhlTradeDetail from "./NhlTradeDetail.astro";
+import NhlBreadcrumbs from "./NhlBreadcrumbs.astro";
+import {nhlBreadcrumbs} from "./seo.mjs";
+import {nhlDeadlineHistory,deadlineSources} from "./deadline-history.mjs";
+import {teams,model,playerMap,teamMap,displayTeam,formatDate,assetLabel,gradeClass} from "./model.mjs";
+import {getNhlRoutePolicy,isNhlPreview} from "./launch-controls.mjs";
+const {kind,title,description,seoTitle=title,seoDescription=description,rows=[],trade,team,player,pair,playerRows=[],total=0,page=1,totalPages=1,basePath=""}=Astro.props;
+const policy=getNhlRoutePolicy(Astro.url.pathname);
+const deadlineInfo=Astro.props.deadlineInfo;
+const deadlineYears=kind==="deadlines"?nhlDeadlineHistory():[];
+const current=teams.filter(t=>t.current);
+const historical=teams.filter(t=>t.category==="historical-nhl");
+const otherClubs=teams.filter(t=>t.category==="other-club");
+const count=k=>model.byTeam.get(k)?.length||0;
+const preview=isNhlPreview();
+const nav=[["Team-to-Team Trade History","team-to-team-trade-history/"],["On This Day","on-this-day/"],["Browse by Year","browse-by-year/"],["Random Trade","random-trade/"]];
+const angle=[["Most Lopsided Trades","trades/most-lopsided/",model.lopsided],["Biggest Trade Disasters","trades/disasters/",model.disasters],["Blockbusters","trades/blockbusters/",model.blockbusters]];
+const empty="No verified trades have been added to this section yet.";
+const pageHref=n=>n===1?basePath:basePath+"page/"+n+"/";
+const related=trade?(()=>{
+ const picked=new Map();
+ const add=t=>{if(t&&t.id!==trade.id&&!picked.has(t.id)&&picked.size<6)picked.set(t.id,t)};
+ for(const id of trade.relatedTradeIds||[])add(model.active.find(t=>t.id===id));
+ const ids=[...new Set(trade.assets.flatMap(a=>[a.playerId,a.resolvedPlayerId]).filter(Boolean))];
+ for(const id of ids){for(const t of model.byPlayer.get(id)||[]){if(picked.size>=4)break;add(t)}}
+ for(const key of trade.teams.flatMap((x,i)=>trade.teams.slice(i+1).map(y=>[x,y].sort().join("--")))){for(const t of model.byPair.get(key)||[]){add(t);if(picked.size>=6)break}}
+ if(picked.size<6){for(const t of trade.teams.flatMap(k=>model.byTeam.get(k)||[]).sort((a,b)=>b.date.localeCompare(a.date))){add(t);if(picked.size>=6)break}}
+ return [...picked.values()];
+})():[];
+const pairLinks=trade?trade.teams.flatMap((x,i)=>trade.teams.slice(i+1).map(y=>[x,y].sort().join("--"))):[];
+const crumbItems=nhlBreadcrumbs(Astro.props,Astro.url.pathname);
+const breadcrumbSchema={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbItems.map((item,i)=>({"@type":"ListItem",position:i+1,name:item.name,item:new URL(item.path,Astro.site).href}))};
+const schema=trade?{"@context":"https://schema.org","@type":"Article",headline:seoTitle,description:seoDescription,author:{"@type":"Organization",name:"TradeVerdicts"},publisher:{"@type":"Organization",name:"TradeVerdicts",url:"https://tradeverdicts.com/"},mainEntityOfPage:new URL(Astro.url.pathname,Astro.site).href}:{"@context":"https://schema.org","@type":"CollectionPage",name:seoTitle,description:seoDescription,url:new URL(Astro.url.pathname,Astro.site).href};
+---
+<BaseLayout title={seoTitle+" | TradeVerdicts"} description={seoDescription} indexEligible={policy.indexEligible} adEligible={false} robots={policy.robots} navigationContext="nhl">
+ <Fragment slot="head">
+  <meta property="og:type" content={trade?"article":"website"}/>
+  <meta property="og:title" content={seoTitle+" | TradeVerdicts"}/><meta property="og:description" content={seoDescription}/><meta property="og:url" content={new URL(Astro.url.pathname,Astro.site).href}/>
+  <meta property="og:image" content={new URL("/social/tradeverdicts-home-card-1200x630.jpg",Astro.site).href}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="TradeVerdicts NHL trade database"/>
+  <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={seoTitle}/><meta name="twitter:description" content={seoDescription}/><meta name="twitter:image" content={new URL("/social/tradeverdicts-home-card-1200x630.jpg",Astro.site).href}/>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
+  {kind!=="home"&&<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)}/>}
+ </Fragment>
+ {kind==="trade"?<NhlTradeDetail {trade} {related} {pairLinks} {crumbItems} {seoTitle}/>:kind==="home"?<NhlHome/>:<main class="nhl-shell">
+
+  <NhlBreadcrumbs items={crumbItems}/>
+  <section class="page-heading panel">
+   <p class="eyebrow">NHL Trade Database</p>
+   {team&&<NhlTeamBadge teamSlug={team.slug}/>}
+   <h1>{kind==="player"?seoTitle:title}{kind!=="player"&&page>1?" - Page "+page:""}</h1><p class="lede">{["list","team","player","pair","players"].includes(kind)?seoDescription:description}</p>
+   {trade&&<time datetime={trade.date}>{formatDate(trade.date)}</time>}
+   {team&&<p class="lede">{team.eras.length?"Historical names: "+team.eras.map(e=>e.name).join(", "):team.current?team.division+" Division":team.category==="other-club"?"Other hockey club":"Historical NHL franchise"}</p>}
+   {!trade&&<nav class="hero-actions"><a class="button" href="/nhl/search/">Search NHL</a><a class="button" href="/nhl/trades/">All Trades</a><a class="button" href="/nhl/teams/">Teams</a><a class="button" href="/nhl/players/">Players</a></nav>}
+  </section>
+  {kind==="teams"&&<><section class="panel"><h2>Current NHL Franchises</h2><div class="team-grid">{current.map(t=><a class="team-tile" href={"/nhl/teams/"+t.slug+"/"}><NhlTeamBadge teamSlug={t.slug}/><div><strong>{t.name}</strong><small>{count(t.slug)} trades &middot; {t.division}</small></div></a>)}</div></section><section class="panel"><h2>Historical NHL Franchises</h2><a class="button" href="/nhl/other-clubs/">Other Hockey Clubs</a><p class="lede">Defunct franchises retain their own histories. Relocated clubs are linked to their actual franchise, not unrelated modern clubs.</p><div class="team-grid">{historical.map(t=><a class="team-tile" href={"/nhl/teams/"+t.slug+"/"}><NhlTeamBadge teamSlug={t.slug}/><div><strong>{t.name}</strong><small>{count(t.slug)} trades</small></div></a>)}</div></section></>}
+  {kind==="players"&&<NhlPlayerDirectory playerRows={playerRows} page={page} totalPages={totalPages}/>}
+  {kind==="other-clubs"&&<section class="panel"><h2>Other Hockey Clubs</h2>{otherClubs.length?<div class="team-grid">{otherClubs.map(t=><a class="team-tile" href={"/nhl/teams/"+t.slug+"/"}><NhlTeamBadge teamSlug={t.slug}/><div><strong>{t.name}</strong><small>{count(t.slug)} trades</small></div></a>)}</div>:<p class="empty">No other clubs with verified transactions yet.</p>}</section>}
+  {["list","team","player","pair"].includes(kind)&&<section class="panel"><div class="section-header"><h2>{total.toLocaleString()} {total===1?"Trade":"Trades"}</h2>{kind==="pair"&&<a href="/nhl/team-to-team-trade-history/">Choose another matchup</a>}</div>{rows.length?<div class="trade-grid">{rows.map(t=><NhlTradeCard trade={t}/>)}</div>:<p class="empty">{empty}</p>}{totalPages>1&&<nav class="pagination" aria-label="Archive pages">{page > 1&&<a class="button" href={pageHref(page-1)}>Previous</a>}<span>Page {page} of {totalPages}</span>{page < totalPages&&<a class="button" href={pageHref(page+1)}>Next</a>}</nav>}</section>}
+  {kind==="team"&&page===1&&<section class="panel"><h2>{team.name} Trade Partners</h2><div class="team-grid">{model.pairRows.filter(p=>p.first===team.slug||p.second===team.slug).map(p=>{const partner=p.first===team.slug?p.second:p.first;return <a class="team-tile" href={"/nhl/team-to-team-trade-history/"+p.key+"/"}><NhlTeamBadge teamSlug={partner}/><div><strong>{displayTeam(partner)}</strong><small>{p.count} {p.count===1?"trade":"trades"}</small></div></a>})}</div></section>}
+  {kind==="pair"&&<section class="panel"><h2>Explore Both Teams</h2><div class="team-grid">{[pair.first,pair.second].map(k=><a class="team-tile" href={"/nhl/teams/"+k+"/"}><NhlTeamBadge teamSlug={k}/><strong>{displayTeam(k)} Trade History</strong></a>)}</div></section>}
+  {kind==="search"&&<section class="panel"><form id="nhl-search-form" role="search"><div class="searchbar"><input id="nhl-query" name="q" type="search" aria-label="Player, team or trade" placeholder="Search NHL..." autocomplete="off"/><button type="submit">Search</button></div><label class="filter-label">Search type <select id="nhl-type"><option value="all">All</option><option value="player">Players</option><option value="team">Teams</option><option value="trade">Trades</option></select></label></form><p id="nhl-status" class="lede" aria-live="polite">Enter a player, team or trade to get started.</p><div id="nhl-results" class="results"></div><noscript>JavaScript is needed for search. Use the team and player directories above.</noscript></section>}
+  {kind==="pair-search"&&<section class="panel"><h2>Choose Two Teams</h2><form id="nhl-pair-form" class="pair-form"><label>First team<select id="nhl-first" name="first" required><option value="">Select first team</option>{teams.map(t=><option value={t.slug}>{t.name}</option>)}</select></label><label>Second team<select id="nhl-second" name="second" required><option value="">Select second team</option>{teams.map(t=><option value={t.slug}>{t.name}</option>)}</select></label><button type="submit">Find Trades</button></form><p id="nhl-pair-status" aria-live="polite" class="lede"></p><div id="nhl-pair-result"></div><h2>Most Frequent Trade Partners</h2>{model.pairRows.length?<div class="results">{model.pairRows.slice(0,40).map(p=><a class="team-tile" href={"/nhl/team-to-team-trade-history/"+p.key+"/"}><strong>{displayTeam(p.first)} / {displayTeam(p.second)}</strong><small>{p.count} trades</small></a>)}</div>:<p class="empty">{empty}</p>}</section>}
+  {kind==="years"&&<section class="panel"><h2>Trade History by Year</h2>{model.byYear.size?<div class="year-grid">{[...model.byYear].sort((a,b)=>b[0].localeCompare(a[0])).map(([year,records])=><a class="team-tile" href={"/nhl/browse-by-year/"+year+"/"}><strong>{year}</strong><small>{records.length} trades</small></a>)}</div>:<p class="empty">{empty}</p>}</section>}
+  {kind==="rankings"&&<section class="panel"><h2>Most Traded Players</h2>{model.mostTraded.length?<ol class="ranking-list">{model.mostTraded.map(({player:p,count:n})=><li><a href={"/nhl/players/"+p.slug+"/"}>{p.name}</a><b>{n}</b></li>)}</ol>:<p class="empty">{empty}</p>}</section>}
+  {kind==="today"&&<section class="panel"><h2>Find Trades by Month and Day</h2><label class="filter-label">Select a date <input id="nhl-date" type="date"/></label><p id="nhl-date-status" class="lede" aria-live="polite"></p><div id="nhl-date-results" class="results"></div></section>}
+  {kind==="random"&&<section class="panel"><h2>Discover a Trade</h2><p id="nhl-random-status" class="lede" aria-live="polite">Finding a trade...</p><button type="button" id="nhl-random-button">Try another trade</button><noscript><a href="/nhl/trades/">Browse all NHL trades</a></noscript></section>}
+  {kind==="deadlines"&&<section class="panel"><h2>Trade Deadline by Year</h2><p class="lede">Browse {deadlineYears.reduce((n,d)=>n+d.records.length,0).toLocaleString()} NHL trades in our archive dated on the official deadline, from 1980 to 2026. The NHL’s published totals may differ because some deals were reported on another date or counted as separate steps of a multi-team exchange.</p><div class="year-grid">{deadlineYears.map(d=><a class="team-tile" href={"/nhl/trade-deadline/"+d.year+"/"}><div><strong>{d.year} NHL Trade Deadline</strong><small>{formatDate(d.date)} &middot; {d.records.length} trades in our archive</small></div></a>)}</div><p class="lede">Deadline dates: <a href={deadlineSources.historical}>NHL historical deadline report</a> &middot; <a href={deadlineSources.latest}>2026 NHL deadline report</a>.</p><p class="lede">The 2004-05 season was cancelled and had no trade deadline.</p></section>}
+  {deadlineInfo&&<section class="panel"><h2>{formatDate(deadlineInfo.date)} NHL Trade Deadline</h2><p class="lede">The NHL reported {deadlineInfo.officialCount} completed trades on deadline day. Our archive contains {deadlineInfo.records.length} trades dated on that day.{deadlineInfo.records.length!==deadlineInfo.officialCount?" The counts differ because of reporting dates, separate trade legs or historical coverage.":""}</p><a href={deadlineInfo.source}>NHL deadline report</a> &middot; <a href="/nhl/trade-deadline/">Browse all deadline years</a></section>}
+  {kind==="methodology"&&<article class="panel analysis"><h2>Our Approach</h2><p>We document what each club actually received, using transaction records, league and team announcements, and reliable historical statistics. We assess the player contribution, draft return, timing and longer-term outcome.</p><h3>Grades and Draft Picks</h3><p>Letter grades reflect the documented return to each team. A draft pick's later history can be useful context, but a player selected by an unrelated later owner does not automatically count toward the original acquiring club's grade. We use N/A only where a grade genuinely does not apply, and preserve uncertain facts rather than inventing compensation.</p><h3>Franchise History</h3><p>Historic team names are preserved. The modern Winnipeg Jets franchise began as the Atlanta Thrashers, while the original Winnipeg franchise became the Coyotes. The NHL established Utah as a new franchise in 2024, separate from Arizona's historical record.</p><p><a href="https://records.nhl.com/history">NHL historical records</a> &middot; <a href="https://www.nhl.com/utah/news/nhl-bog-approves-establishment-of-new-franchise-in-utah-x8485">NHL Utah franchise announcement</a></p><p><a href="/methodology/">TradeVerdicts grading methodology</a> &middot; <a href="/corrections/">Suggest a correction</a></p></article>}
+ </main>}
+</BaseLayout>
+<script>
+import {matchMasterSearch} from "../../utils/masterSearch.mjs";
+let cache:Promise<any>|null=null;
+const getData=()=>cache??=fetch("/nhl/search-data.json").then(r=>{if(!r.ok)throw Error("Request failed");return r.json()});
+const href=(type:string,slug:string)=>"/nhl/"+(type==="player"?"players":type==="team"?"teams":"trades")+"/"+encodeURIComponent(slug)+"/";
+function card(name:string,url:string,detail:string){const a=document.createElement("a");a.className="nhl-result";a.href=url;const s=document.createElement("strong");s.textContent=name;const m=document.createElement("small");m.textContent=detail;a.append(s,m);return a}
+const form=document.querySelector<HTMLFormElement>("#nhl-search-form");
+if(form){const input=document.querySelector<HTMLInputElement>("#nhl-query")!,type=document.querySelector<HTMLSelectElement>("#nhl-type")!,status=document.querySelector("#nhl-status")!,out=document.querySelector("#nhl-results")!;let version=0;
+ const params=new URLSearchParams(location.search);input.value=params.get("q")||"";if([...type.options].some(o=>o.value===params.get("type")))type.value=params.get("type")!;
+ async function search(){const v=++version,q=input.value.trim();const url=new URL(location.href);url.searchParams.set("q",q);if(type.value==="all")url.searchParams.delete("type");else url.searchParams.set("type",type.value);history.replaceState(null,"",url);out.replaceChildren();if(!q){status.textContent="Enter a player, team or trade to get started.";return}status.textContent="Searching...";try{const data=await getData();if(v!==version)return;const hits=matchMasterSearch(data.rows,q,type.value);status.textContent=hits.length+" matching "+(hits.length===1?"result":"results");let displayed=0;const add=()=>{for(const row of hits.slice(displayed,displayed+50))out.append(card(row.name,href(row.type,row.slug),row.type==="trade"?row.date:row.type+" | "+row.count+" trades"));displayed+=50};add();if(displayed < hits.length){const b=document.createElement("button");b.textContent="Show more results";b.addEventListener("click",()=>{b.remove();add();if(displayed < hits.length)out.append(b)});out.append(b)}}catch{if(v===version)status.textContent="Search could not load. Try again."}}
+ form.addEventListener("submit",e=>{e.preventDefault();search()});type.addEventListener("change",search);let timer:ReturnType<typeof setTimeout>;input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(search,150)});if(input.value)search();
+}
+const pairForm=document.querySelector<HTMLFormElement>("#nhl-pair-form");
+if(pairForm){const a=document.querySelector<HTMLSelectElement>("#nhl-first")!,b=document.querySelector<HTMLSelectElement>("#nhl-second")!,status=document.querySelector("#nhl-pair-status")!,out=document.querySelector("#nhl-pair-result")!;const params=new URLSearchParams(location.search);a.value=params.get("first")||"";b.value=params.get("second")||"";
+ async function compare(){out.replaceChildren();if(!a.value||!b.value)return;if(a.value===b.value){status.textContent="Choose two different franchises.";return}const url=new URL(location.href);url.searchParams.set("first",a.value);url.searchParams.set("second",b.value);history.replaceState(null,"",url);try{const data=await getData(),key=[a.value,b.value].sort().join("--"),result=data.pairs.find((p:any)=>p.key===key);status.textContent=result?result.count+" verified trades.":"No verified trades for this matchup yet.";if(result){out.append(card(a.selectedOptions[0].text+" / "+b.selectedOptions[0].text,"/nhl/team-to-team-trade-history/"+key+"/","Open full trade history"));const bySlug=new Map(data.rows.filter((r:any)=>r.type==="trade").map((r:any)=>[r.slug,r]));for(const slug of result.trades.slice(0,30)){const r:any=bySlug.get(slug);if(r)out.append(card(r.name,href("trade",r.slug),r.date))}}}catch{status.textContent="Unable to load trade history."}}
+ pairForm.addEventListener("submit",e=>{e.preventDefault();compare()});if(a.value&&b.value)compare();
+}
+const date=document.querySelector<HTMLInputElement>("#nhl-date");if(date){const status=document.querySelector("#nhl-date-status")!,out=document.querySelector("#nhl-date-results")!;const now=new Date();date.value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+ async function day(){if(!date!.value)return;out.replaceChildren();try{const data=await getData(),hits=data.dates.filter((r:any)=>r.date.slice(5)===date!.value.slice(5));status.textContent=hits.length+" trades found for this month and day.";for(const r of hits)out.append(card(r.name,href("trade",r.slug),r.date))}catch{status.textContent="Unable to load trade history."}}date.addEventListener("change",day);day()}
+const random=document.querySelector<HTMLButtonElement>("#nhl-random-button");if(random){const status=document.querySelector("#nhl-random-status")!;async function pick(){try{const data=await getData(),all=data.random;if(!all.length){status.textContent="No verified NHL trades are available yet.";return}let last="";try{last=sessionStorage.getItem("nhl-last-random")||""}catch{}const pool=all.length>1?all.filter((s:string)=>s!==last):all;const chosen=pool[Math.floor(Math.random()*pool.length)];try{sessionStorage.setItem("nhl-last-random",chosen)}catch{}location.replace(href("trade",chosen))}catch{status.textContent="Unable to find a trade. Try again."}}random.addEventListener("click",pick);pick()}
+</script>

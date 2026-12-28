@@ -19,6 +19,7 @@ import { getTeamPairEntries } from "./src/utils/teamPairHistory.js";
 import { MARQUEE_TRADE_SLUGS } from "./src/utils/marqueeTradeSlugs.js";
 import { isNbaSitemapEligiblePath } from "./src/lib/nba/launch-controls.mjs";
 import { isMlbSitemapEligiblePath } from "./src/lib/mlb/launch-controls.mjs";
+import { isNhlSitemapEligiblePath } from "./src/lib/nhl/launch-controls.mjs";
 
 const trades = JSON.parse(
   readFileSync(
@@ -88,6 +89,7 @@ for (const entry of getTeamPairEntries(publicTrades)) {
 
 const shouldIncludeInSitemap = (page) => {
   const pathname = new URL(page).pathname;
+  if (pathname.startsWith("/nhl/")) return isNhlSitemapEligiblePath(pathname);
 
   if (/^\/browse-by-year\/\d{4}\/$/u.test(pathname)) return true;
   if (isStaticPathIndexEligible(pathname)) {

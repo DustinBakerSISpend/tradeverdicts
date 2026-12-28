@@ -29,7 +29,7 @@ const { model, renderedLinks } = Astro.props;
 const row = trades.find((trade) => trade.id === model.entityId);
 if (row && row.archiveWithdrawn !== true && !isActiveNbaTrade(row)) {
   const keeper = trades.find((trade) => trade.id === row.supersededBy);
-  if (!keeper || !isActiveNbaTrade(keeper)) throw new Error("Invalid superseded trade target: " + row.id);
+  if (!keeper || (!isActiveNbaTrade(keeper) && keeper.archiveWithdrawn !== true)) throw new Error("Invalid superseded trade target: " + row.id);
   return Astro.redirect("/nba/trades/" + keeper.slug + "/", 301);
 }
 const slug = model.path.split("/").filter(Boolean).at(-1);

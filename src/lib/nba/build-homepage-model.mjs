@@ -168,7 +168,9 @@ function displayPerspective(trade) {
 
 function gradeMap(trade, perspective) {
   const output = {};
-  const sources = [perspective?.grades, trade?.grades];
+  const sources = trade?.grades && typeof trade.grades === "object"
+    ? [trade.grades]
+    : [perspective?.grades];
 
   for (const source of sources) {
     if (!source || typeof source !== "object") continue;
@@ -608,7 +610,9 @@ export function buildNbaAngleCollections({ trades, teams }) {
     .filter((item) => item.slug && item.tradeDate && item.summary);
 
   const gradedItems = items.filter(
-    (item) => item.gradeEntries.length >= 2,
+    (item) => item.teams.length >= 2 &&
+      item.teams.every((team) => gradeRank(item.grades?.[team]) > 0) &&
+      item.gradeEntries.every((entry) => entry.synthetic !== true),
   );
 
   const lopsidedWins = gradedItems

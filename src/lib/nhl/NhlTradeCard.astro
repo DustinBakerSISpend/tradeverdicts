@@ -1,0 +1,24 @@
+---
+import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
+import {displayTeam,formatDate,gradeClass} from "./model.mjs";
+import {cleanReaderHeading,cleanReaderCopy} from "../../utils/readerCopy.mjs";
+const {trade,featured=false}=Astro.props;
+---
+<a class:list={["nhl-trade-card",featured&&"featured"]} href={"/nhl/trades/"+trade.slug+"/"}>
+ <div class="top"><time datetime={trade.date}>{formatDate(trade.date)}</time>{trade.blockbuster&&<span>Blockbuster</span>}</div>
+ <div class="trade-clubs">{trade.teams.map(k=><span class="club"><NhlTeamBadge teamSlug={k} teamLabel={displayTeam(k,trade)}/><span>{displayTeam(k,trade)}</span>{trade.grades?.[k]&&<b class:list={["grade",gradeClass(trade.grades[k])]}>{trade.grades[k]}</b>}</span>)}</div>
+ <h3>{cleanReaderHeading(trade.headline)}</h3>
+ <p>{cleanReaderCopy(trade.summary)}</p>
+ <span class="read">Read verdict &rarr;</span>
+</a>
+<style>
+.nhl-trade-card{display:grid;gap:10px;border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--panel);color:var(--text);text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.nhl-trade-card:hover{border-color:var(--accent);background:var(--panel-2)}
+.featured{padding:24px 20px;background:linear-gradient(135deg,#2b151a,var(--panel) 75%)}
+.top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.83rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.trade-clubs{display:flex;flex-wrap:wrap;gap:7px}
+.club{display:flex;align-items:center;gap:6px;border-radius:8px;padding:3px 7px;background:var(--panel-2);border:1px solid var(--border);font-size:.84rem;font-weight:700;max-width:100%}
+.club :global(.nhl-team-badge){width:30px;height:30px}
+.grade{padding:3px 6px;border-radius:5px;font-weight:900;background:#27303c;color:#fff}.grade-a{background:#225c43}.grade-b{background:#305e4c}.grade-c{background:#786125}.grade-d,.grade-f{background:#772f39}
+h3{font-size:1.25rem;line-height:1.18}.featured h3{font-size:clamp(1.35rem,3vw,2rem)}p{color:var(--muted);line-height:1.45}.read{color:var(--accent);font-weight:800;font-size:.85rem}
+</style>

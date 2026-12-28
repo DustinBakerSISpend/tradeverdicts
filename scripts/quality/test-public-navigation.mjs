@@ -13,7 +13,9 @@ const publicNba=fs.existsSync(path.join(dist,"nba","trades","dallas-mavericks-tr
 const globalRoutes=["/","/teams/","/players/","/search/","/teams/minnesota-vikings/","/players/randy-moss/","/trades/herschel-walker-dallas-cowboys-1989/","/master-search/","/nfl/articles/biggest-nfl-trades-since-2015/","/about/","/contact/","/methodology/","/corrections/","/faq/","/advertising/","/terms/","/privacy-policy/","/team-to-team-trade-history/","/teams/dallas-cowboys/trades/minnesota-vikings/","/nba/"];
 if(publicNba)globalRoutes.push("/nba/players/","/nba/search/","/nba/team-to-team-trade-history/","/nba/teams/","/nba/teams/los-angeles-lakers/","/nba/players/trevor-ariza-802f8aed1a/","/nba/trades/dallas-mavericks-trade-2025-02-02-0149/");
 if(mlb)globalRoutes.push("/mlb/","/mlb/search/","/mlb/team-to-team-trade-history/","/mlb/team-to-team-trade-history/cincinnati-reds--st-louis-cardinals/","/mlb/teams/","/mlb/players/","/mlb/methodology/","/mlb/teams/minnesota-twins/","/mlb/players/nolan-ryan/","/mlb/trades/detroit-tigers-purchase-blair-calvo-from-colorado-rockies-2023-col-291/");
-const sports=["/","/nba/",...(mlb?["/mlb/"]:[])];
+const nhl=fs.existsSync(path.join(dist,"nhl","index.html"));
+if(nhl)globalRoutes.push("/nhl/","/nhl/players/","/nhl/search/","/nhl/teams/","/nhl/team-to-team-trade-history/","/nhl/trade-deadline/","/nhl/trade-deadline/1980/","/nhl/teams/minnesota-wild/","/nhl/trades/anaheim-ducks-dylan-roobroeck-new-york-rangers-2026-933f646e/");
+const sports=["/","/nba/",...(mlb?["/mlb/"]:[]),...(nhl?["/nhl/"]:[])];
 for(const route of globalRoutes){
  const html=load(route);
  const head=element(html,"header","tv-site-header");
@@ -21,8 +23,9 @@ for(const route of globalRoutes){
  assert(head,route+" missing global header");
  assert(foot,route+" missing global footer");
  for(const url of [...sports,"/master-search/"])assert(hasHref(head,url),route+" header missing "+url);
- for(const url of [...sports,"/master-search/","/about/","/contact/","/corrections/","/faq/","/advertising/","/terms/","/privacy-policy/",route.startsWith("/mlb/")?"/mlb/methodology/":"/methodology/"])assert(hasHref(foot,url),route+" footer missing "+url);
+ for(const url of [...sports,"/master-search/","/about/","/contact/","/corrections/","/faq/","/advertising/","/terms/","/privacy-policy/",route.startsWith("/mlb/")?"/mlb/methodology/":route.startsWith("/nhl/")?"/nhl/methodology/":"/methodology/"])assert(hasHref(foot,url),route+" footer missing "+url);
  if(!mlb){assert(!hasHref(head,"/mlb/"),route+" exposes disabled MLB link");assert(!hasHref(foot,"/mlb/"),route+" exposes disabled MLB footer link");}
+ if(!nhl){assert(!hasHref(head,"/nhl/"),route+" exposes disabled NHL link");assert(!hasHref(foot,"/nhl/"),route+" exposes disabled NHL footer link");}
 }
 const home=load("/");
 assert(/<title>NFL Trade History, Grades &amp; Verdicts \| TradeVerdicts<\/title>/.test(home)||/<title>NFL Trade History, Grades & Verdicts \| TradeVerdicts<\/title>/.test(home),"Established root NFL title changed");
@@ -30,7 +33,8 @@ assert(/<h1[^>]*>THE NFL TRADE DATABASE<\/h1>/.test(home),"Established NFL H1 ch
 const cards=element(home,"section","tv-league-explorer");
 assert(cards && hasHref(cards,"/#nfl-trade-database") && hasHref(cards,"/nba/") && hasHref(cards,"/master-search/"),"Root sport cards incomplete");
 assert(!mlb||hasHref(cards,"/mlb/"),"Root MLB card missing");
-for(const [league,homeRoute,dirRoute,directoryPattern] of [["NFL","/","/players/",/Browse and search all\s+([\d,]+)\s+players/i],...(publicNba?[["NBA","/nba/","/nba/players/",/Browse\s+([\d,]+)\s+NBA players/i]]:[]),...(mlb?[["MLB","/mlb/","/mlb/players/",/Explore\s+([\d,]+)\s+players/i]]:[])]){
+assert(!nhl||hasHref(cards,"/nhl/"),"Root NHL card missing");
+for(const [league,homeRoute,dirRoute,directoryPattern] of [["NFL","/","/players/",/Browse and search all\s+([\d,]+)\s+players/i],...(publicNba?[["NBA","/nba/","/nba/players/",/Browse\s+([\d,]+)\s+NBA players/i]]:[]),...(mlb?[["MLB","/mlb/","/mlb/players/",/Explore\s+([\d,]+)\s+players/i]]:[]),...(nhl?[["NHL","/nhl/","/nhl/players/",/Browse and search all\s+([\d,]+)\s+players/i]]:[])]){
  const homeCount=load(homeRoute).match(/<strong[^>]*>([\d,]+)<\/strong>\s*<small[^>]*>Players tracked<\/small>/i)?.[1];
  const dirCount=load(dirRoute).match(directoryPattern)?.[1];
  assert(homeCount && dirCount,league+" player count missing");

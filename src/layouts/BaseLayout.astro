@@ -3,6 +3,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { ADS_SERVING_ENABLED } from "../config/ads.js";
 import { getMlbRoutePolicy, isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import { getNhlRoutePolicy, isNhlPublicFacing } from "../lib/nhl/launch-controls.mjs";
 
 const {
   title = "TradeVerdicts",
@@ -13,9 +14,10 @@ const {
   navigationContext = "nfl",
 } = Astro.props;
 const mlbPolicy = navigationContext === "mlb" ? getMlbRoutePolicy(Astro.url.pathname) : null;
-const indexEligible = mlbPolicy?.indexEligible ?? requestedIndexEligible;
-const adEligible = mlbPolicy?.adEligible ?? requestedAdEligible;
-const robots = mlbPolicy?.robots ?? requestedRobots;
+const nhlPolicy = navigationContext === "nhl" ? getNhlRoutePolicy(Astro.url.pathname) : null;
+const indexEligible = (nhlPolicy || mlbPolicy)?.indexEligible ?? requestedIndexEligible;
+const adEligible = (nhlPolicy || mlbPolicy)?.adEligible ?? requestedAdEligible;
+const robots = (nhlPolicy || mlbPolicy)?.robots ?? requestedRobots;
 
 if (adEligible && !indexEligible) {
   throw new Error(
@@ -39,15 +41,16 @@ const normalizedNavigationContext = String(navigationContext || "nfl")
   .trim()
   .toLowerCase();
 
-if (!["nfl", "nba", "mlb"].includes(normalizedNavigationContext)) {
+if (!["nfl", "nba", "mlb", "nhl"].includes(normalizedNavigationContext)) {
   throw new Error(
     `Unsupported navigation context for ${Astro.url.pathname}: ${navigationContext}`
   );
 }
 
 const isMlbNavigation = normalizedNavigationContext === "mlb";
+const isNhlNavigation = normalizedNavigationContext === "nhl";
 
-const homepageSocialDescription = isMlbPublicFacing()
+const homepageSocialDescription = isNhlPublicFacing() ? "Explore NFL, NBA, MLB and NHL trade history, team grades and player outcomes." : isMlbPublicFacing()
   ? "Explore NFL trade history, team grades and player outcomes, plus NBA and MLB trade databases."
   : "Explore NFL trade history, team grades and player outcomes, plus the NBA trade database.";
 
@@ -94,7 +97,7 @@ if (
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap"
     />
-      {(!isMlbNavigation || mlbPolicy?.publicFacing) && (<>
+      {(!isMlbNavigation || mlbPolicy?.publicFacing) && (!isNhlNavigation || nhlPolicy?.publicFacing) && (<>
 <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-67RG80E0VS"></script>
     <script is:inline>
@@ -156,7 +159,7 @@ if (
 
     {adsAllowed && <slot name="ads-body" />}
     <slot />
-    <SiteFooter league={normalizedNavigationContext} showLogoSources={(indexEligible && !isMlbNavigation) || (isMlbNavigation && mlbPolicy?.publicFacing)} />
+    <SiteFooter league={normalizedNavigationContext} showLogoSources={(indexEligible && !isMlbNavigation) || (isMlbNavigation && mlbPolicy?.publicFacing) || isNhlNavigation} />
   </body>
 </html>
 
@@ -186,6 +189,14 @@ if (
   body[data-league="mlb"] .sitewide-footer {background:#070e0a;border-top-color:#283b2e;}
   body[data-league="mlb"] ::selection {background:#284c34;color:#f3fff6;}
 
+  body[data-league="nhl"] {
+    color-scheme: dark; --bg:#100b0e; --panel:#1a1117; --panel-2:#110d12;
+    --border:#46303a; --text:#f3edf0; --muted:#c5b1b8; --accent:#e2a3b2;
+    --gold:#dba2ae; --good:#8bd1a1; --bad:#ff8394;
+    background:radial-gradient(circle at 50% -7rem,rgba(100,34,52,.20),transparent 42rem),linear-gradient(180deg,#1b1015 0%,#100b0e 62%,#0d090b 100%);
+    overflow-x:clip;
+  }
+  body[data-league="nhl"] ::selection {background:#6c3444;color:#fff;}
   :root {
     --bg: #0b0f14;
     --panel: #141a22;

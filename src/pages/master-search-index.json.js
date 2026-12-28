@@ -12,6 +12,8 @@ import {buildNbaTeamDirectory} from "../lib/nba/team-directory.mjs";
 import {buildPrivateQueryIndex} from "../lib/nba/build-private-query-index.mjs";
 import {isNbaPublicFacing} from "../lib/nba/launch-controls.mjs";
 import {isMlbPublicFacing} from "../lib/mlb/launch-controls.mjs";
+import {isNhlVisible} from "../lib/nhl/launch-controls.mjs";
+import {searchRows as nhlSearchRows} from "../lib/nhl/model.mjs";
 import {playerCatalog,teamsByKey,teamCatalog} from "../lib/mlb/archive-data.mjs";
 import {playerDisplayName,teamArchiveDisplayName} from "../lib/mlb/identity-display.mjs";
 export const prerender=true;
@@ -41,5 +43,6 @@ export function GET(){
     ...[...teamsByKey].map(([s,rows])=>record("mlb","team",teamArchiveDisplayName(s),s,rows.length,[...textAliases(teamCatalog[s]?.sourceKeys),teamCatalog[s]?.label]))
    ];
  }
+ if(isNhlVisible())groups.nhl=nhlSearchRows().filter(r=>r.type==="team"||r.type==="player");
  return new Response(JSON.stringify(groups),{headers:{"Content-Type":"application/json; charset=utf-8","X-Robots-Tag":"noindex"}});
 }
