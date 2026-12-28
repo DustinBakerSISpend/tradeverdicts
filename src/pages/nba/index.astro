@@ -3,6 +3,8 @@ import { isMlbPublicFacing } from "../../lib/mlb/launch-controls.mjs";
 import { isActiveNbaTrade } from "../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EditorialFeature from "../../components/EditorialFeature.astro";
+import nbaArticle from "../../data/editorial/biggest-nba-trades-since-2000.json";
 import { createNbaPlayerDirectoryRows } from "../../lib/nba/player-directory.mjs";
 import TeamLogo from "../../components/TeamLogo.astro";
 import TeamLogoStrip from "../../components/TeamLogoStrip.astro";
@@ -203,6 +205,8 @@ const launchPolicy = getNbaRoutePolicy({
           <em>Browse teams <b aria-hidden="true">→</b></em>
         </a>
       </section>
+
+      <EditorialFeature article={nbaArticle} />
 
       <section class="content-grid">
         <div class="main-col">

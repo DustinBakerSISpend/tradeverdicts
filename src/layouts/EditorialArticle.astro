@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import { getNbaRoutePolicy } from "../lib/nba/launch-controls.mjs";
 const { article } = Astro.props;
+const league = article.league || "nfl";
+const leagueLabel = league.toUpperCase();
+const leagueHome = league === "nba" ? "/nba/" : "/";
+const policy = league === "nba" ? getNbaRoutePolicy({path:article.path, routeType:"editorial"}) : null;
+const isIndexEligible = policy ? policy.indexEligible : true;
 const pathFor = (name) => `/articles/${article.slug}/${name}.jpg`;
 const canonical = new URL(article.path, Astro.site).href;
 const heroUrl = new URL(pathFor(article.hero.name), Astro.site).href;
@@ -21,7 +27,7 @@ const schema = {
 };
 const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
 ---
-<BaseLayout title={article.seoTitle} description={article.description} robots="index,follow,max-image-preview:large" indexEligible={true} adEligible={false} navigationContext="nfl">
+<BaseLayout title={article.seoTitle} description={article.description} robots={isIndexEligible ? "index,follow,max-image-preview:large" : (policy?.robots || "noindex,follow")} indexEligible={isIndexEligible} adEligible={false} navigationContext={league}>
   <Fragment slot="head">
     <meta property="og:type" content="article" />
     <meta property="og:title" content={article.title} />
@@ -42,18 +48,18 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
     <meta name="twitter:image:alt" content={article.hero.alt} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   </Fragment>
-  <main class="editorial-shell">
-    <nav class="breadcrumbs" aria-label="Article breadcrumb"><a href="/">NFL Home</a><span aria-hidden="true">›</span><span>Trade Rankings</span></nav>
+  <main class:list={["editorial-shell", league === "nba" && "nba-editorial"]}>
+    <nav class="breadcrumbs" aria-label="Article breadcrumb"><a href={leagueHome}>{leagueLabel} Home</a><span aria-hidden="true">›</span><span>Trade Rankings</span></nav>
     <article class="editorial-article">
       <header class="article-head">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> NFL ANALYSIS <span class="divider">/</span> TRADE RANKINGS</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> {leagueLabel} ANALYSIS <span class="divider">/</span> TRADE RANKINGS</p>
         <h1>{article.title}</h1>
         <p class="dek">{article.dek}</p>
         <div class="byline">By <span>{article.author}</span><span aria-hidden="true" class="byline-dot">•</span><time datetime={article.date}>{dateLabel}</time></div>
       </header>
       <figure class="hero-photo">
         <img src={pathFor(article.hero.name)} alt={article.hero.alt} width="1200" height="630" fetchpriority="high" loading="eager" decoding="async" />
-        <figcaption>{article.hero.caption}</figcaption>
+        <figcaption style="text-align:center">{article.hero.caption}</figcaption>
       </figure>
       <div class="article-body">
         {article.intro.map(p=><p>{p}</p>)}
@@ -62,11 +68,11 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
         {article.entries.map(({rank,heading,segments,photo})=>(
           <section class="ranking-entry" aria-labelledby={`trade-${rank}`}>
             <h3 id={`trade-${rank}`}>{rank}. {heading}</h3>
-            {photo && <figure class="inline-photo"><img src={pathFor(photo.name)} alt={photo.alt} width="1200" height="630" loading="lazy" decoding="async" /><figcaption>{photo.caption}</figcaption></figure>}
+            {photo && <figure class="inline-photo"><img src={pathFor(photo.name)} alt={photo.alt} width="1200" height="630" loading="lazy" decoding="async" /><figcaption style="text-align:center">{photo.caption}</figcaption></figure>}
             <p>{segments.map(s=>s.href?<a href={s.href}>{s.text}</a>:s.text)}</p>
           </section>
         ))}
-        <p class="back"><a href="/">Explore the NFL trade database →</a></p>
+        <p class="back"><a href={leagueHome}>Explore the {leagueLabel} trade database →</a></p>
       </div>
     </article>
   </main>
@@ -92,5 +98,12 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
   .ranking-entry{border-top:1px solid #283242;padding:24px 0 23px}
   h3{font-size:clamp(1.38rem,2.6vw,1.82rem);font-weight:700;line-height:1.25;margin-bottom:11px;scroll-margin-top:20px}
   .inline-photo{margin:16px 0 15px}.ranking-entry p{margin:0;color:#e3eaf4}
+  .nba-editorial{--accent:#d7aa3e;--border:#493d27}
+  .nba-editorial .editorial-article{background:radial-gradient(ellipse at 80% -10%,rgba(215,170,62,.13),transparent 42%),linear-gradient(140deg,#1e1a15 0%,#10161f 65%)}
+  .nba-editorial .eyebrow-dot{box-shadow:0 0 15px #d7aa3e}
+  .nba-editorial .article-body a{color:#f0cd72}
+  .nba-editorial .article-body a:hover,.nba-editorial .article-body a:focus-visible{color:#fff0b9}
+  .nba-editorial .jump-links a{background:#27231a;border-color:#55462b}
+  .nba-editorial .ranking-entry{border-color:#3b3428}
   @media(max-width:600px){.editorial-shell{padding:17px 10px 32px}.article-head{padding:26px 19px 19px}.hero-photo{margin:0 12px}.article-body{padding:23px 18px 28px;font-size:1.06rem}.ranking-entry{padding:20px 0}.byline{font-size:.89rem}figcaption{font-size:.83rem}}
 </style>

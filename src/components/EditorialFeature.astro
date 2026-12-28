@@ -1,11 +1,13 @@
 ---
-import article from "../data/editorial/biggest-nfl-trades-since-2015.json";
+import nflArticle from "../data/editorial/biggest-nfl-trades-since-2015.json";
+const { article = nflArticle } = Astro.props;
+const league = (article.league || "nfl").toUpperCase();
 ---
-<section class="editorial-feature" aria-label="Featured NFL analysis">
+<section class:list={["editorial-feature",league === "NBA" && "nba-feature"]} aria-label={"Featured " + league + " analysis"}>
   <a href={article.path} class="editorial-feature-link">
     <img src={`/articles/${article.slug}/${article.hero.name}.jpg`} alt={article.hero.alt} width="1200" height="630" loading="lazy" decoding="async" />
     <div class="editorial-feature-copy">
-      <p class="label">FEATURED NFL ANALYSIS <span>•</span> TRADE RANKINGS</p>
+      <p class="label">FEATURED {league} ANALYSIS <span>•</span> TRADE RANKINGS</p>
       <h2>{article.title}</h2>
       <p>{article.teaser}</p>
       <span class="read-link">Read the rankings <span aria-hidden="true">→</span></span>
@@ -21,5 +23,7 @@ import article from "../data/editorial/biggest-nfl-trades-since-2015.json";
   .editorial-feature-copy h2{font-size:clamp(1.45rem,2.9vw,2.1rem);line-height:1.09;margin:6px 0 8px;font-weight:800}
   .editorial-feature-copy p:not(.label){color:var(--muted);font-size:1rem;line-height:1.4}
   .read-link{display:block;margin-top:12px;font-size:.97rem;color:#9bcfff;font-weight:700}
+  .nba-feature{border-color:#604c27;background:radial-gradient(ellipse at 80% 0%,rgba(215,170,62,.12),transparent 65%),#171713}
+  .nba-feature .read-link,.nba-feature .editorial-feature-link:hover h2,.nba-feature .editorial-feature-link:focus-visible h2{color:#f0cd72}
   @media(max-width:640px){.editorial-feature-link{grid-template-columns:1fr}.editorial-feature img{min-height:0;height:auto;aspect-ratio:1200/630}.editorial-feature-copy{padding:18px}.editorial-feature{margin-bottom:18px}}
 </style>
