@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import TeamLogo from "../../components/TeamLogo.astro";
-import { resolveTeamLogo } from "../../utils/teamLogos.mjs";
+import TeamDirectory from "../../components/TeamDirectory.astro";
 import trades from "../../data/nfl/trades.json";
 import { getTeamStats } from "../../utils/teamStats.js";
 import { getPublicTrades } from "../../utils/publicRecords.js";
@@ -11,8 +10,6 @@ import {
 } from "../../utils/teamRegistry.js";
 
 
-const logoYear = new Date().getUTCFullYear();
-const hasCurrentLogo = (teamSlug) => Boolean(resolveTeamLogo({ league: "nfl", teamSlug, season: logoYear }));
 const publicTrades = getPublicTrades(trades);
 function teamStats(slug) {
   const teamTrades = getTeamArchiveTrades(
@@ -33,175 +30,10 @@ function teamStats(slug) {
 const teamCards = CURRENT_NFL_TEAMS.map(({ name, slug }) => ({
   name,
   slug,
+  path: "/teams/"+slug+"/",
   ...teamStats(slug),
 }));
 ---
-
-<BaseLayout
-  title="NFL Teams | TradeVerdicts"
-  description="Browse NFL franchise trade histories, including dates, assets, grades and verdicts."
->
-  <main>
-    <section class="teams-hero">
-      <div class="eyebrow">NFL Trade Database</div>
-      <h1>Browse NFL Teams</h1>
-      <p>
-        Every current NFL franchise in one clean directory, with counts based on the complete public TradeVerdicts NFL trade archive.
-      </p>
-    </section>
-
-    <section class="teams-grid">
-      {teamCards.map((team) => (
-        <a class="team-card" href={`/teams/${team.slug}/`}>
-          <div class="team-card-top">
-            <h2>{hasCurrentLogo(team.slug) && <TeamLogo league="nfl" teamSlug={team.slug} season={logoYear} />}{team.name}</h2>
-            <span>{team.yearRange}</span>
-          </div>
-
-          <div class="team-stats">
-            <div>
-              <strong>{team.total}</strong>
-              <span>Trades</span>
-            </div>
-            <div>
-              <strong>{team.wins}</strong>
-              <span>Wins</span>
-            </div>
-            <div>
-              <strong>{team.losses}</strong>
-              <span>Losses</span>
-            </div>
-            <div>
-              <strong>{team.even}</strong>
-              <span>Even</span>
-            </div>
-          </div>
-          {team.unknown>0&&<p class="unrated-note">{team.unknown} without comparable grades (included in total).</p>}
-          <p>View team trades -></p>
-        </a>
-      ))}
-    </section>
-  </main>
+<BaseLayout title="NFL Teams | TradeVerdicts" description="Browse NFL franchise trade histories, including dates, assets, grades and verdicts.">
+ <TeamDirectory league="nfl" cards={teamCards} description="All 32 current NFL franchises in one directory. Confirmed franchise histories include historical names and moves." actions={[{label:"Team-to-team histories",href:"/team-to-team-trade-history/"},{label:"Search",href:"/search/"}]}/>
 </BaseLayout>
-
-<style>
-  main {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 56px 20px 80px;
-  }
-
-  .teams-hero {
-    text-align: center;
-    margin-bottom: 34px;
-  }
-
-  .eyebrow {
-    color: var(--accent);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2.4rem, 6vw, 4.8rem);
-    letter-spacing: -0.06em;
-  }
-
-  .teams-hero p {
-    max-width: 680px;
-    margin: 18px auto 0;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  .teams-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-  }
-
-  .team-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 20px;
-    color: inherit;
-    text-decoration: none;
-    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .team-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    background: rgba(57, 167, 255, 0.06);
-  }
-
-  .team-card-top {
-    min-height: 78px;
-  }
-
-  .team-card h2 {
-    margin: 0 0 8px;
-    font-size: 1.15rem;
-    letter-spacing: -0.02em;
-  }
-
-  .team-card-top span,
-  .team-card p {
-    color: var(--muted);
-  }
-
-  .team-card p {
-    margin: 16px 0 0;
-    font-size: 0.95rem;
-  }
-
-  .team-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-
-  .team-stats div {
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.035);
-    padding: 10px 8px;
-    text-align: center;
-  }
-
-  .team-stats strong {
-    display: block;
-    font-size: 1.05rem;
-  }
-
-  .team-stats span {
-    display: block;
-    color: var(--muted);
-    font-size: 0.72rem;
-    margin-top: 3px;
-  }
-
-  @media (max-width: 1000px) {
-    .teams-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 620px) {
-    main {
-      padding-top: 34px;
-    }
-
-    .teams-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .team-stats {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-</style>

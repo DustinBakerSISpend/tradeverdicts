@@ -181,7 +181,7 @@ const eraGroups = eraDefinitions.map((era) => ({
         <strong>{even}</strong>
       </div>
     </section>
-    {unknown > 0 && <p class="archive-note">{unknown} trade{unknown===1?"":"s"} without comparable grades; included in the total above.</p>}
+    {unknown > 0 && <p class="archive-note">N/A or ungraded: {unknown}</p>}
 
     {isCurrentFranchise && pairPartners.length > 0 && (
       <section class="pair-browser" aria-labelledby="pair-browser-title">

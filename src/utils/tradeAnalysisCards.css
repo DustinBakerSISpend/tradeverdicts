@@ -114,3 +114,11 @@ main .tv-analysis-card-panel > p + .tv-analysis-heading { margin-top: 20px; }
 main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card h3,
 main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card h4 { color: #f0cd72; }
 main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card p { color: #dce5ed; }
+
+/* Maintain visible paragraph separation even when older league-scoped
+   editorial styles reset paragraph margins. Keep the original text intact. */
+main .tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card p + p,
+main .tv-analysis-card-panel > p + p,
+main .trade-editorial-sections article > p + p {
+  margin-block-start: 1em;
+}

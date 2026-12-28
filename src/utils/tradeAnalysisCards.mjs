@@ -43,7 +43,7 @@ const abbreviation = /(?:\b(?:Jr|Sr|St|Mt|Mr|Mrs|Ms|Dr|Prof|vs|No|Nos|Inc|Ltd|Co
 export function readableTradeParagraphs(value) {
   return cleanReaderCopy(value).split(/\r?\n\s*\r?\n/u).map(x => x.trim()).filter(Boolean).flatMap(block => {
     const words = countWords(block);
-    if (words < 95 && block.length < 620) return [block];
+    if (words < 75 && block.length < 480) return [block];
     const sentences = [];
     for (const {segment} of sentenceSegmenter.segment(block)) {
       // ICU may treat suffixes, titles, or initials as complete sentences.
@@ -54,7 +54,7 @@ export function readableTradeParagraphs(value) {
       }
     }
     if (sentences.length < 2) return [block];
-    const target = (words >= 170 || block.length >= 1050) && sentences.length >= 3 ? 3 : 2;
+    const target = (words >= 135 || block.length >= 850) && sentences.length >= 3 ? 3 : 2;
     const cumulative = [0];
     for (const s of sentences) cumulative.push(cumulative.at(-1) + countWords(s));
     const ideal = cumulative.at(-1) / target;

@@ -4,6 +4,8 @@ import "./nhl.css";
 import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
 import NhlTradeCard from "./NhlTradeCard.astro";
 import NhlHome from "./NhlHome.astro";
+import TeamDirectory from "../../components/TeamDirectory.astro";
+import {nhlTeamCard} from "./team-directory.mjs";
 import NhlPlayerDirectory from "./NhlPlayerDirectory.astro";
 import NhlTradeDetail from "./NhlTradeDetail.astro";
 import NhlBreadcrumbs from "./NhlBreadcrumbs.astro";
@@ -48,7 +50,7 @@ const schema=trade?{"@context":"https://schema.org","@type":"Article",headline:s
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>
   {kind!=="home"&&<script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)}/>}
  </Fragment>
- {kind==="trade"?<NhlTradeDetail {trade} {related} {pairLinks} {crumbItems} {seoTitle}/>:kind==="home"?<NhlHome/>:<main class="nhl-shell">
+ {kind==="trade"?<NhlTradeDetail {trade} {related} {pairLinks} {crumbItems} {seoTitle}/>:kind==="home"?<NhlHome/>:kind==="teams"?<TeamDirectory league="nhl" cards={current.map(nhlTeamCard).sort((a,b)=>a.name.localeCompare(b.name))} historical={historical.map(nhlTeamCard).sort((a,b)=>a.name.localeCompare(b.name))} description="All 32 current NHL franchises in one directory. Historical names and confirmed moves share the same history. Other clubs appear in a separate archive." actions={[{label:"Other Hockey Clubs",href:"/nhl/other-clubs/"},{label:"Team-to-team histories",href:"/nhl/team-to-team-trade-history/"},{label:"Search",href:"/nhl/search/"}]}/>:<main class="nhl-shell">
 
   <NhlBreadcrumbs items={crumbItems}/>
   <section class="page-heading panel">
@@ -59,7 +61,6 @@ const schema=trade?{"@context":"https://schema.org","@type":"Article",headline:s
    {team&&<p class="lede">{team.eras.length?"Historical names: "+team.eras.map(e=>e.name).join(", "):team.current?team.division+" Division":team.category==="other-club"?"Other hockey club":"Historical NHL franchise"}</p>}
    {!trade&&<nav class="hero-actions"><a class="button" href="/nhl/search/">Search NHL</a><a class="button" href="/nhl/trades/">All Trades</a><a class="button" href="/nhl/teams/">Teams</a><a class="button" href="/nhl/players/">Players</a></nav>}
   </section>
-  {kind==="teams"&&<><section class="panel"><h2>Current NHL Franchises</h2><div class="team-grid">{current.map(t=><a class="team-tile" href={"/nhl/teams/"+t.slug+"/"}><NhlTeamBadge teamSlug={t.slug}/><div><strong>{t.name}</strong><small>{count(t.slug)} trades &middot; {t.division}</small></div></a>)}</div></section><section class="panel"><h2>Historical NHL Franchises</h2><a class="button" href="/nhl/other-clubs/">Other Hockey Clubs</a><p class="lede">Defunct franchises retain their own histories. Relocated clubs are linked to their actual franchise, not unrelated modern clubs.</p><div class="team-grid">{historical.map(t=><a class="team-tile" href={"/nhl/teams/"+t.slug+"/"}><NhlTeamBadge teamSlug={t.slug}/><div><strong>{t.name}</strong><small>{count(t.slug)} trades</small></div></a>)}</div></section></>}
   {kind==="players"&&<NhlPlayerDirectory playerRows={playerRows} page={page} totalPages={totalPages}/>}
   {kind==="other-clubs"&&<section class="panel"><h2>Other Hockey Clubs</h2>{otherClubs.length?<div class="team-grid">{otherClubs.map(t=><a class="team-tile" href={"/nhl/teams/"+t.slug+"/"}><NhlTeamBadge teamSlug={t.slug}/><div><strong>{t.name}</strong><small>{count(t.slug)} trades</small></div></a>)}</div>:<p class="empty">No other clubs with verified transactions yet.</p>}</section>}
   {["list","team","player","pair"].includes(kind)&&<section class="panel"><div class="section-header"><h2>{total.toLocaleString()} {total===1?"Trade":"Trades"}</h2>{kind==="pair"&&<a href="/nhl/team-to-team-trade-history/">Choose another matchup</a>}</div>{rows.length?<div class="trade-grid">{rows.map(t=><NhlTradeCard trade={t}/>)}</div>:<p class="empty">{empty}</p>}{totalPages>1&&<nav class="pagination" aria-label="Archive pages">{page > 1&&<a class="button" href={pageHref(page-1)}>Previous</a>}<span>Page {page} of {totalPages}</span>{page < totalPages&&<a class="button" href={pageHref(page+1)}>Next</a>}</nav>}</section>}

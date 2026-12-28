@@ -1,0 +1,81 @@
+---
+import TeamLogo from "./TeamLogo.astro";
+import NhlTeamBadge from "./NhlTeamBadge.astro";
+import TeamWinPercentage from "./TeamWinPercentage.astro";
+const {league,cards,description,actions=[],historical=[]}=Astro.props;
+const sport=league.toUpperCase();
+const primary=[["total","Trades"],["wins","Wins"],["losses","Losses"],["even","Even"]];
+const secondary=[["notApplicable","N/A"],["pending","Pending"],["review","Review"]];
+const statsKeys=[...primary,...secondary].map(([key])=>key);
+for(const card of [...cards,...historical]){
+ if(statsKeys.some(k=>!Number.isInteger(card[k])||card[k]<0)||card.total!==statsKeys.slice(1).reduce((sum,k)=>sum+card[k],0))throw new Error("Team directory outcome mismatch: "+card.slug);
+}
+const sections=[{cards,current:true},...(historical.length?[{cards:historical,current:false}]:[])];
+---
+<main class="tv-team-directory" data-sport={league}>
+ <section class="directory-hero">
+  <div class="directory-eyebrow">{sport} Trade Database</div>
+  <h1>Browse {sport} Teams</h1>
+  <p>{description}</p>
+  <p>Trade totals include all documented trades. Win percentage uses graded results, with even trades counting as half a win.</p>
+  <nav class="directory-actions" aria-label="Team archive navigation">
+   {actions.map(a=><a class="directory-button" href={a.href}>{a.label}</a>)}
+  </nav>
+ </section>
+ {sections.map(section=><section class="directory-section">
+  {!section.current&&<><h2 class="section-heading">Historical NHL Franchises</h2><p class="section-note">Defunct franchises retain their own histories.</p></>}
+  <div class="directory-grid" data-nba-team-directory={league==="nba"&&section.current?"true":undefined} data-current-franchise-count={section.current?cards.length:undefined}>
+   {section.cards.map(team=><a class="directory-card" href={team.path} data-current-franchise-card={section.current?true:undefined} data-team-slug={team.slug} data-trades={team.total} data-wins={team.wins} data-losses={team.losses} data-even={team.even} data-unknown={team.unknown} data-lineage-source-slugs={team.sourceSlugs?.join(",")}>
+    <div class="directory-card-top">
+     <h2>{league==="nhl"?<NhlTeamBadge teamSlug={team.slug}/>:<TeamLogo league={league} teamSlug={team.slug} season={new Date().getUTCFullYear()}/>}<span>{team.name}</span></h2>
+     <span class="directory-years">{team.yearRange}</span>
+    </div>
+    <div class="directory-stats">
+     {primary.map(([k,label])=><div data-stat={k}><strong>{team[k].toLocaleString("en-US")}</strong><span>{label}</span></div>)}
+    </div>
+    <TeamWinPercentage stats={team}/>
+    <p class="directory-card-link">View team trades &rarr;</p>
+   </a>)}
+  </div>
+ </section>)}
+</main>
+<style>
+ .tv-team-directory{width:min(1180px,100%);max-width:1180px;margin:0 auto;padding:42px 20px 72px;color:var(--text)}
+ .directory-hero{text-align:center;margin:0 0 34px}
+ .directory-eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.77rem;font-weight:850;color:var(--accent)}
+ .directory-hero h1{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.8rem);letter-spacing:-.055em;line-height:.98;margin:12px 0 18px;color:var(--text)}
+ .directory-hero p{color:var(--muted);line-height:1.65;margin:14px auto;max-width:740px}
+ .directory-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:18px}
+ .directory-button{display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--panel) 78%,var(--accent) 22%);border:1px solid color-mix(in srgb,var(--border) 70%,var(--accent) 30%);border-radius:7px;font-weight:800;line-height:1.25;color:#fff;padding:10px 14px;text-decoration:none}
+ .directory-button:hover,.directory-button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+ .directory-section+.directory-section{margin-top:32px}
+ .section-heading{margin:0 0 10px;font-family:"Barlow Condensed",sans-serif}
+ .section-note{color:var(--muted);margin:0 0 16px}
+ .directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ .directory-card{display:block;min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s,background .15s}
+ .directory-card:hover,.directory-card:focus-visible{transform:translateY(-2px);border-color:var(--accent);background:color-mix(in srgb,var(--panel) 92%,var(--accent) 8%);outline:none}
+ .directory-card:hover h2{text-decoration:underline}
+ .directory-card-top{min-height:65px;display:grid;align-content:start;gap:4px}
+ .directory-card-top h2{font:700 1.3rem/1.1 "Barlow Condensed",sans-serif;display:flex;align-items:center;margin:0 0 10px;color:#fff}
+ .directory-card-top h2 span{min-width:0;overflow-wrap:anywhere}
+ .directory-card-top :global(.nhl-team-badge){width:29px;height:25px;margin-inline-end:.35rem;flex-shrink:0}
+ .directory-years{font-size:.85rem;color:var(--muted)}
+ .directory-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .directory-stats>div{background:rgba(255,255,255,.035);border-radius:10px;padding:10px 3px;text-align:center}
+ .directory-stats strong{font:700 1.28rem/1.1 "Barlow Condensed",sans-serif;display:block;color:var(--text)}
+ .directory-stats span{font-size:.72rem;color:var(--muted);display:block}
+ .directory-stats [data-stat="wins"] strong{color:#88d1a4}.directory-stats [data-stat="losses"] strong{color:#ff8a8a}
+ .directory-secondary{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);margin-top:8px;padding-top:6px}
+ .directory-secondary>div{background:transparent;padding:5px 3px}
+ .directory-secondary strong{font-size:1rem}
+ .directory-card-link{margin:15px 0 0;color:var(--muted);font-size:.91rem;font-weight:700;line-height:1.58}
+ @media(max-width:1020px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(max-width:760px){.tv-team-directory{padding-top:26px}}
+ @media(max-width:620px){.tv-team-directory{padding-inline:12px}.directory-grid{grid-template-columns:1fr}.directory-card{padding:15px}}
+ @media(prefers-reduced-motion:reduce){.directory-card{transition:none}.directory-card:hover{transform:none}}
+</style>
+<style is:global>
+ body[data-league="nba"]:has(.tv-team-directory[data-sport="nba"]){
+  --accent:#d7aa3e;--panel:#151d26;--panel-2:#0d141c;--border:#344557;--muted:#a9c9e8;
+ }
+</style>

@@ -1,3 +1,4 @@
+import { blankUncompared, uncomparedCategory } from "./teamOutcomeStatus.mjs";
 import { isPublicTrade } from "./publicRecords.js";
 import {
   getTeamArchiveTrades,
@@ -63,6 +64,7 @@ export function getTeamStats(trades, teamSlug) {
   let losses = 0;
   let even = 0;
   let unknown = 0;
+  const ungraded = blankUncompared();
 
   for (const trade of teamTrades) {
     const outcome = getTeamTradeOutcome(trade, teamSlug);
@@ -70,7 +72,7 @@ export function getTeamStats(trades, teamSlug) {
     if (outcome === "win") wins += 1;
     else if (outcome === "loss") losses += 1;
     else if (outcome === "even") even += 1;
-    else unknown += 1;
+    else { unknown += 1; ungraded[uncomparedCategory(trade)] += 1; }
   }
 
   return {
@@ -78,6 +80,7 @@ export function getTeamStats(trades, teamSlug) {
     wins,
     losses,
     even,
-    unknown
+    unknown,
+    ...ungraded
   };
 }

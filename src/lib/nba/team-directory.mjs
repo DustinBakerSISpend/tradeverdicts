@@ -1,3 +1,4 @@
+import { blankUncompared, uncomparedCategory } from "../../utils/teamOutcomeStatus.mjs";
 import { isActiveNbaTrade } from "./archive-suppression.mjs";
 const GRADE_POINTS = Object.freeze({
   "A+": 12,
@@ -830,6 +831,7 @@ function buildArchiveResult({
   let losses = 0;
   let even = 0;
   let unknown = 0;
+  const ungraded = blankUncompared();
   const membershipRows = [];
 
   for (const trade of archiveTrades) {
@@ -860,7 +862,7 @@ function buildArchiveResult({
     if (result.outcome === "win") wins += 1;
     else if (result.outcome === "loss") losses += 1;
     else if (result.outcome === "even") even += 1;
-    else unknown += 1;
+    else { unknown += 1; ungraded[uncomparedCategory(trade)] += 1; }
 
     membershipRows.push({
       currentSlug: currentTeam.slug,
@@ -894,6 +896,7 @@ function buildArchiveResult({
       losses,
       even,
       unknown,
+      ...ungraded,
       firstYear: years.length > 0 ? Math.min(...years) : null,
       lastYear: years.length > 0 ? Math.max(...years) : null,
       yearRange:
