@@ -1572,7 +1572,7 @@ const getVisibleGrades=item=>item.gradeEntries;
   }
 </style>
 <style>
-  /* User-approved warm hierarchy pass: soft gold only on the marked high-value text. */
+  /* White headings and player names for contrast; retain league accents elsewhere. */
   .home-shell {
     --warm-gold: #deb5c0;
     --warm-gold-bright: #efd0d9;
@@ -1586,16 +1586,16 @@ const getVisibleGrades=item=>item.gradeEntries;
   .recent-player-links a,
   .method-strip h2,
   .side-col .side-section:last-of-type > h2 {
-    color: color-mix(in srgb, var(--warm-gold) 72%, #f8fafc 28%);
+    color: #ffffff;
     text-shadow: 0 0 14px var(--warm-gold-glow);
   }
 
   /* NHL recent cards carry key-player names as text nodes; NFL names are links. */
   .recent-players {
-    color: color-mix(in srgb, var(--warm-gold) 72%, #f8fafc 28%);
+    color: #ffffff;
   }
 
-  /* Keep the KEY NAMES label in the existing sport accent so the gold stays selective. */
+  /* Keep the KEY NAMES label in the existing sport accent. */
   .recent-players > span {
     color: var(--accent);
     text-shadow: none;
@@ -1606,7 +1606,7 @@ const getVisibleGrades=item=>item.gradeEntries;
   .recent-card:hover h3,
   .recent-card:hover h3 a,
   .recent-player-links a:hover {
-    color: var(--warm-gold-bright);
+    color: #ffffff;
     text-shadow: 0 0 17px rgba(174, 120, 137, 0.16);
   }
 
