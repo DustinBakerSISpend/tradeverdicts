@@ -425,7 +425,7 @@ function playerNote(player, count) {
 }
 
 const FEATURED_TRADE_SLUG =
-  "aaron-gordon-rui-hachimura-nuggets-clippers-trade-2026-12-16";
+  "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29";
 
 function chooseFeaturedTrade(items) {
   const selected = items.find(
@@ -438,10 +438,10 @@ function chooseFeaturedTrade(items) {
     );
   }
 
-  selected.title = "Aaron Gordon for Rui Hachimura: Nuggets-Clippers Trade Grades";
+  selected.title = "Anthony Davis for Draymond Green: Warriors-Wizards Trade Grades";
   selected.featuredEyebrow = "Latest \u00b7 2026";
-  selected.featuredContext = "Denver added three rotation players and moved below the NBA's second spending apron. The Clippers landed the deal's best long-term asset.";
-  selected.featuredVerdictLabel = "Slight Clippers Edge";
+  selected.featuredContext = "ESPN reports a blockbuster agreement sending Davis to Golden State for Green, Porzingis, Moody and an unprotected 2032 first.";
+  selected.featuredVerdictLabel = "Even";
   selected.sourceRecognized = true;
 
   return selected;
@@ -600,6 +600,7 @@ export function buildNbaAngleCollections({ trades, teams }) {
   }
 
   const items = trades.filter(isActiveNbaTrade)
+    .filter((trade) => trade?.auditMetadata?.transactionStatus !== "reported-agreement")
     .filter((trade) =>
       clean(trade?.slug) &&
       clean(trade?.tradeDate || trade?.date) &&

@@ -388,6 +388,15 @@
         "assetType": "player",
         "tradeDate": "2019-07-06",
         "displayText": "Anthony Davis"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "assetId": "reported-20261229-01",
+        "assetType": "player",
+        "tradeDate": "2026-12-29",
+        "displayText": "Anthony Davis"
       }
     ],
     "aliasDecision": null,
@@ -413,12 +422,14 @@
     "tradeIds": [
       "nba-trade-20260205-812b70a13d42",
       "nba-trade-dal-2025-0149",
-      "nba-trade-lal-2019-0186"
+      "nba-trade-lal-2019-0186",
+      "nba-trade-20261229-davis-green-was-gsw"
     ],
     "tradeSlugs": [
       "anthony-davis-hornets-mavericks-2026-02-05",
       "dallas-mavericks-trade-2025-02-02-0149",
-      "anthony-davis-lakers-pelicans-wizards-trade-2019-07-06"
+      "anthony-davis-lakers-pelicans-wizards-trade-2019-07-06",
+      "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29"
     ],
     "relationshipReferences": [
       {
@@ -466,6 +477,19 @@
         "sourceTradeId": "LAL-2019-0186",
         "sourceTeam": "los-angeles-lakers",
         "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN:1:nba-player-anthony-davis-d1991c3f6d",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct_player",
+        "tradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "tradeSlug": "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29",
+        "assetId": "reported-20261229-01",
+        "sourceAssetId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN-01",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "sourceTeam": "golden-state-warriors",
         "privateOnly": true
       }
     ]
@@ -7324,6 +7348,15 @@
         "assetType": "player",
         "tradeDate": "2019-01-31",
         "displayText": "Kristaps Porzingis"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "assetId": "reported-20261229-03",
+        "assetType": "player",
+        "tradeDate": "2026-12-29",
+        "displayText": "Kristaps Porzingis"
       }
     ],
     "aliasDecision": null,
@@ -7364,11 +7397,13 @@
     "pendingSourceReferences": [],
     "tradeIds": [
       "nba-trade-20220210-26abf4fcce32",
-      "nba-trade-dal-2019-0126"
+      "nba-trade-dal-2019-0126",
+      "nba-trade-20261229-davis-green-was-gsw"
     ],
     "tradeSlugs": [
       "dallas-mavericks-trade-2019-01-31-0126",
-      "kristaps-porzingis-mavericks-2022-02-10"
+      "kristaps-porzingis-mavericks-2022-02-10",
+      "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29"
     ],
     "relationshipReferences": [
       {
@@ -7417,6 +7452,19 @@
         "packageId": "new-york-knicks-phase-22h-r3-NYKNBA-2019-0181",
         "sourceTeam": "new-york-knicks",
         "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN:3:nba-player-kristaps-porzingis-1a8bc9f95e",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct_player",
+        "tradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "tradeSlug": "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29",
+        "assetId": "reported-20261229-03",
+        "sourceAssetId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN-03",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "sourceTeam": "washington-wizards",
         "privateOnly": true
       }
     ]
@@ -285897,13 +285945,16 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "draft_outcome"
+      "draft_outcome",
+      "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-gsw-2011-0174"
+      "nba-trade-gsw-2011-0174",
+      "nba-trade-20261229-davis-green-was-gsw"
     ],
     "tradeSlugs": [
-      "golden-state-warriors-trade-2011-02-23-0174"
+      "golden-state-warriors-trade-2011-02-23-0174",
+      "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29"
     ],
     "relationshipReferences": [
       {
@@ -285921,6 +285972,19 @@
         "sourceTeam": "golden-state-warriors",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN:2:nba-player-draymond-green",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct_player",
+        "tradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "tradeSlug": "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29",
+        "assetId": "reported-20261229-02",
+        "sourceAssetId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN-02",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "sourceTeam": "washington-wizards",
+        "privateOnly": true
       }
     ],
     "sourceReferences": [
@@ -285932,6 +285996,15 @@
         "assetType": "draft_pick",
         "tradeDate": "2011-02-23",
         "displayText": "2012 second round pick (#35-Draymond Green)"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "assetId": "reported-20261229-02",
+        "assetType": "player",
+        "tradeDate": "2026-12-29",
+        "displayText": "Draymond Green"
       }
     ],
     "publishStatus": "private",
@@ -374108,5 +374181,58 @@
     "publicationReady": false,
     "createdAt": "2026-12-28T21:20:00Z",
     "updatedAt": "2026-12-28T21:20:00Z"
+  },
+  {
+    "id": "nba-player-moses-moody",
+    "playerId": "nba-player-moses-moody",
+    "slug": "moses-moody",
+    "name": "Moses Moody",
+    "displayName": "Moses Moody",
+    "fullName": "Moses Moody",
+    "playerName": "Moses Moody",
+    "normalizedName": "moses moody",
+    "league": "nba",
+    "aliases": [],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "tradeIds": [
+      "nba-trade-20261229-davis-green-was-gsw"
+    ],
+    "tradeSlugs": [
+      "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN:4:nba-player-moses-moody",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct_player",
+        "tradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "tradeSlug": "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29",
+        "assetId": "reported-20261229-04",
+        "sourceAssetId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN-04",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "sourceTeam": "washington-wizards",
+        "privateOnly": true
+      }
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20261229-davis-green-was-gsw",
+        "sourceTradeId": "REPORTED-NBA-2026-12-29-WAS-GSW-DAVIS-GREEN",
+        "assetId": "reported-20261229-04",
+        "assetType": "player",
+        "tradeDate": "2026-12-29",
+        "displayText": "Moses Moody"
+      }
+    ],
+    "publishStatus": "private",
+    "reviewStatus": "reported-agreement",
+    "privateOnly": true,
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false
   }
 ]

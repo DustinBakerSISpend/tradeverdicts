@@ -679,6 +679,7 @@ function resolveTradeOutcome({
   sourceSlugSet,
   context,
 }) {
+  if (trade?.auditMetadata?.transactionStatus === "reported-agreement") return { outcome: "unknown", method: "reported-agreement", explicit: false, sourceOwnerInference: { ownerSlug: null } };
   const tradeTeams = Array.isArray(trade?.teams)
     ? trade.teams.map(clean).filter(Boolean)
     : [];
