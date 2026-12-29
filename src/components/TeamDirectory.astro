@@ -13,6 +13,7 @@ for(const card of [...cards,...historical]){
 const sections=[{cards,current:true},...(historical.length?[{cards:historical,current:false}]:[])];
 ---
 <main class="tv-team-directory" data-sport={league}>
+ <slot name="breadcrumb"/>
  <section class="directory-hero">
   <div class="directory-eyebrow">{sport} Trade Database</div>
   <h1>Browse {sport} Teams</h1>
