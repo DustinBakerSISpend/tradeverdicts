@@ -57,7 +57,7 @@ const getCandidatePolicy = (pathname) => {
     return (
       ledger.tradeRoutes?.[
         decodeURIComponent(tradeMatch[1])
-      ] ?? archiveTradePolicy
+      ] ?? ledger.reportedTradeRoutes?.[decodeURIComponent(tradeMatch[1])] ?? archiveTradePolicy
     );
   }
 
