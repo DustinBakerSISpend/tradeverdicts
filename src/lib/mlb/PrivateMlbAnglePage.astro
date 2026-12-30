@@ -1,4 +1,5 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
 const {eyebrow,title,description,criteria,items=[],researchSources=[]}=Astro.props;
@@ -53,41 +54,12 @@ const getGradeClass=(g="")=>({A:"grade-a",B:"grade-b",C:"grade-c",D:"grade-d",F:
 
       <div class="trade-grid">
         {items.map((item, index) => (
-          <a class="trade-card" href={item.path}>
-            <div class="trade-topline">
-              <span>
-                #{index + 1} · {item.featuredEyebrow}
-              </span>
-              <time datetime={item.tradeDate}>
-                {formatDate(item.tradeDate)}
-              </time>
-            </div>
-
+          <a class="trade-card tv-ranking-card" href={item.path}>
+            <div class="tv-rank-top"><time datetime={item.tradeDate}>{formatDate(item.tradeDate)}</time><span>{/blockbuster/i.test(item.featuredEyebrow)?"Blockbuster":item.featuredEyebrow}</span></div>
+            <div class="tv-rank-clubs">{item.gradeEntries.map((entry)=><span class="tv-rank-club"><MlbTeamBadge teamSlug={entry.team} teamLabel={entry.teamName} /><span>{entry.teamName}</span>{publicGrade(entry.grade)&&<b data-tv-grade={entry.grade}>{entry.grade}</b>}</span>)}</div>
             <h3>{item.title}</h3>
             <p>{trimSummary(item.summary)}</p>
-
-            {item.keyPlayers.length > 0 && (
-              <div class="key-players">
-                <span>Key names</span>
-                <strong>{item.keyPlayers.slice(0, 4).join(", ")}</strong>
-              </div>
-            )}
-
-            <div class="grade-strip">{item.gradeEntries.length===0&&<small>Historical selection; no final comparative grade displayed</small>}
-              {item.gradeEntries.slice(0, 4).map((entry) => (
-                <span>
-                  <b class={getGradeClass(entry.grade)}>
-                    {entry.grade}
-                  </b>
-                  <small><MlbTeamBadge teamSlug={entry.team} teamLabel={entry.teamName} />{entry.teamName}</small>
-                </span>
-              ))}
-            </div>
-
-            <div class="card-footer">
-              <strong>{item.verdict}</strong>
-              <span>Open verdict →</span>
-            </div>
+            <span class="tv-rank-read">Read verdict &rarr;</span>
           </a>
         ))}
       </div>

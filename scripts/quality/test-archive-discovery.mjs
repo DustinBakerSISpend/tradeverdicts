@@ -14,6 +14,10 @@ const chrono=[{path:"/z/",tradeDate:"1952-01-01"},{path:"/b/",tradeDate:"2026-01
 assert.deepEqual(sortTradeArchiveLinks(chrono).map(x=>x.path),["/a/","/b/","/z/"]);
 assert.equal(masterResultUrl(sample[0]),"/players/herschel-walker/");
 assert.equal(masterResultUrl(sample[2]),"/nba/teams/boston-celtics/");
+const apostropheNames=[{name:"D'Angelo Russell",slug:"dangelo-russell",league:"nba",type:"player",count:2},{name:"D'Angelo Russell",slug:"another-person",league:"nba",type:"player",count:1}];
+assert.equal(matchMasterSearch(apostropheNames,"D’Angelo Russell","player")[0].slug,"dangelo-russell");
+assert.equal(matchMasterSearch(apostropheNames,"DʼAngelo Russell","player")[0].slug,"dangelo-russell");
+
 for(const size of [0,1,100,101,13230]){
  const rows=Array.from({length:size},(_,i)=>i),n=paginateArchive(rows).totalPages,merged=[];
  for(let i=1;i<=n;i++)merged.push(...paginateArchive(rows,i).rows);

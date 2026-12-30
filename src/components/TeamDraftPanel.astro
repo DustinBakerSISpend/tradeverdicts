@@ -1,0 +1,16 @@
+---
+import {publicGrade} from "../utils/publicGrade.mjs";
+import {expansionYears,classPath as expansionClass} from "../lib/draft/expansion.js";
+import GmDecisionLinks from "./GmDecisionLinks.astro";
+const {sport,teamSlug,teamName}=Astro.props;
+const enabled=import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1";
+const legacy=enabled&&(sport==="nfl"||sport==="nba")?await (sport==="nfl"?import("../lib/draft/nfl.js"):import("../lib/draft/nba.js")):null;
+const years=legacy?legacy.draftYears:expansionYears(sport);
+const classPath=legacy?legacy.classPath:(d,c)=>expansionClass(sport,d,c);
+const history=enabled?years.flatMap(d=>d.classes.filter(c=>c.teamSlug===teamSlug).map(c=>({d,c}))):[];
+const base=sport==="nfl"?"":"/"+sport;
+---
+{history.length>0&&<section class:list={["team-draft-panel",sport]} aria-label={teamName+" draft history"}><div class="draft-panel-heading"><h2>{teamName+" "+(history.slice(0,6).some(({c})=>publicGrade(c.grade))?"Draft Grades":"Draft History")}</h2><a href={base+"/teams/"+teamSlug+"/draft/"}>All {history.length} draft classes &rarr;</a></div><div class="draft-panel-grid">{history.slice(0,6).map(({d,c})=><a href={classPath(d,c)} class="draft-panel-card"><div><strong>{d.year+(d.draftKind==="supplemental"?" Supplemental":d.league==="ABA"?" ABA":"")+" Draft"}</strong><small>{c.picks+" "+(c.completeCoverage===false||c.coverageComplete===false?"recorded picks":"picks")}</small></div><div class="draft-panel-grade">{publicGrade(c.grade||"N/A")&&<b data-tv-grade={c.grade||"N/A"}>{c.grade||"N/A"}</b>}{c.gradeScore!=null&&<small>{c.gradeScore.toFixed(1)}/100</small>}</div></a>)}</div><GmDecisionLinks league={sport} kind="team" team={teamSlug}/></section>}{!history.length&&<GmDecisionLinks league={sport} kind="team" team={teamSlug}/>}
+<style>
+.team-draft-panel{margin:24px 0;padding:19px;border-radius:10px;background:#182234;border:1px solid #38527a;color:#fff}.team-draft-panel.mlb{background:#16251a;border-color:#42684a}.team-draft-panel.nhl{background:#27181f;border-color:#734454}.mlb .draft-panel-heading a,.nhl .draft-panel-heading a{color:#fff}.mlb .draft-panel-card{background:#101b13;border-color:#42684a}.nhl .draft-panel-card{background:#1d1217;border-color:#734454}.team-draft-panel.nba{background:#221e15;border-color:#766138}.draft-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.draft-panel-heading h2{font-size:1.25rem;margin:0}.draft-panel-heading a{color:#b8d5ff;font-weight:700}.nba .draft-panel-heading a{color:#f4d87f}.draft-panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}.draft-panel-card{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px;color:#fff!important;background:#0e1521;border:1px solid #3e557b;border-radius:8px;text-decoration:none!important}.nba .draft-panel-card{background:#17140d;border-color:#6a5732}.draft-panel-card small{display:block;font-size:.78rem;color:#dcdcdc;margin-top:5px}.draft-panel-grade{text-align:right;white-space:nowrap}.draft-panel-grade b{font-size:1.2rem}.draft-panel-card:hover{border-color:#f2f2f2}
+</style>

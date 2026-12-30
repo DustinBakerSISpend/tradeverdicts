@@ -1,3 +1,4 @@
+import { getPlayerAssetMentions } from "./nflPlayerAssetMentions.js";
 import {
   createEligibilityContext,
   getTradeEligibility,
@@ -353,6 +354,20 @@ export function getPlayerEligibility(
     adEligible = false;
     validationStatus = "source-verified-player-index-hold";
     rolloutWave = "later-one-trade-review";
+  }
+
+  // A searchable legacy link is not itself proof of the player's role in a trade.
+  // Keep its public route and search link, but don't index or monetize a profile
+  // whose explicitly associated transactions contain no substantiated asset.
+  // Never apply this rule to other leagues or remove a verified trade record.
+  if (
+    player?.league === "NFL" && publicRoute &&
+    !relatedTrades.some(trade => getPlayerAssetMentions(player, trade).length > 0)
+  ) {
+    indexEligible = false;
+    adEligible = false;
+    validationStatus = "player-asset-evidence-review";
+    rolloutWave = "identity-review";
   }
 
   return Object.freeze({

@@ -291,7 +291,7 @@ export function buildPrivateRelationshipGraph({ trades, players, teams }) {
     "denver-package:den-2011-0182:received:03:identity:01:player:nba-player-devyn-marble-ddc8bce139",
     "denver-package:den-2011-0182:sent:01:identity:01:player:nba-player-raymond-felton-d0ddc6da42",
     "denver-package:den-2014-0191:received:03:identity:01:player:nba-player-sirdominic-pointer",
-    "denver-package:den-2018-0205:received:02:identity:01:player:nba-player-justin-jackson-9e12180709",
+    // 2018 No. 43 has a verified canonical ledger asset for Justin Jackson (Nicholas); supersedes the old perspective-only identity.
     "denver-package:den-2018-0205:sent:01:identity:01:player:nba-player-emmanuel-mudiay-8ab7cc9c77",
     "denver-package:den-2022-0219:received:01:identity:01:player:nba-player-bryn-forbes-e527df77be",
     "detroit-package:det-1951-0017:received:01:identity:01:player:nba-player-dike-eddleman-8cb50f3980",

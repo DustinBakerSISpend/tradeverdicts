@@ -1,6 +1,19 @@
 ---
 import NhlPage from "../../lib/nhl/NhlPage.astro";
-import { getNhlRoutes } from "../../lib/nhl/routes.mjs";
-export function getStaticPaths(){return getNhlRoutes()}
+import {getNhlRoutes} from "../../lib/nhl/routes.mjs";
+import {draftOnlyProfiles,draftPlayersEnabled} from "../../lib/draft/player-integration.js";
+import {nhlDraftDirectory} from "../../lib/draft/nhl-directory.js";
+import DraftOnlyPlayerProfile from "../../components/DraftOnlyPlayerProfile.astro";
+import RandomTrade from "../../components/RandomTrade.astro";
+export function getStaticPaths(){
+ const original=getNhlRoutes();
+ if(!draftPlayersEnabled||!original.length)return original;
+ const routes=original.filter(x=>x.props.kind!=="players");
+ const existing=new Set(original.filter(x=>x.props.kind==="player").map(x=>x.props.player.slug));
+ for(const profile of draftOnlyProfiles("nhl",existing))routes.push({params:{path:"players/"+profile.slug},props:{kind:"draft-only",profile}});
+ const totalPages=Math.max(1,Math.ceil(nhlDraftDirectory.length/120));
+ for(let page=1;page<=totalPages;page++)routes.push({params:{path:page===1?"players":"players/page/"+page},props:{kind:"players",title:"NHL Players",description:"Browse NHL player draft and trade histories.",playerRows:nhlDraftDirectory.slice((page-1)*120,page*120),page,totalPages,basePath:"/nhl/players/"}});
+ return routes;
+}
 ---
-<NhlPage {...Astro.props}/>
+{Astro.props.kind==="draft-only"?<DraftOnlyPlayerProfile sport="nhl" profile={Astro.props.profile}/>:Astro.props.kind==="random"?<RandomTrade league="nhl"/>:<NhlPage {...Astro.props}/>}

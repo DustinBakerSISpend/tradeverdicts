@@ -1,4 +1,7 @@
 ---
+import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
+import {publicGrade} from "../../utils/publicGrade.mjs";
+import {expansionReady,expansionIndex} from "../../lib/draft/expansion.js";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { isNhlVisible } from "../../lib/nhl/launch-controls.mjs";
 import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
@@ -7,6 +10,7 @@ import trades from "../../data/mlb/trades.json";
 import players from "../../data/mlb/players.json";
 import teams from "../../data/mlb/teams.json";
 import {buildMlbHomepageModel,formatMlbTeamName} from "../../lib/mlb/build-homepage-model.mjs";
+const draftReady=expansionReady("mlb"),gmReady=import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1"&&(await import("../../lib/gm/model.js")).gmIndex("mlb").people.length>0;
 const homepage=buildMlbHomepageModel({trades,players,teams});
 const activeTrades=homepage.activeTrades;
 const featuredTrade=homepage.featuredTrade;
@@ -22,7 +26,7 @@ const getGradeClass=(g="")=>({A:"grade-a",B:"grade-b",C:"grade-c",D:"grade-d",F:
 const trimSummary=(summary="",limit=190)=>{const v=String(summary||"").replace(/\s+/g," ").trim();return v.length<=limit?v:v.slice(0,limit).replace(/\s+\S*$/,"")+"…";};
 const order="F D- D D+ C- C C+ B- B B+ A- A A+".split(" ");
 const getWinnerSlug=(trade)=>{if(!trade.complete)return null;const arr=trade.teams.map(k=>({k,i:order.indexOf(trade.grades[k])})).sort((a,b)=>b.i-a.i);return arr[0]?.i>arr[1]?.i?arr[0].k:null;};
-const getVerdictLabel=(trade)=>trade?.verdict||"Verdict pending";
+const getVerdictLabel=(trade)=>cleanReaderCopy(trade?.verdict)||"Trade history";
 const getVisibleGrades=(trade)=>trade.gradeEntries;
 const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollow",publicFacing:false};
 ---
@@ -136,7 +140,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
                     return (
                       <span class={!featuredTrade.complete ? "team-chip" : isWinner ? "team-chip winner" : "team-chip loser"}>
                         <MlbTeamBadge teamSlug={team} teamLabel={formatTeamName(team,featuredTrade)} />{formatTeamName(team,featuredTrade)}
-                        {grade && <b>{grade}</b>}
+                        {publicGrade(grade)&&<b data-tv-grade={grade}>{grade}</b>}
                       </span>
                     );
                   })}
@@ -158,7 +162,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
 
                     return (
                       <div class="grade-block">
-                        <strong class={getGradeClass(grade)}>{grade}</strong>
+                        {publicGrade(grade)&&<strong class={getGradeClass(grade)} data-tv-grade={grade}>{grade}</strong>}
                         <span><MlbTeamBadge teamSlug={team} teamLabel={formatTeamName(team,featuredTrade)} />{formatTeamName(team,featuredTrade)}</span>
                       </div>
                     );
@@ -175,6 +179,8 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
             </section>
           )}
 
+          {draftReady&&(<section class="section-block"><div class="section-header"><h2>MLB Draft Grades</h2><a href="/mlb/draft/">All draft years &rarr;</a></div><a class="featured-card" href="/mlb/draft/"><div class="featured-topline"><span>Draft history</span><span>Selections and classes</span></div><h2>The MLB Draft Database</h2><p class="featured-summary">Explore individual draft selections, team classes, and the value each club received from its picks.</p><div class="featured-read-more">Explore {expansionIndex("mlb").report.picks?.toLocaleString()} selections &rarr;</div></a></section>)}
+          {gmReady&&(<section class="section-block"><div class="section-header"><h2>MLB General Manager Grades</h2><a href="/mlb/gms/">All executives &rarr;</a></div><a class="featured-card" href="/mlb/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The MLB General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
           <section class="section-block">
             <div class="section-header">
               <h2>Recent verdicts</h2>
@@ -189,7 +195,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
                   <a class="recent-card" href={`/mlb/trades/${item.slug}/`}>
                     <div class="recent-topline">
                       <span>{item.eyebrow}</span>
-                      <b>{item.verdict}</b>
+                      <b>{cleanReaderCopy(item.verdict)}</b>
                     </div>
                     <h3>{item.title}</h3>
                     <p>{trimSummary(item.summary, 155)}</p>
@@ -204,7 +210,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
                       <div class="mini-grades">
                         {visibleGrades.map((grade) => (
                           <b class={getGradeClass(grade.grade)} title={grade.teamName}>
-                            <MlbTeamBadge teamSlug={grade.team} teamLabel={grade.teamName} />{grade.grade}
+                            <MlbTeamBadge teamSlug={grade.team} teamLabel={grade.teamName} />{publicGrade(grade.grade)&&<span data-tv-grade={grade.grade}>{grade.grade}</span>}
                           </b>
                         ))}
                       </div>

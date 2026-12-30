@@ -128,7 +128,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </time>
             <span>${teamNames.join(" · ")}</span>
           </div>
-          <strong>${escapeHtml(trade.verdict || "Verdict pending")}</strong>
+          <strong>${escapeHtml(/^(?:N\/A|NA|Pending|Review)$/i.test(trade.verdict||"")?"Trade history":trade.verdict||"Trade history")}</strong>
         </div>
 
         <div class="grade-grid">
@@ -137,7 +137,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               (team) => `
                 <div>
                   <span>${teamLogoPrefix(trade, team)}${escapeHtml(formatTeamName(team))}</span>
-                  <strong>${escapeHtml(trade.grades?.[team] || "—")}</strong>
+                  ${/^[A-F](?:[+-])?$/.test(trade.grades?.[team] || "—")? `<strong data-tv-grade="${escapeHtml(trade.grades?.[team] || "—")}">${escapeHtml(trade.grades?.[team] || "—")}</strong>` : ""}
                 </div>
               `
             )

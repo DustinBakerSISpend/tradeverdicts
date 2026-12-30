@@ -1,4 +1,5 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getNbaRoutePolicy } from "./launch-controls.mjs";
@@ -106,41 +107,12 @@ const hasAngleLogo = (item, entry) => Boolean(resolveTeamLogo({ league: "nba", t
 
       <div class="trade-grid">
         {items.map((item, index) => (
-          <a class="trade-card" href={item.path}>
-            <div class="trade-topline">
-              <span>
-                {item.featuredEyebrow}
-              </span>
-              <time datetime={item.tradeDate}>
-                {formatDate(item.tradeDate)}
-              </time>
-            </div>
-
+          <a class="trade-card tv-ranking-card" href={item.path}>
+            <div class="tv-rank-top"><time datetime={item.tradeDate}>{formatDate(item.tradeDate)}</time><span>{/blockbuster/i.test(item.featuredEyebrow)?"Blockbuster":item.featuredEyebrow}</span></div>
+            <div class="tv-rank-clubs">{item.gradeEntries.map((entry)=><span class="tv-rank-club">{hasAngleLogo(item, entry) && <TeamLogo league="nba" teamSlug={entry.team} season={rawLogoSeason(item, entry)} />}<span>{entry.teamName}</span>{publicGrade(entry.grade)&&<b data-tv-grade={entry.grade}>{entry.grade}</b>}</span>)}</div>
             <h3>{item.title}</h3>
             <p>{trimSummary(item.summary)}</p>
-
-            {item.keyPlayers.length > 0 && (
-              <div class="key-players">
-                <span>Key names</span>
-                <strong>{item.keyPlayers.slice(0, 4).join(", ")}</strong>
-              </div>
-            )}
-
-            <div class="grade-strip">
-              {item.gradeEntries.slice(0, 4).map((entry) => (
-                <span>
-                  <b class={getGradeClass(entry.grade)}>
-                    {entry.grade}
-                  </b>
-                  <small>{hasAngleLogo(item, entry) && <TeamLogo league="nba" teamSlug={entry.team} season={rawLogoSeason(item, entry)} />}{entry.teamName}</small>
-                </span>
-              ))}
-            </div>
-
-            <div class="card-footer">
-              <strong>{publicFacing && item.synthetic !== true && Object.hasOwn(logoLaunchLedger.tradeRoutes, item?.slug) ? <TeamLabel league="nba" text={item.verdict} teamSlugs={logoTradeBySlug.get(item.slug)?.teams || []} season={getTeamLogoSeason(logoTradeBySlug.get(item.slug))} /> : item.verdict}</strong>
-              <span>Open verdict →</span>
-            </div>
+            <span class="tv-rank-read">Read verdict &rarr;</span>
           </a>
         ))}
       </div>

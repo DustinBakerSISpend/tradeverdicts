@@ -2,8 +2,13 @@
 import MlbArchive from '../../../lib/mlb/MlbArchive.astro';
 import {playerDisplayName} from '../../../lib/mlb/identity-display.mjs';
 import {playerCatalog,playerRows} from '../../../lib/mlb/archive-data.mjs';
-export function getStaticPaths(){return playerCatalog.map(p=>({params:{slug:p.slug},props:{p}}))}
-const {p}=Astro.props;const rows=playerRows(p);const displayName=playerDisplayName(p);
-const viaDraftPick=rows.some(t=>t.assets.some(a=>a.playerSlug===p.slug&&a.selectedPlayer));
+import {draftPlayerProfile,draftOnlyProfiles} from '../../../lib/draft/player-integration.js';
+import DraftOnlyPlayerProfile from "../../../components/DraftOnlyPlayerProfile.astro";
+export function getStaticPaths(){
+ const existing=new Set(playerCatalog.map(p=>p.slug));
+ return [...playerCatalog.map(p=>({params:{slug:p.slug},props:{p,profile:draftPlayerProfile("mlb",p.slug)}})),...draftOnlyProfiles("mlb",existing).map(profile=>({params:{slug:profile.slug},props:{profile}}))];
+}
+const {p,profile}=Astro.props;const rows=p?playerRows(p):[];const displayName=p?playerDisplayName(p):profile.name;
+const viaDraftPick=p&&rows.some(t=>t.assets.some(a=>a.playerSlug===p.slug&&a.selectedPlayer));
 ---
-<MlbArchive heading={displayName+' Trade History'} description={'Review '+rows.length+' documented baseball trade'+(rows.length===1?'':'s')+' connected to '+displayName+', including teams, dates and grades.'} subtitle={p.firstYear===p.lastYear?'Recorded in '+p.firstYear:'Trade history: '+p.firstYear+'–'+p.lastYear} rows={rows} extraNote={viaDraftPick?"This history includes a deal involving a draft pick later used to select "+p.name+". That deal did not directly trade the player.":""} eyebrow="MLB Player Trade Archive"/>
+{p?<MlbArchive heading={displayName+' Trade History'} description={'Review '+rows.length+' documented baseball trade'+(rows.length===1?'':'s')+' connected to '+displayName+', including teams, dates and grades.'} subtitle={p.firstYear===p.lastYear?'Recorded in '+p.firstYear:'Trade history: '+p.firstYear+' - '+p.lastYear} rows={rows} extraNote={viaDraftPick?"This history includes a deal involving a draft pick later used to select "+p.name+". That deal did not directly trade the player.":""} eyebrow="MLB Player Trade Archive" draftProfile={profile}/>:<DraftOnlyPlayerProfile sport="mlb" {profile}/>}

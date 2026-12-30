@@ -1,0 +1,11 @@
+---
+const { pick, showPosition = true } = Astro.props;
+const r=Number(pick.round);
+const hasRound=Number.isInteger(r)&&r>0;
+const detail=pick.pick!=null?"Pick "+pick.pick:pick.pickLabel&&!/^Round\s+\d+$/i.test(String(pick.pickLabel))?String(pick.pickLabel).replace(/^R(?:ound\s*)?\d+\s*[\u00b7|:-]\s*/i,""):"";
+const position=showPosition&&pick.position&&pick.position!=="Not recorded"?pick.position:"";
+---
+{hasRound&&<b class="draft-round" aria-label={"Round "+r}>R{r}</b>}{hasRound&&detail?" · ":""}{detail}{position&&(hasRound||detail)?" · ":""}{position}
+<style>
+.draft-round{color:#fff;font-weight:850;white-space:nowrap}
+</style>

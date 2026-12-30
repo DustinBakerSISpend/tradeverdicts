@@ -65,7 +65,7 @@ const lastUpdated = "December 28, 2026";
           radial-gradient(circle at top left, rgba(47, 148, 255, 0.14), transparent 34rem),
           linear-gradient(180deg, #07111f 0%, #081522 48%, #06101b 100%);
         color: var(--text);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: var(--font-body);
         line-height: 1.7;
       }
 
@@ -508,7 +508,7 @@ const lastUpdated = "December 28, 2026";
               <li>D range: limited return or meaningful loss of value.</li>
               <li>F: exceptionally costly outcome.</li>
             </ul>
-            <p>If a trade is confirmed but its outcome cannot be evaluated fairly, the grade may be N/A. This means not enough is known to judge that team's return, not that it received nothing. Different sports also call for different context: NFL and NBA deals may involve draft-pick conditions, while baseball trades often involve minor-league players, prospects or cash. {isMlbPublicFacing() && <>See our <a href="/mlb/methodology/">MLB methodology</a> for baseball-specific context. </>} Recent trades can be reassessed as players’ results and conditional returns become known.
+            <p>Grades are based on documented returns, and we leave a grade off when the evidence does not support an evaluation. Different sports also call for different context: football and basketball deals may involve draft-pick conditions, baseball trades often involve minor-league players or cash, and hockey deals may include prospects, draft choices, future considerations or retained salary. {isMlbPublicFacing() && <>See our <a href="/mlb/methodology/">MLB methodology</a> for baseball-specific context. </>} Recent trades can be reassessed as players’ results and conditional returns become known.
             </p>
           </section>
 

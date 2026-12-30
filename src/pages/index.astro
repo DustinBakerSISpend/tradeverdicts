@@ -1,6 +1,9 @@
 ---
+import {cleanReaderCopy} from "../utils/readerCopy.mjs";
+import {publicGrade} from "../utils/publicGrade.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
 import LeagueExplorer from "../components/LeagueExplorer.astro";
 import { createPlayerDirectoryRows } from "../utils/playerDirectory.js";
 import EditorialFeature from "../components/EditorialFeature.astro";
@@ -16,6 +19,7 @@ import {
   getSearchablePlayerRecords,
 } from "../utils/publicRecords.js";
 
+const otherLeagues = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" }).format(["NBA", ...(isMlbPublicFacing() ? ["MLB"] : []), ...(isNhlVisible() ? ["NHL"] : [])]);
 const publicTrades = getPublicTrades(trades);
 const hasFeaturedLogo = (trade, teamSlug) => Boolean(resolveTeamLogo({ league: "nfl", teamSlug, season: trade?.season }));
 
@@ -157,7 +161,7 @@ const getWinnerSlug = (trade) => {
   );
 };
 
-const getVerdictLabel = (trade) => trade?.verdict || "Verdict pending";
+const getVerdictLabel = (trade) => cleanReaderCopy(trade?.verdict) || "Trade history";
 
 const getVisibleGrades = (trade) => {
   const grades = trade?.grades || {};
@@ -267,8 +271,8 @@ const angleLinks = [
 ---
 
 <BaseLayout
-  title="NFL Trade History, Grades & Verdicts | TradeVerdicts"
-  description={isMlbPublicFacing() ? "Explore NFL trade history with team grades, player and draft-pick outcomes, and verdicts, plus NBA and MLB trade databases." : "Explore NFL trade history with team grades, player and draft-pick outcomes, and verdicts, plus the NBA trade database."}
+  title="TradeVerdicts | NFL Trade History, Grades & Verdicts"
+  description={`Explore NFL trade history, grades and outcomes, and browse the ${otherLeagues} trade databases on TradeVerdicts.`}
 >
   <main class="home-shell">
     <section class="home-card">
@@ -359,7 +363,7 @@ const angleLinks = [
                     return (
                       <span class={isWinner ? "team-chip winner" : "team-chip loser"}>
                         {hasFeaturedLogo(featuredTrade, team) && <TeamLogo league="nfl" teamSlug={team} season={featuredTrade.season} />}{formatTeamName(team)}
-                        {grade && <b>{grade}</b>}
+                        {publicGrade(grade)&&<b data-tv-grade={grade}>{grade}</b>}
                       </span>
                     );
                   })}
@@ -379,7 +383,7 @@ const angleLinks = [
 
                     return (
                       <div class="grade-block">
-                        <strong class={getGradeClass(grade)}>{grade}</strong>
+                        {publicGrade(grade)&&<strong class={getGradeClass(grade)} data-tv-grade={grade}>{grade}</strong>}
                         <span>{hasFeaturedLogo(featuredTrade, team) && <TeamLogo league="nfl" teamSlug={team} season={featuredTrade.season} />}{formatTeamName(team)}</span>
                       </div>
                     );
@@ -394,6 +398,8 @@ const angleLinks = [
             </section>
           )}
 
+          {import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && (<section class="section-block"><div class="section-header"><h2>NFL Draft Grades</h2><a href="/draft/">All draft years →</a></div><a class="featured-card" href="/draft/"><div class="featured-topline"><span>Complete draft history</span><span>Through 2026</span></div><h2>The NFL Draft Database</h2><p class="featured-summary">Every selection, every team class, and the value each club received from its picks.</p><div class="featured-read-more">Explore all 29,872 selections →</div></a></section>)}
+      {import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && (<section class="section-block"><div class="section-header"><h2>NFL General Manager Grades</h2><a href="/gms/">All executives &rarr;</a></div><a class="featured-card" href="/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The NFL General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
           <section class="section-block">
             <div class="section-header">
               <h2>Recent verdicts</h2>
@@ -408,7 +414,7 @@ const angleLinks = [
                   <article class="recent-card">
                     <div class="recent-topline">
                       <span>{item.eyebrow}</span>
-                      <b>{item.verdict}</b>
+                      <b>{cleanReaderCopy(item.verdict)}</b>
                     </div>
                     <h3>
                       <a class="trade-title-link" href={`/trades/${item.trade.slug}/`}>
@@ -432,7 +438,7 @@ const angleLinks = [
                         <div class="mini-grades">
                           {visibleGrades.map((grade) => (
                             <b class={getGradeClass(grade.grade)} title={grade.teamName}>
-                              {hasFeaturedLogo(item.trade, grade.team) && <TeamLogo league="nfl" teamSlug={grade.team} season={item.trade.season} />}{grade.grade}
+                              {hasFeaturedLogo(item.trade, grade.team) && <TeamLogo league="nfl" teamSlug={grade.team} season={item.trade.season} />}{publicGrade(grade.grade)&&<span data-tv-grade={grade.grade}>{grade.grade}</span>}
                             </b>
                           ))}
                         </div>

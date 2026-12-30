@@ -1,0 +1,17 @@
+---
+const {league,kind,slug,selectionId,team,edition}=Astro.props;
+let links=[];let teamLink=null;
+if(import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1"){
+ const g=await import("../lib/gm/model.js");
+ if(kind==="trade")links=g.gmTradeLinks(league,slug);
+ if(kind==="pick")links=g.gmPickLinks(league,selectionId);
+ if(kind==="class")links=g.gmClassLinks(league,team,edition);
+ if(kind==="team"&&g.gmIndex(league).teams.some(t=>t.href===g.gmTeamPath(league,team)&&t.tenureIds.length))teamLink=g.gmTeamPath(league,team);
+}
+const heading=kind==="trade"?"Executives behind this trade":kind==="class"?"Executives connected to this draft class":"Executive behind this selection";
+---
+{links.length>0&&<section class:list={["gm-links",league]} aria-label={heading}><h2>{heading}</h2><div class="gm-row">{links.map(({t,href,team:tradeTeam})=><a href={href}><strong>{t.personName}</strong><small>{tradeTeam==="seattle-supersonics"?"Seattle SuperSonics":tradeTeam==="houston-oilers"?"Houston Oilers":tradeTeam==="minnesota-pipers"?"Minnesota Pipers":t.displayTeamName||t.teamName}{t.authority==="shared"?" / Shared authority":""}</small></a>)}</div></section>}
+{teamLink&&<a class:list={["gm-team-link",league]} href={teamLink}>View team general manager history &rarr;</a>}
+<style>
+.gm-links{margin:18px 0;padding:16px;border-radius:10px;background:#151e2e;border:1px solid #38527a;color:#fff}.gm-links.mlb{background:#16251a;border-color:#42684a}.gm-links.nhl{background:#27181f;border-color:#734454}.mlb .gm-row a{color:#fff!important;border-color:#42684a}.nhl .gm-row a{color:#fff!important;border-color:#734454}.gm-team-link.mlb,.gm-team-link.nhl{color:#fff!important}.gm-links.nba{background:#221e15;border-color:#766138}.gm-links h2{font-size:1.15rem;margin:0 0 10px}.gm-row{display:flex;flex-wrap:wrap;gap:10px}.gm-row a{display:block;padding:10px 14px;min-width:180px;border:1px solid #38527a;border-radius:8px;color:#b8d5ff!important;text-decoration:none}.nba .gm-row a{color:#f3d881!important;border-color:#766138}.gm-row strong,.gm-row small{display:block}.gm-row small{font-size:.8rem;margin-top:4px;color:#d5dbe4}.gm-team-link{display:inline-block;margin:10px 0;color:#b8d5ff!important;font-weight:700}.gm-team-link.nba{color:#f3d881!important}
+</style>

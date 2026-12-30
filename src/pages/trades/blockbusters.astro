@@ -1,4 +1,5 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
 import TeamLabel from "../../components/TeamLabel.astro";
@@ -179,24 +180,12 @@ const blockbusterCards = curatedBlockbusters
         const grades = getVisibleGrades(item.trade);
 
         return (
-          <a class="blockbuster-card" href={"/trades/" + item.trade.slug + "/"}>
-            <div class="card-topline">
-              <span>{item.kicker}</span>
-              <strong><TeamLabel text={item.trade.verdict} teamSlugs={item.trade.teams} season={item.trade.season} /></strong>
-            </div>
-
-            <h2><TeamLabel text={item.title} teamSlugs={item.trade.teams} season={item.trade.season} /></h2>
-            <p>{item.why}</p>
-            <p class="summary">{trimSummary(item.trade.summary)}</p>
-
-            <div class="grade-row">
-              {grades.map((grade) => (
-                <span class={getGradeClass(grade.grade)}>
-                  <b>{grade.grade}</b>
-                  <small>{hasTradeLogo(item.trade, grade.team) && <TeamLogo league="nfl" teamSlug={grade.team} season={item.trade.season} />}{grade.teamName}</small>
-                </span>
-              ))}
-            </div>
+          <a class="blockbuster-card tv-ranking-card" href={"/trades/" + item.trade.slug + "/"}>
+            <div class="tv-rank-top"><time datetime={item.trade.tradeDate}>{item.trade.tradeDate ? new Date(item.trade.tradeDate+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}) : item.trade.season}</time><span>Blockbuster</span></div>
+            <div class="tv-rank-clubs">{grades.map((grade)=><span class="tv-rank-club">{hasTradeLogo(item.trade, grade.team) && <TeamLogo league="nfl" teamSlug={grade.team} season={item.trade.season} />}<span>{grade.teamName}</span>{publicGrade(grade.grade)&&<b data-tv-grade={grade.grade}>{grade.grade}</b>}</span>)}</div>
+            <h2>{item.title}</h2>
+            <p>{trimSummary(item.trade.summary)}</p>
+            <span class="tv-rank-read">Read verdict &rarr;</span>
           </a>
         );
       })}

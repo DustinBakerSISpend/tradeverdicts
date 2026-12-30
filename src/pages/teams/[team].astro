@@ -1,4 +1,6 @@
 ---
+import TeamWinPercentage from "../../components/TeamWinPercentage.astro";
+import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
@@ -31,6 +33,7 @@ export function getStaticPaths() {
 }
 
 const { team } = Astro.props;
+const draftHistoryLink = import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && (await import("../../lib/draft/nfl.js")).allTeamSlugs.includes(team);
 const renderPublicTrades = getPublicTrades(trades);
 
 const teamTrades = getTeamArchiveTrades(
@@ -143,6 +146,7 @@ const eraGroups = eraDefinitions.map((era) => ({
       <div class="eyebrow">{heroEyebrow}</div>
       <h1>{isCurrentFranchise && hasCurrentLogo(team) && <TeamLogo league="nfl" teamSlug={team} season={logoYear} />}{teamDisplayName}</h1>
       <p>{pageDescription}</p>
+      
 
       {archiveAliasNames.length > 0 && (
         <p class="archive-note">
@@ -181,7 +185,8 @@ const eraGroups = eraDefinitions.map((era) => ({
         <strong>{even}</strong>
       </div>
     </section>
-    {unknown > 0 && <p class="archive-note">N/A or ungraded: {unknown}</p>}
+    <div class="team-archive-percentage"><TeamWinPercentage stats={{wins,losses,even}}/></div>
+      {draftHistoryLink && <TeamDraftPanel sport="nfl" teamSlug={team} teamName={teamDisplayName}/>}
 
     {isCurrentFranchise && pairPartners.length > 0 && (
       <section class="pair-browser" aria-labelledby="pair-browser-title">

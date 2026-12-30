@@ -1,0 +1,6 @@
+---
+import ExpansionDraftPage from "../../../components/ExpansionDraftPage.astro";
+import {expansionDraftPaths} from "../../../lib/draft/expansion.js";
+export function getStaticPaths(){return expansionDraftPaths("mlb");}
+---
+<ExpansionDraftPage {...Astro.props}/>

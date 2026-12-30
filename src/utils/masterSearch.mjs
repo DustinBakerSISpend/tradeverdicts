@@ -1,4 +1,4 @@
-export const normalizeSearch = value => String(value??"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[.'?]/gu,"").replace(/[^\p{L}\p{N}]+/gu," ").replace(/\bborn\s+(?=\d{4}\b)/gu,"").trim();
+export const normalizeSearch = value => String(value??"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[.'?\u2018\u2019\u02bc]/gu,"").replace(/[^\p{L}\p{N}]+/gu," ").replace(/\bborn\s+(?=\d{4}\b)/gu,"").trim();
 const prepared=new WeakMap();
 function preparedRows(rows){
   let value=prepared.get(rows);
@@ -42,4 +42,4 @@ export function matchMasterSearch(rows, query, type="all"){
  if(!strict.length){for(const item of scored)if(fuzzyMatch(words,item.names)){item.rank=5;strict.push(item);}}
  return strict.sort((a,b)=>a.rank-b.rank||b.r.count-a.r.count||a.r.name.localeCompare(b.r.name)).map(x=>x.r);
 }
-export const masterResultUrl = r => (r.league==="nfl"?"":"/"+r.league)+"/"+(r.type==="player"?"players":"teams")+"/"+encodeURIComponent(r.slug)+"/";
+export const masterResultUrl = r => (r.league==="nfl"?"":"/"+r.league)+"/"+(r.type==="executive"?"gms":r.type==="player"?"players":"teams")+"/"+encodeURIComponent(r.slug)+"/";

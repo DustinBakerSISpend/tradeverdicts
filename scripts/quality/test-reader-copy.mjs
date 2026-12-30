@@ -9,7 +9,11 @@ assert.equal(cleanReaderCopy("Boston (D): The grade weighs the player's role and
 assert.match(cleanReaderCopy("The grade weighs the decision to sell and the player\u2019s subsequent performance, not an assumed financial profit. The exact price is unknown."),/^The exact price is unknown\.$/);
 assert.equal(cleanReaderCopy('The club received cash. The price was not disclosed.'),'The club received cash. The price was not disclosed.');
 assert.match(cleanReaderCopy("Before the deal, Lyle Bigbee (age 28 in the trade year) (1920 MLB: 45 innings with a 8.00 ERA) helps establish the asset\u2019s value at the time."),/45 innings with an 8\.00 ERA/);
-const files=['mlb/trades.json','nba/trades.json','nba/trade-editorial-coverage.json','nfl/trades.json'];
+assert.equal(cleanReaderCopy("He hit .256 and batted.217 with a.903 OPS."), "He hit .256 and batted .217 with a .903 OPS.");
+assert.equal(cleanReaderCopy("No.25 went to Chicago."), "No. 25 went to Chicago.");
+assert.equal(cleanReaderCopy("player\u00e2\u20ac\u2122s Desc\u00c3\u00b4teaux"), "player\u2019s Desc\u00f4teaux");
+assert.equal(cleanReaderCopy("First paragraph.\\n\\nSecond paragraph."), "First paragraph.\n\nSecond paragraph.");
+const files=['mlb/trades.json','nba/trades.json','nba/trade-editorial-coverage.json','nfl/trades.json','nhl/trades.json'];
 let total=0;
 function* fields(x){
  if(!x||typeof x!=='object')return;

@@ -1,0 +1,5 @@
+---
+import GmPage from "../../../components/GmPage.astro";
+export async function getStaticPaths(){if(!import.meta.env.DEV||process.env.NFL_DRAFT_PRIVATE_PREVIEW!=="1")return [];const {gmPaths}=await import("../../../lib/gm/model.js");return gmPaths("nba");}
+---
+<GmPage {...Astro.props}/>

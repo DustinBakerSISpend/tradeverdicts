@@ -1,4 +1,5 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
 import ArchivePagination from "../../components/ArchivePagination.astro";
 import {paginateArchive} from "../../utils/archivePagination.mjs";
 import {cleanReaderCopy,cleanReaderHeading} from "../../utils/readerCopy.mjs";
@@ -65,7 +66,7 @@ const formatTeamName = (slug = "") =>
 
           {year&&<div class="year-returns">{(trade.teams||[]).map(slug=><section><strong>{formatTeamName(slug)} received</strong>{(trade.assetsReceived?.[slug]||[]).length?<ul>{(trade.assetsReceived?.[slug]||[]).map(asset=><li>{cleanReaderCopy(asset.asset||asset.name||asset.description||"Unspecified asset")}</li>)}</ul>:<p>No recorded return.</p>}</section>)}</div>}
           <div class="meta">
-            {(trade.teams||[]).map(slug=><span>{formatTeamName(slug)}: {trade.grades?.[slug]||"Not graded"}</span>)}
+            {(trade.teams||[]).map(slug=><span>{formatTeamName(slug)}: {publicGrade(trade.grades?.[slug]||"Not graded")&&<b data-tv-grade={trade.grades?.[slug]||"Not graded"}>{trade.grades?.[slug]||"Not graded"}</b>}</span>)}
           </div>
         </a>
       ))}

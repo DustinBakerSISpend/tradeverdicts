@@ -1,6 +1,7 @@
 import {model,teams,displayTeam,teamMap} from "./model.mjs";
 import {enhanceNhlRoutes} from "./seo.mjs";
 import {isNhlVisible} from "./launch-controls.mjs";
+import {surnameSortedRows} from "../../utils/archiveDiscovery.mjs";
 import {nhlDeadlineHistory} from "./deadline-history.mjs";
 const PAGE_SIZE=100;
 export function nhlRoutes(data=model){
@@ -10,7 +11,8 @@ export function nhlRoutes(data=model){
  add("",{kind:"home",title:"NHL Trade Database",description:"Explore NHL trade history, team grades, player histories, and landmark hockey deals."});
  add("teams",{kind:"teams",title:"NHL Teams",description:"Browse all NHL franchises and historical clubs."});add("other-clubs",{kind:"other-clubs",title:"Other Hockey Clubs",description:"Browse documented non-NHL clubs involved in NHL transactions."});
  for(const t of teams)list("teams/"+t.slug,{kind:"team",team:t,title:t.name+" Trade History",description:"Explore "+t.name+" trades and transaction history."},data.byTeam.get(t.slug)||[]);
- const playerPages=Math.max(1,Math.ceil(data.playerRows.length/120));for(let page=1;page<=playerPages;page++)add(page===1?"players":"players/page/"+page,{kind:"players",title:"NHL Players",description:"Browse NHL player trade histories.",playerRows:data.playerRows.slice((page-1)*120,page*120),page,totalPages:playerPages,basePath:"/nhl/players/"});
+ const browsePlayers=surnameSortedRows(data.playerRows);
+ const playerPages=Math.max(1,Math.ceil(browsePlayers.length/120));for(let page=1;page<=playerPages;page++)add(page===1?"players":"players/page/"+page,{kind:"players",title:"NHL Players",description:"Browse NHL player trade histories.",playerRows:browsePlayers.slice((page-1)*120,page*120),page,totalPages:playerPages,basePath:"/nhl/players/"});
  for(const p of data.playerRows)list("players/"+p.slug,{kind:"player",player:p,title:p.name+" Trade History",description:"Explore "+p.name+"'s NHL trades and acquired returns."},data.byPlayer.get(p.id)||[]);
  list("trades",{kind:"list",title:"All NHL Trades",description:"Browse NHL trade history in reverse chronological order."},data.active);
  for(const t of data.active)add("trades/"+t.slug,{kind:"trade",trade:t,title:t.headline,description:t.summary});

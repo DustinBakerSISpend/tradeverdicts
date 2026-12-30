@@ -1,4 +1,5 @@
 ---
+import {draftPlayersEnabled} from "../../lib/draft/player-integration.js";
 import NbaPlayerDirectoryLayout from "./NbaPlayerDirectoryLayout.astro";
 import {
   getNbaPlayerDirectoryPageHref,
@@ -14,7 +15,7 @@ const {
 
 const pageTitle =
   currentPage === 1
-    ? "NBA Player Trade Directory | TradeVerdicts"
+    ? draftPlayersEnabled?"NBA Player Draft and Trade Directory | TradeVerdicts":"NBA Player Trade Directory | TradeVerdicts"
     : `NBA Player Trade Directory — Page ${currentPage} | TradeVerdicts`;
 
 const description =
@@ -63,11 +64,11 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
     <section class="hero">
       <p class="eyebrow">NBA Trade History by Player</p>
-      <h1>Player Trade Directory</h1>
+      <h1>{draftPlayersEnabled?"Player Draft and Trade Directory":"Player Trade Directory"}</h1>
 
       <p class="lede">
         Browse {totalPlayers.toLocaleString("en-US")} NBA players and open a
-        profile to see every trade connected to that player.
+        profile to see {draftPlayersEnabled?"draft grades and trade history.":"every trade connected to that player."}
       </p>
 
       <div class="search-panel">
@@ -136,7 +137,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
             class="player-card"
             href={`/nba/players/${player.slug}/`}
           >
-            <strong>{player.name}</strong>
+            <strong>{player.name}{player.disambiguation&&<small> ({player.disambiguation})</small>}</strong>{draftPlayersEnabled&&<span>{player.tradeCount} trade{player.tradeCount===1?"":"s"}{player.draftCount?" · "+player.draftCount+" draft selection"+(player.draftCount===1?"":"s"):""}</span>}
           </a>
         ))}
       </div>
@@ -243,9 +244,10 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     link.href = `/nba/players/${player.slug}/`;
 
     const name = document.createElement("strong");
-    name.textContent = player.name;
+    name.textContent = player.name+(player.disambiguation?" ("+player.disambiguation+")":"");
 
     link.append(name);
+    if(player.draftCount){const small=document.createElement("span");small.textContent=player.tradeCount+" trade"+(player.tradeCount===1?"":"s")+" · "+player.draftCount+" draft selection"+(player.draftCount===1?"":"s");link.append(document.createTextNode(" "),small);}
     return link;
   }
 
@@ -264,7 +266,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
       const matches = rows.filter((player) => {
         const queryMatch =
-          !query || normalize(player.name).includes(query);
+          !query || [player.name,...(player.aliases||[])].some(n=>normalize(n).includes(query));
         const letterMatch =
           !activeLetter ||
           player.lastInitial === activeLetter;
@@ -464,7 +466,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     gap: 12px;
   }
 
-  .player-card {
+  .player-grid :global(.player-card) {
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -476,16 +478,16 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     text-decoration: none;
   }
 
-  .player-card:hover {
+  .player-grid :global(.player-card:hover) {
     border-color: var(--accent);
     transform: translateY(-1px);
   }
 
-  .player-card strong {
+  .player-grid :global(.player-card strong) {
     line-height: 1.3;
   }
 
-  .player-card span {
+  .player-grid :global(.player-card span) {
     color: var(--muted);
     font-size: 0.88rem;
   }

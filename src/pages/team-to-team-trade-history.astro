@@ -261,17 +261,17 @@ const teamOptions = CURRENT_NFL_TEAMS.map(
                   </time>
                   <span>${participatingTeams}</span>
                 </div>
-                <strong>${escapeHtml(trade.verdict || "Verdict pending")}</strong>
+                <strong>${escapeHtml(/^(?:N\/A|NA|Pending|Review)$/i.test(trade.verdict||"")?"Trade history":trade.verdict||"Trade history")}</strong>
               </div>
 
               <div class="grade-grid">
                 <div>
                   <span>${teamLogoPrefix(trade, teamA)}${escapeHtml(teamAName)}</span>
-                  <strong>${escapeHtml(gradeA)}</strong>
+                  ${/^[A-F](?:[+-])?$/.test(gradeA)? `<strong data-tv-grade="${escapeHtml(gradeA)}">${escapeHtml(gradeA)}</strong>` : ""}
                 </div>
                 <div>
                   <span>${teamLogoPrefix(trade, teamB)}${escapeHtml(teamBName)}</span>
-                  <strong>${escapeHtml(gradeB)}</strong>
+                  ${/^[A-F](?:[+-])?$/.test(gradeB)? `<strong data-tv-grade="${escapeHtml(gradeB)}">${escapeHtml(gradeB)}</strong>` : ""}
                 </div>
               </div>
 

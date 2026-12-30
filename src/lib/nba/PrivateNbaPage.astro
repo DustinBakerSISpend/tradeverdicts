@@ -1,4 +1,12 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
+import "../../styles/surface-design.css";
+import {surfaceDesign} from "../../utils/surfaceDesign.mjs";
+import PlayerDraftPanel from "../../components/PlayerDraftPanel.astro";
+import {draftPlayerProfile} from "../draft/player-integration.js";
+import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
+import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
+import { draftPreviewEnabled as nbaDraftEnabled, allTeamSlugs as nbaDraftTeams, draftPicksForTrade as nbaDraftPicks } from "../draft/nba.js";
 import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import trades from "../../data/nba/trades.json";
 import teamEditorialCoverage from "../../data/nba/team-editorial-coverage.json";
@@ -270,6 +278,7 @@ const showFilter = renderedLinks.length > 16;
     )}
   </head>
   <body
+    data-tv-surface={surfaceDesign(Astro.url.pathname)||undefined}
     data-nba-private={publicFacing ? "false" : "true"}
     data-private-linking-enabled={privateLinkingEnabled ? "true" : "false"}
     data-index-eligible={String(Boolean(model?.privacy?.indexEligible))}
@@ -298,6 +307,10 @@ const showFilter = renderedLinks.length > 16;
           </header>
 
     <main>
+
+{nbaDraftEnabled && model.routeType==="team_detail" && <TeamDraftPanel sport="nba" teamSlug={model.team?.slug||model.entityId} teamName={model.team?.name||model.title}/>}
+
+ {nbaDraftEnabled && model.routeType==="trade_detail" && canonicalTrade && nbaDraftPicks(canonicalTrade.slug).length>0 && <section class="trade-related"><h2>Draft selections connected to this trade</h2><ul>{nbaDraftPicks(canonicalTrade.slug).map(p=><li><a href={p.path}>{p.name} ({p.year}) — {publicGrade(p.grade||"N/A")&&<b data-tv-grade={p.grade||"N/A"}>{p.grade || "N/A"}</b>}</a></li>)}</ul></section>}
 
       {tradeView.available ? (
         <>
@@ -360,19 +373,15 @@ const showFilter = renderedLinks.length > 16;
                   {panel.subtitle && (
                     <p class="grade-scope">{panel.subtitle}</p>
                   )}
-                  <div class={`grade grade-${panel.gradeTone}`}>
+                  {publicGrade(panel.grade)&&<div class={`grade grade-${panel.gradeTone}`} data-tv-grade={panel.grade}>
                     {panel.grade}
-                  </div>
+                  </div>}
                 </div>
               ))}
             </section>
           )}
 
-          {tradeView.gradeCoverageNote && (
-            <p class="grade-note">
-              {tradeView.gradeCoverageNote}
-            </p>
-          )}
+          
 
           {Astro.url.pathname.includes("/nba/trades/boston-celtics-2026-07-06-80b6858fc2d0") ? (
             <section
@@ -643,6 +652,7 @@ const showFilter = renderedLinks.length > 16;
           <p class="route-label">{model.routeType.replaceAll("_", " ")}</p>
           <h1>{model.routeType === "team_detail" && hasCurrentNbaLogo(model.team?.slug) && <TeamLogo league="nba" teamSlug={model.team.slug} season={logoYear} />}{model.title}</h1>
           <p class="description">{model.description}</p>
+          {model.routeType==="player_detail" && !model.nonPlayerAsset && <PlayerDraftPanel sport="nba" profile={draftPlayerProfile("nba",String(model.path).split("/").filter(Boolean).at(-1))}/>}
 
           {details.length > 0 && (
             <dl>
@@ -698,7 +708,7 @@ const showFilter = renderedLinks.length > 16;
                           <strong>Traded to {event.destination}</strong>
                         </span>
                         <span class="career-history-status">
-                          Canonical record pending
+                          Historical transaction
                         </span>
                       </div>
                     )}
@@ -867,6 +877,7 @@ const showFilter = renderedLinks.length > 16;
           )}
         </>
       )}
+      {nbaDraftEnabled && model.routeType==="trade_detail" && canonicalTrade && <GmDecisionLinks league="nba" kind="trade" slug={canonicalTrade.slug}/>}
     </main>
   <script is:inline>
     (() => {

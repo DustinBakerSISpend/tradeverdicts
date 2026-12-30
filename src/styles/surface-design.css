@@ -1,0 +1,194 @@
+/* Four-sport geometry and typography contract. All color declarations remain
+   with the league styles; no data, visibility, redirects or indexing changes. */
+body[data-tv-surface] {
+  --tv-content-width: 1180px;
+  --tv-gutter: 20px;
+  --tv-top: 42px;
+  --tv-bottom: 72px;
+  --tv-title-size: clamp(2.4rem, 4.8vw, 4rem);
+  --tv-title-line: 1.05;
+  --tv-title-tracking: -.025em;
+  --tv-card-radius: 14px;
+}
+body[data-tv-surface=teams] { --tv-title-size: clamp(2.4rem,6vw,4.8rem); --tv-title-line:.98; --tv-title-tracking:-.055em; }
+body:is([data-tv-surface=trade],[data-tv-surface=player]) { --tv-title-size:clamp(2rem,4vw,3.5rem); --tv-title-line:1.1; }
+body:is([data-tv-surface=draft],[data-tv-surface=gm]) {
+  --tv-content-width:1160px; --tv-gutter:24px; --tv-top:34px; --tv-bottom:64px;
+  --tv-title-size:clamp(2rem,4.2vw,3.4rem); --tv-title-line:1.1; --tv-title-tracking:normal;
+}
+body[data-tv-surface=matchup] {--tv-content-width:900px}
+body[data-tv-surface=year] {--tv-content-width:1120px}
+body[data-tv-surface=search] {--tv-content-width:1120px;--tv-top:42px;--tv-title-size:clamp(2.25rem,4.8vw,4rem)}
+body[data-tv-surface=trust] {--tv-content-width:960px}
+body[data-tv-surface]:not([data-tv-surface=home]) main {
+  box-sizing:border-box;
+  width:100% !important;
+  max-width:var(--tv-content-width) !important;
+  min-width:0;
+  margin:0 auto !important;
+  padding:var(--tv-top) var(--tv-gutter) var(--tv-bottom) !important;
+}
+body[data-tv-surface]:not([data-tv-surface=home]) main h1{
+  font-family:var(--font-data,"Barlow Condensed",Barlow,Arial,sans-serif) !important;
+  font-weight:700 !important;
+  font-size:var(--tv-title-size) !important;
+  line-height:var(--tv-title-line) !important;
+  letter-spacing:var(--tv-title-tracking) !important;
+  overflow-wrap:anywhere;
+}
+/* The search form deliberately becomes compact after a query. */
+body[data-tv-surface=search] main.search-active h1 {
+  font-size:clamp(1.3rem,2.6vw,1.8rem) !important;
+  letter-spacing:normal !important;
+}
+body[data-tv-surface=search] main.search-active {padding-top:28px !important}
+body[data-tv-surface] main :is(button,input,select,textarea) {font-family:var(--font-body,Barlow,Arial,sans-serif)}
+body[data-tv-surface] main :is(h2,h3,h4) {font-family:var(--font-data,"Barlow Condensed",Barlow,Arial,sans-serif)}
+body[data-tv-surface] main :is(.description,.lede,.hero-copy,.lead) {
+  line-height:1.6;
+}
+body[data-tv-surface] main :is(.analysis,.methodology,.draft-methodology,.trade-editorial-sections) p{
+  font-family:var(--font-body,Barlow,Arial,sans-serif);
+  line-height:1.65;
+}
+body[data-tv-surface] main :is(.analysis,.methodology,.draft-methodology,.trade-editorial-sections) p+p{margin-block-start:1em}
+body[data-tv-surface=trade] main :is(.asset-panel,.team-panel,.mlb-trade-shell .mlb-card,.mlb-card.mlb-grade-card){border-radius:var(--tv-card-radius)}
+body[data-tv-surface=trade] main :is(.scoreboard,.trade-assets,.mlb-score-grid){gap:16px !important}
+body[data-tv-surface=trade] main :is(.scoreboard,.mlb-score-grid) h2{font-size:1.5rem;line-height:1.2}
+body[data-tv-surface=trade] main :is(.trade-hero,.mlb-hero){margin-bottom:32px}
+body[data-tv-surface=trade] main :is(.trade-hero,.mlb-hero) p:not(.trade-verdict-label){font-size:1rem;line-height:1.6}
+body[data-tv-surface=trade] main .tv-analysis-card-panel .tv-analysis-card p{font-size:1rem;line-height:1.65}
+/* Harmonize primary archive headers without stripping league-themed panels
+   elsewhere. NHL's old all-purpose shell was wider and used very large weights. */
+body:is([data-tv-surface=archive],[data-tv-surface=team],[data-tv-surface=player],[data-tv-surface=players],[data-tv-surface=year],[data-tv-surface=matchup],[data-tv-surface=matchup-detail],[data-tv-surface=ranking]) main.nhl-shell .page-heading {
+  box-shadow:none;border:0;background:none;padding:0;margin-bottom:12px;
+}
+body[data-tv-surface] main.nhl-shell :is(.page-heading,.archive-year-box) .hero-actions {justify-content:flex-start}
+body[data-tv-surface] main.nhl-shell :is(.page-heading,.archive-year-box) .lede {font-size:1rem;line-height:1.6}
+body[data-tv-surface] main .page-heading > .nhl-team-badge {display:inline-flex;vertical-align:middle;width:44px;height:44px}
+body[data-tv-surface=players] main :is(.player-grid,.mlb-grid.mlb-player-directory,.nhl-player-directory .team-grid){
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:12px !important;
+}
+body[data-tv-surface=players] main :is(.player-card,.mlb-player-tile,.nhl-player-directory .team-tile){
+  display:flex; flex-direction:column; align-items:flex-start;justify-content:center;gap:7px;
+  min-height:75px; min-width:0; padding:16px !important;border-radius:12px;
+}
+body[data-tv-surface=players] main :is(.player-card,.mlb-player-tile,.nhl-player-directory .team-tile) strong{
+  font:bold 1rem/1.3 var(--font-body,Barlow,Arial,sans-serif);
+  overflow-wrap:anywhere;
+}
+body[data-tv-surface=players] main :is(.player-card,.mlb-player-tile,.nhl-player-directory .team-tile) :is(small,span){
+  font-size:.88rem;line-height:1.3;white-space:normal;
+}
+body[data-tv-surface=players] main :is(.alphabet,.nhl-alphabet){gap:8px;flex-wrap:wrap}
+body[data-tv-surface=players] main .mlb-centered-hero{text-align:left}
+body[data-tv-surface=players] main .mlb-centered-hero p{margin-inline:0}
+body[data-tv-surface=players] main .mlb-centered-hero .mlb-actions{justify-content:flex-start}
+body[data-tv-surface=players] main :is(.search-panel input,.mlb-input,#nhl-player-filter) {min-height:48px;font-size:1rem}
+body[data-tv-surface=players] main :is(.directory-section,.mlb-card,.nhl-player-directory)>h2{font-size:1.5rem;line-height:1.2}
+body[data-tv-surface=search] main.nhl-shell .page-heading {border-radius:24px;padding:44px}
+body[data-tv-surface=search] main.nhl-shell .page-heading .lede{font-size:1rem;line-height:1.6}
+body[data-tv-surface=search] main.nhl-shell .panel:has(#nhl-search-form){padding:30px;border-radius:24px}
+body[data-tv-surface=search] main.nhl-shell .searchbar{margin:0 0 16px;max-width:100%}
+body[data-tv-surface=search] main.nhl-shell :is(input[type=search],select,button){min-height:54px;border-radius:16px}
+body[data-tv-surface=matchup] main .pair-form :is(select,button){min-height:48px}
+body[data-tv-surface=draft] main.draft-shell,body[data-tv-surface=gm] main.gm-shell{align-self:stretch}
+@media(max-width:1000px){
+  body[data-tv-surface=players] main :is(.player-grid,.mlb-grid.mlb-player-directory,.nhl-player-directory .team-grid){grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
+@media(max-width:760px){
+  body[data-tv-surface]{--tv-gutter:12px;--tv-top:26px;--tv-bottom:50px}
+  body:is([data-tv-surface=draft],[data-tv-surface=gm]) {--tv-gutter:16px;--tv-top:22px;--tv-bottom:42px}
+  body[data-tv-surface=players] main :is(.player-grid,.mlb-grid.mlb-player-directory,.nhl-player-directory .team-grid){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  body[data-tv-surface=search] main.nhl-shell .page-heading,body[data-tv-surface=search] main.nhl-shell .panel:has(#nhl-search-form){padding:22px}
+  body[data-tv-surface=search] main.search-active {padding-top:18px !important}
+}
+@media(max-width:520px){
+  body[data-tv-surface=players] main :is(.player-grid,.mlb-grid.mlb-player-directory,.nhl-player-directory .team-grid){grid-template-columns:1fr !important}
+  body[data-tv-surface=players] main :is(.alphabet,.nhl-alphabet){gap:6px}
+}
+
+body[data-tv-surface=team] main :is(.stats-grid,.nba-team-stats,.nhl-team-stats,.mlb-outcomes>.mlb-statline:not(.mlb-outcome-secondary)){
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+ margin-block:16px !important;
+}
+body[data-tv-surface=team] main .mlb-outcomes{max-width:none}
+body[data-tv-surface=team] main :is(.stat-card,.nba-team-stat,.nhl-team-stat,.mlb-outcomes>.mlb-statline:not(.mlb-outcome-secondary)>div){
+ min-width:0; padding:20px !important; border-radius:16px; text-align:left;
+}
+body[data-tv-surface=team] main .nhl-team-stat{
+ background:var(--panel);border:1px solid var(--border)
+}
+body[data-tv-surface=team] main .mlb-outcomes>.mlb-statline:not(.mlb-outcome-secondary)>div{display:flex;flex-direction:column-reverse}
+body[data-tv-surface=team] main :is(.stat-card,.nba-team-stat,.nhl-team-stat,.mlb-outcomes>.mlb-statline:not(.mlb-outcome-secondary)>div) span{
+ display:block;font:400 .9rem/1.25 var(--font-body,Barlow,Arial,sans-serif);color:var(--muted);
+}
+body[data-tv-surface=team] main :is(.stat-card,.nba-team-stat,.nhl-team-stat,.mlb-outcomes>.mlb-statline:not(.mlb-outcome-secondary)>div) strong{
+ display:block;font-size:2rem;font-family:var(--font-data,"Barlow Condensed",Barlow,Arial,sans-serif);line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums;
+}
+body[data-tv-surface=team] main .team-archive-percentage{max-width:100%;margin:0 0 18px}
+@media(max-width:760px){
+ body[data-tv-surface=team] main :is(.stats-grid,.nba-team-stats,.nhl-team-stats,.mlb-outcomes>.mlb-statline:not(.mlb-outcome-secondary)){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px}
+ body[data-tv-surface=team] main :is(.stat-card,.nba-team-stat,.nhl-team-stat,.mlb-outcomes>.mlb-statline:not(.mlb-outcome-secondary)>div){padding:15px !important}
+}
+
+/* Archive grids share desktop density and mobile reading order. */
+body[data-tv-surface=ranking] main :is(.blockbuster-grid,.disaster-grid,.trade-grid,.trade-list){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+}
+body[data-tv-surface=ranking] main :is(.blockbuster-card,.disaster-card,.trade-card,.nhl-trade-card){
+ min-width:0;border-radius:14px;padding:18px;
+}
+body[data-tv-surface=ranking] main :is(.blockbuster-card,.disaster-card,.trade-card,.nhl-trade-card) :is(h2,h3){
+ font-size:1.4rem;line-height:1.2;
+}
+body[data-tv-surface=year] main :is(.year-buttons,.year-grid,.mlb-year-grid){
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;
+}
+body[data-tv-surface=year] main :is(.year-button,.year-grid>.team-tile,.mlb-year-tile){min-height:60px}
+body:is([data-tv-surface=team],[data-tv-surface=player],[data-tv-surface=matchup-detail]) main.nhl-shell .trade-grid{
+ grid-template-columns:1fr;
+}
+@media(max-width:760px){
+ body[data-tv-surface=ranking] main :is(.blockbuster-grid,.disaster-grid,.trade-grid,.trade-list){grid-template-columns:1fr;gap:12px}
+ body[data-tv-surface=year] main :is(.year-buttons,.year-grid,.mlb-year-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr))}
+}
+
+/* One grade badge in every league, based on the NHL archive card. */
+body main [data-tv-grade] {
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  box-sizing:border-box;flex:none;vertical-align:middle;white-space:nowrap;
+  padding:3px 6px !important;min-width:30px;min-height:35px;width:auto !important;height:auto !important;
+  border:0 !important;border-radius:5px !important;
+  font:900 1.8rem/1 var(--font-data,"Barlow Condensed",Barlow,Arial,sans-serif) !important;
+  color:#fff !important;background:#27303c !important;text-shadow:none !important;letter-spacing:0 !important;
+  text-align:center !important;margin:0 !important;
+}
+body main [data-tv-grade^="A"] {background:#225c43 !important}
+body main [data-tv-grade^="B"] {background:#305e4c !important}
+body main [data-tv-grade^="C"] {background:#786125 !important}
+body main [data-tv-grade^="D"],body main [data-tv-grade^="F"] {background:#772f39 !important}
+body main :is(.scoreboard,.mlb-score-grid,.verdict-card,.gm-verdict) [data-tv-grade],
+body main [data-tv-grade].large {font-size:3rem !important;padding:8px 14px !important;min-width:62px;min-height:62px}
+body main .mini-grades > b {background:var(--panel-2) !important;display:inline-flex;align-items:center;gap:4px;padding:3px 5px !important;border:1px solid var(--border);border-radius:8px}
+body main .mini-grades > b > [data-tv-grade] {font-size:1.4rem !important;min-height:28px;min-width:24px}
+body main .mlb-row-grade {background:var(--panel-2) !important;color:var(--text) !important;border:1px solid var(--border)}
+body main .tv-ranking-card {
+ display:grid !important;gap:10px !important;align-content:start;
+ min-width:0;border:1px solid var(--border) !important;border-radius:14px !important;
+ padding:18px !important;background:var(--panel) !important;color:var(--text) !important;
+ text-decoration:none !important;overflow-wrap:anywhere;transform:none !important;box-shadow:none !important
+}
+body main .tv-ranking-card:hover,body main .tv-ranking-card:focus-visible{border-color:var(--accent) !important;background:var(--panel-2) !important}
+body main .tv-ranking-card :is(h2,h3){font:700 1.4rem/1.2 var(--font-data) !important;margin:0 !important;letter-spacing:normal !important;color:var(--text) !important}
+body main .tv-ranking-card > p{font:400 1rem/1.45 var(--font-body) !important;margin:0 !important;color:var(--muted) !important}
+body main .tv-rank-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:.83rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+body main .tv-rank-clubs{display:flex;flex-wrap:wrap;gap:7px}
+body main .tv-rank-club{display:flex;align-items:center;gap:6px;border-radius:8px;padding:3px 7px;background:var(--panel-2);border:1px solid var(--border);font-size:.84rem;font-weight:700;max-width:100%;min-width:0}
+body main .tv-rank-club :is(img,.team-logo,.mlb-team-badge){width:30px;height:30px;object-fit:contain;flex:none}
+body main .tv-rank-read{color:var(--accent);font-weight:800;font-size:.85rem}
+@media(max-width:520px){body main [data-tv-grade]{font-size:1.5rem !important;min-height:30px}body main [data-tv-grade].large,body main :is(.scoreboard,.mlb-score-grid,.verdict-card) [data-tv-grade]{font-size:2.6rem !important;min-height:50px}body main .tv-rank-top{flex-wrap:wrap}}
+
+body main [data-tv-grade="Not graded"],body main [data-tv-grade="Pending"],body main [data-tv-grade="Review"] {font-size:1rem !important;min-height:28px;max-width:100%}

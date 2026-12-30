@@ -1,17 +1,13 @@
 ---
 import TeamWinPercentage from "../../components/TeamWinPercentage.astro";
-const {stats,showWinPercentage=false,showSecondary=true}=Astro.props;
+const {stats,showWinPercentage=false}=Astro.props;
 const primary=[['total','Trades'],['wins','Wins'],['losses','Losses'],['even','Even']];
-const secondary=[['notApplicable','N/A'],['pending','Pending'],['review','Review']];
 ---
 <div class="mlb-outcomes">
  <div class="mlb-statline">
  {primary.map(([k,label])=><div data-mlb-stat={k}><strong>{stats[k].toLocaleString('en-US')}</strong><span>{label}</span></div>)}
  </div>
  {showWinPercentage&&<TeamWinPercentage {stats}/>}
- {showSecondary&&<div class="mlb-statline mlb-outcome-secondary">
- {secondary.map(([k,label])=><div data-mlb-stat={k}><strong>{stats[k].toLocaleString('en-US')}</strong><span>{label}</span></div>)}
- </div>}
 </div>
 <style>
  .mlb-outcome-secondary{margin-top:8px;padding-top:6px;border-top:1px solid var(--mlb-border)}

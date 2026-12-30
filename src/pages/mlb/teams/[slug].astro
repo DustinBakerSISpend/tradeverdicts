@@ -7,4 +7,4 @@ const {k,rows}=Astro.props;
 const name=teamArchiveDisplayName(k);
 const stats=outcomes(k,rows);
 ---
-<MlbArchive heading={name+' Trade History'} description={'Explore '+rows.length+' recorded trades and acquisitions involving '+name+', organized by year with grades and sources.'} subtitle={categoryLabel(k)+' · Wins, losses and even results compare grades. N/A means the grades cannot be compared; Pending and Review indicate the available grades cannot yet settle a comparison.'} rows={rows} related={relatedTeams(k)} stats={stats} teamSlug={k}/>
+<MlbArchive heading={name+' Trade History'} description={'Explore '+rows.length+' recorded trades and acquisitions involving '+name+', organized by year with grades and sources.'} subtitle={categoryLabel(k)+' · Wins, losses and even results reflect the trades with grades for both sides.'} rows={rows} related={relatedTeams(k)} stats={stats} teamSlug={k}/>

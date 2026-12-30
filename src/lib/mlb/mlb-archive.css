@@ -110,3 +110,16 @@ body[data-league="mlb"] .mlb-related-trades .mlb-related-card{padding:14px;displ
 body[data-league="mlb"] .mlb-related-card h3{font-size:1.15rem;line-height:1.2;margin:6px 0}
 body[data-league="mlb"] .mlb-related-card small{color:var(--mlb-muted)}
 body[data-league="mlb"] .mlb-related-card:focus-visible{outline:2px solid var(--accent)}
+
+/* Each grade includes the actual era team name, not only a modern abbreviation. */
+body[data-league="mlb"] .mlb-row-grade{gap:6px}
+body[data-league="mlb"] .mlb-grade-team-name{font-family:var(--font-body);font-size:.77rem;color:var(--text);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+body[data-league="mlb"] .mlb-row-status{max-width:440px}
+body[data-league="mlb"] .mlb-card[id^="year-"],body[data-league="mlb"] [id^="surname-"]{scroll-margin-top:100px}
+@media(max-width:900px){body[data-league="mlb"] .mlb-row-status{max-width:320px}}
+@media(max-width:760px){body[data-league="mlb"] .mlb-row-status{max-width:100%}}
+
+/* Partner cards are separate blocks; only year links belong in the year grid. */
+body[data-league="mlb"] .mlb-trade-partners, body[data-league="mlb"] .mlb-trade-years{width:100%;min-width:0;box-sizing:border-box}
+body[data-league="mlb"] .mlb-partner-links .mlb-button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal}
+body[data-league="mlb"] .mlb-year-jump{grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr))}

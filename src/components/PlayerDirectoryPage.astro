@@ -1,4 +1,5 @@
 ---
+import {draftPlayersEnabled} from "../lib/draft/player-integration.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   getPlayerDirectoryPageHref,
@@ -13,7 +14,7 @@ const {
 
 const pageTitle =
   currentPage === 1
-    ? "NFL Player Trade Directory | TradeVerdicts"
+    ? draftPlayersEnabled?"NFL Player Draft and Trade Directory | TradeVerdicts":"NFL Player Trade Directory | TradeVerdicts"
     : `NFL Player Trade Directory — Page ${currentPage} | TradeVerdicts`;
 
 const description =
@@ -64,11 +65,11 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
     <section class="hero">
       <p class="eyebrow">NFL Player Trade Index</p>
-      <h1>Player Trade Directory</h1>
+      <h1>{draftPlayersEnabled?"Player Draft and Trade Directory":"Player Trade Directory"}</h1>
 
       <p class="lede">
         Browse and search all {totalPlayers.toLocaleString("en-US")} players
-        connected to public NFL trades.
+        {draftPlayersEnabled?"in the NFL draft and trade archives.":"connected to public NFL trades."}
       </p>
 
       <div class="search-panel">
@@ -80,7 +81,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
           autocomplete="off"
         />
         <p>
-          Search results and the paginated list below use the same complete public-trade player archive.
+          Search results and the paginated list below use the same complete player archive.
           Typing a name clears any active letter filter; choosing a letter clears the text search.
         </p>
       </div>
@@ -128,11 +129,9 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
       <div class="player-grid">
         {rows.map((player) => (
           <a class="player-card" href={`/players/${player.slug}/`}>
-            <strong>{player.name}</strong>
+            <strong>{player.name}{player.disambiguation&&<small> ({player.disambiguation})</small>}</strong>
             <span>
-              {player.tradeCount} related trade record{
-                player.tradeCount === 1 ? "" : "s"
-              }
+              {player.tradeCount} related trade record{player.tradeCount === 1 ? "" : "s"}{player.draftCount? " · "+player.draftCount+" draft selection"+(player.draftCount===1?"":"s"):""}
             </span>
           </a>
         ))}
@@ -236,9 +235,10 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     link.href = `/players/${player.slug}/`;
 
     const name = document.createElement("strong");
-    name.textContent = player.name;
+    name.textContent = player.name+(player.disambiguation?" ("+player.disambiguation+")":"");
 
     link.append(name);
+    if(player.draftCount){const small=document.createElement("span");small.textContent=player.tradeCount+" trade"+(player.tradeCount===1?"":"s")+" · "+player.draftCount+" draft selection"+(player.draftCount===1?"":"s");link.append(document.createTextNode(" "),small);}
     return link;
   }
 
@@ -257,7 +257,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
       const matches = rows.filter((player) => {
         const queryMatch =
-          !query || normalize(player.name).includes(query);
+          !query || [player.name,...(player.aliases||[])].some(n=>normalize(n).includes(query));
         const letterMatch =
           !activeLetter || player.lastInitial === activeLetter;
 
@@ -474,7 +474,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     gap: 12px;
   }
 
-  .player-card {
+  .player-grid :global(.player-card) {
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -486,16 +486,16 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     text-decoration: none;
   }
 
-  .player-card:hover {
+  .player-grid :global(.player-card:hover) {
     border-color: var(--accent);
     transform: translateY(-1px);
   }
 
-  .player-card strong {
+  .player-grid :global(.player-card strong) {
     line-height: 1.3;
   }
 
-  .player-card span {
+  .player-grid :global(.player-card span) {
     color: var(--muted);
     font-size: 0.88rem;
   }

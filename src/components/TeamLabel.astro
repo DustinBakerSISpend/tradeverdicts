@@ -1,11 +1,12 @@
 ---
+import {readerGradeLanguage} from "../utils/readerCopy.mjs";
 import TeamLogo from "./TeamLogo.astro";
 import { resolveTeamLogo, teamLogoRegistry } from "../utils/teamLogos.mjs";
 
 // Decorate only full team names already present in a structured UI label.
 // Never rewrite editorial prose, infer from nicknames, or invent participants.
 const { text = "", league = "nfl", teamSlugs = [], season } = Astro.props;
-const label = String(text ?? "");
+const label = readerGradeLanguage(text);
 const marks = [...new Set(teamSlugs)].flatMap(teamSlug => {
   const name = teamLogoRegistry[league]?.[teamSlug]?.name;
   if (!name || !resolveTeamLogo({ league, teamSlug, season })) return [];

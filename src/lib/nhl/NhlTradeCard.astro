@@ -1,14 +1,19 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
 import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
-import {displayTeam,formatDate,gradeClass} from "./model.mjs";
+import {displayTeam,formatDate,gradeClass,teamMap} from "./model.mjs";
+import {sameEraName} from "../../utils/archiveDiscovery.mjs";
 import {cleanReaderHeading,cleanReaderCopy} from "../../utils/readerCopy.mjs";
-const {trade,featured=false}=Astro.props;
+const {trade,featured=false,compact=false}=Astro.props;
+const fullCopy=cleanReaderCopy(trade.summary);
+const limit=featured?320:225;
+const excerpt=fullCopy.length<=limit?fullCopy:fullCopy.slice(0,limit).replace(/\s+\S*$/u,"")+"?";
 ---
 <a class:list={["nhl-trade-card",featured&&"featured"]} href={"/nhl/trades/"+trade.slug+"/"}>
  <div class="top"><time datetime={trade.date}>{formatDate(trade.date)}</time>{trade.blockbuster&&<span>Blockbuster</span>}</div>
- <div class="trade-clubs">{trade.teams.map(k=><span class="club"><NhlTeamBadge teamSlug={k} teamLabel={displayTeam(k,trade)}/><span>{displayTeam(k,trade)}</span>{trade.grades?.[k]&&<b class:list={["grade",gradeClass(trade.grades[k])]}>{trade.grades[k]}</b>}</span>)}</div>
+ <div class="trade-clubs">{trade.teams.map(k=><span class="club">{sameEraName(teamMap.get(k)?.name,displayTeam(k,trade))&&<NhlTeamBadge teamSlug={k} teamLabel={teamMap.get(k)?.name}/>}<span>{displayTeam(k,trade)}</span>{publicGrade(trade.grades[k])&&<b class:list={["grade",gradeClass(trade.grades[k])]} aria-label={displayTeam(k,trade)+" grade "+trade.grades[k]} data-tv-grade={trade.grades[k]}>{trade.grades[k]}</b>}</span>)}</div>
  <h3>{cleanReaderHeading(trade.headline)}</h3>
- <p>{cleanReaderCopy(trade.summary)}</p>
+ {!compact&&<p>{excerpt}</p>}
  <span class="read">Read verdict &rarr;</span>
 </a>
 <style>

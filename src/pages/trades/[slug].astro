@@ -1,5 +1,8 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
+import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
 import { cleanReaderHeading, cleanReaderCopy, readerSourceLabel, cleanReaderAsset } from "../../utils/readerCopy.mjs";
+import { tradeSourceLinks } from "../../utils/tradeSources.mjs";
 import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { splitNflAnalysis, groupAnalysisBlocks } from "../../utils/tradeAnalysisCards.mjs";
@@ -199,6 +202,7 @@ export function getStaticPaths() {
   });
 }
 const { trade, playerLinks = [], relatedTrades = [], pageTitle, override, tradeEligibility } = Astro.props;
+const verifiedDraftPicks = import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" ? (await import("../../lib/draft/nfl.js")).draftPicksForTrade(trade.slug) : [];
 const mb042NflPilotSlugs = new Set(["1983-first-round-pick-2-eric-dickerson-houston-oilers-tennessee-titans-1983","2016-1st-round-pick-1st-overall-jared-goff-2016-4th-round-pick-113th-overall-sub"]);
 const showMb042NflLocalPilot =
   import.meta.env.PUBLIC_MB042_NFL_LINEAGE_PILOT === "enabled" &&
@@ -223,43 +227,7 @@ const analysisCards = groupAnalysisBlocks(splitNflAnalysis(trade.analysis));
 // Raw trade identity and numeric season only; never remap historical slugs for artwork.
 const hasTeamLogo = (teamSlug) => Boolean(resolveTeamLogo({ league: "nfl", teamSlug, season: trade.season }));
 
-const sourceUrls = Array.from(
-  new Set(
-    (Array.isArray(trade.sourceUrls) ? trade.sourceUrls : [])
-      .map((value) => String(value || "").trim())
-      .filter(Boolean)
-      .filter((value) => {
-        try {
-          const parsed = new URL(value);
-
-          if (!["http:", "https:"].includes(parsed.protocol)) {
-            return false;
-          }
-
-          const host = parsed.hostname
-            .toLowerCase()
-            .replace(/^www\./, "");
-
-          return !(
-            host === "tradeverdicts.com" ||
-            host.endsWith(".tradeverdicts.com")
-          );
-        } catch {
-          return false;
-        }
-      })
-  )
-);
-
-const sourceLinks = sourceUrls.map((url) => {
-  const parsed = new URL(url);
-  const host = parsed.hostname.replace(/^www\./, "");
-
-  return {
-    url,
-    label: readerSourceLabel(host, url),
-  };
-});
+const sourceLinks = tradeSourceLinks(trade.sourceUrls);
 
 const formatTeamName = getTeamDisplayName;
 
@@ -289,6 +257,8 @@ const escapeRegex = (string) =>
 const playerMap = new Map(playerLinks.map((player) => [player.name, player.slug]));
 const sortedPlayerNames = [...playerMap.keys()].sort((a, b) => b.length - a.length);
 
+
+const cleanOfficialAssetName = value => cleanReaderAsset(value).replace(/David Howard \(a\) \/ Davie Howard/g, 'David Howard');
 
 const normalizeRenderedAsset = (item) =>
   String(item?.asset || "")
@@ -480,6 +450,7 @@ const teamPairPath =
       </div>
       <h1>{heroTitle}</h1>
       {readableTradeParagraphs(heroSummary).map(paragraph => <p>{paragraph}</p>)}
+      {verifiedDraftPicks.length>0 && <section style="margin-top:16px;border:1px solid #324967;border-radius:10px;padding:14px;background:#141e2f"><h2 style="font-size:1.15rem;margin:0 0 8px">Draft pick grades</h2><div style="display:flex;flex-wrap:wrap;gap:8px">{verifiedDraftPicks.map(p=><a href={p.path} style="padding:8px 12px;border:1px solid #5278ad;border-radius:8px;color:#b8d5ff;text-decoration:none;font-weight:700">{p.name} · {p.year} · Pick {p.pick} · {publicGrade(p.grade||"N/A")&&<b data-tv-grade={p.grade||"N/A"}>{p.grade||"N/A"}</b>}</a>)}</div></section>}
 
       <div class="badges">
         <span>{formatDate(trade.tradeDate)}</span>
@@ -508,16 +479,17 @@ const teamPairPath =
           </h2>
 
           <ul>
+            {!getUniqueAssetsForTeam(trade, team).length && <li>Return not established in the available record.</li>}
             {getUniqueAssetsForTeam(trade, team).map((item) => (
               <li>
                 <span class="asset-type">{item.type}</span>
                 {renderAssetWithPlayerLinks(cleanReaderAsset(item.asset)).map((part) =>
                   part.type === "player" ? (
                     <a class="player-link" href={`/players/${part.slug}/`}>
-                      {part.value}
+                      {cleanOfficialAssetName(part.value)}
                     </a>
                   ) : (
-                    <span>{part.value}</span>
+                    <span>{cleanOfficialAssetName(part.value)}</span>
                   )
                 )}
               </li>
@@ -533,9 +505,7 @@ const teamPairPath =
           <h2>
             <a href={getTeamHref(team)}>{hasTeamLogo(team) && <TeamLogo league="nfl" teamSlug={team} season={trade.season} />}{formatTeamName(team)}</a>
           </h2>
-          <div class={`grade ${trade.grades[team] === "D" || trade.grades[team] === "F" ? "bad" : ""}`}>
-            {trade.grades[team]}
-          </div>
+          {publicGrade(trade.grades[team])&&<div class={`grade ${trade.grades[team] === "D" || trade.grades[team] === "F" ? "bad" : ""}`} data-tv-grade={trade.grades[team]}>{trade.grades[team]}</div>}
         </div>
       ))}
     </section>
@@ -553,7 +523,7 @@ const teamPairPath =
           <>
             <div class="tv-analysis-heading">
               <h2>Trade Analysis</h2>
-              {trade.verdict && <strong class="tv-analysis-badge">{trade.verdict}</strong>}
+              {cleanReaderCopy(trade.verdict) && <strong class="tv-analysis-badge">{cleanReaderCopy(trade.verdict)}</strong>}
             </div>
             <div class="analysis-sections tv-analysis-grid">
               {analysisCards.map(card => (
@@ -604,6 +574,7 @@ const teamPairPath =
         <p>{formatDate(tradeDate)} - {reason}</p>
       </a>)}</div>
     </section>}
+    <GmDecisionLinks league="nfl" kind="trade" slug={trade.slug}/>
   </main>
 </BaseLayout>
 

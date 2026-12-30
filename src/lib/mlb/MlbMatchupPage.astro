@@ -1,13 +1,23 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
+import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
 import MlbBreadcrumbs from "./MlbBreadcrumbs.astro";
-import {currentTeams,teamLabel,teamPath,tradePath,getDate,displayGrade,rawArchiveKey,label,compare} from "./archive-data.mjs";
+import {currentTeams,teamLabel,teamPath,tradePath,getDate,displayGrade,rawArchiveKey,label,compare,getYear,gradeOrder,assessmentClass} from "./archive-data.mjs";
+import {pairSummary,sameEraName} from "../../utils/archiveDiscovery.mjs";
 const {pair=null}=Astro.props;
 const keys=pair?.keys||[];
 const names=keys.map(teamLabel);
+const currentBySlug=new Map(currentTeams.map(t=>[t.slug,t.name]));
+const eraMark=(t,k)=>sameEraName(currentBySlug.get(rawArchiveKey(t,k)),label(t,k));
 const options=[...currentTeams,...keys.filter(k=>!currentTeams.some(t=>t.slug===k)).map(k=>({slug:k,name:teamLabel(k)}))].sort((a,b)=>a.name.localeCompare(b.name));
 const rows=pair?[...pair.rows].sort(compare):[];
+const comparison=pair?pairSummary(rows,keys,gradeOrder,(t,k)=>assessmentClass(t)==="review"?null:t.grades?.[t.teams.find(x=>rawArchiveKey(t,x)===k)],getYear):null;
+const yearCounts=new Map();for(const t of rows){const y=getYear(t);if(y)yearCounts.set(y,(yearCounts.get(y)||0)+1);}
+const yearSeen=new Set();
+const firstYear=t=>{const y=getYear(t);if(!y||yearSeen.has(y))return undefined;yearSeen.add(y);return "year-"+y;};
+
 const title=pair?names.join(" and ")+" Trade History":"MLB Team-to-Team Trade History";
 const description=pair?"Browse "+rows.length+" recorded trade"+(rows.length===1?"":"s")+" between "+names[0]+" and "+names[1]+", with dates, details and grades.":"Select two current MLB franchises and browse their complete trade history.";
 const assetType=t=>({"ptbnl":"Player to be named","cash":"Cash","player":"Player","rights":"Rights","international_bonus_pool":"Bonus pool money"}[t]||String(t||"asset").replaceAll("_"," "));
@@ -34,16 +44,22 @@ const assetType=t=>({"ptbnl":"Player to be named","cash":"Cash","player":"Player
  {pair ? <article class="pair-result" data-pair-result>
   <div class="result-heading"><div><p class="panel-label">MATCHUP ARCHIVE</p><h2><MlbTeamBadge teamSlug={keys[0]} allowCurrentFranchiseMark={true}/> {names[0]} vs. <MlbTeamBadge teamSlug={keys[1]} allowCurrentFranchiseMark={true}/> {names[1]}</h2><p>{rows.length.toLocaleString()} recorded {rows.length===1?"trade":"trades"}, newest first.</p></div><strong>{rows.length.toLocaleString()} {rows.length===1?"trade":"trades"}</strong></div>
   <nav class="related-teams" aria-label="Team archives">{keys.map(k=><a href={teamPath(k)}><MlbTeamBadge teamSlug={k} allowCurrentFranchiseMark={true}/>{teamLabel(k)} trade history</a>)}</nav>
+  {comparison&&<section class="matchup-overview"><h3>Matchup at a Glance</h3>
+   <p>{rows.length.toLocaleString()} recorded {rows.length===1?"trade":"trades"}{comparison.first&&<>{comparison.first===comparison.last?" in "+comparison.first:" from "+comparison.first+" through "+comparison.last}</>}.{comparison.peak&&<> The busiest decade was the {comparison.peak[0]}s, with {comparison.peak[1]} {comparison.peak[1]===1?"trade":"trades"}.</>}</p>
+   {comparison.comparable>0&&<><div class="matchup-record"><div><strong>{comparison.wins[0]}</strong><span>{names[0]} higher grade</span></div><div><strong>{comparison.ties}</strong><span>Equal grades</span></div><div><strong>{comparison.wins[1]}</strong><span>{names[1]} higher grade</span></div></div><p>Comparison uses trades graded for both clubs ({comparison.comparable} of {rows.length}).</p></>}
+   {comparison.largest.some(Boolean)&&<ul class="matchup-notable">{comparison.largest.map((t,i)=>t&&<li><b>Largest grade gap favoring {names[i]}:</b> <a href={tradePath(t)}>{t.headline}</a></li>)}</ul>}
+  </section>}
+  {yearCounts.size>1&&<section class="matchup-year-navigation"><h3>Browse Trades by Year</h3><nav aria-label="Jump to matchup trades by year">{[...yearCounts].map(([y,n])=><a href={"#year-"+y}>{y} ({n})</a>)}</nav></section>}
   <ol class="trade-list">
-  {rows.map(t=><li class="matchup-trade-card" data-trade-id={t.id} data-trade-slug={t.slug}>
-   <div class="trade-meta"><time>{getDate(t)}</time>{t.verdict&&<span class="trade-verdict">{t.verdict}</span>}</div>
-   <h3><MlbTeamBadge teamSlug={keys[0]} allowCurrentFranchiseMark={true}/> <MlbTeamBadge teamSlug={keys[1]} allowCurrentFranchiseMark={true}/> {t.headline}</h3>
+  {rows.map(t=><li id={firstYear(t)} class="matchup-trade-card" data-trade-id={t.id} data-trade-slug={t.slug}>
+   <div class="trade-meta"><time>{getDate(t)}</time>{cleanReaderCopy(t.verdict)&&<span class="trade-verdict">{cleanReaderCopy(t.verdict)}</span>}</div>
+   <h3>{t.teams.filter(k=>keys.includes(rawArchiveKey(t,k))&&eraMark(t,k)).map(k=><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>)} {t.headline}</h3>
    <div class="matchup-breakdown">
     {t.teams.length>2&&<p class="multi-team-note">Multi-team trade: all participating teams are shown.</p>}
-    <div class="matchup-grades" aria-label="Trade grades">{t.teams.map(k=><div class="matchup-grade" data-grade-team={k}><div><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>{label(t,k)}</div><strong>{displayGrade(t.grades[k])}</strong></div>)}</div>
-    <div class="matchup-assets" aria-label="Assets received by team">{t.teams.map(k=><section class="matchup-asset-panel" data-receiving-team={k}><h4><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>{label(t,k)} received</h4>{t.assets.some(a=>a.toTeam===k)?<ul>{t.assets.filter(a=>a.toTeam===k).map(a=><li><span class="asset-kind">{assetType(a.type)}</span>{a.asset}{a.selectedPlayer&&" (later selected "+a.selectedPlayer+")"}</li>)}</ul>:<p>No itemized return is established in the available record.</p>}</section>)}</div>
+    <div class="matchup-grades" aria-label="Trade grades">{t.teams.map(k=><div class="matchup-grade" data-grade-team={k}><div>{eraMark(t,k)&&<MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>} {label(t,k)}</div>{publicGrade(displayGrade(t.grades[k]))&&<strong data-tv-grade={displayGrade(t.grades[k])}>{displayGrade(t.grades[k])}</strong>}</div>)}</div>
+    <div class="matchup-assets" aria-label="Assets received by team">{t.teams.map(k=><section class="matchup-asset-panel" data-receiving-team={k}><h4>{eraMark(t,k)&&<MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>} {label(t,k)} received</h4>{t.assets.some(a=>a.toTeam===k)?<ul>{t.assets.filter(a=>a.toTeam===k).map(a=><li><span class="asset-kind">{assetType(a.type)}</span>{a.asset}{a.selectedPlayer&&" (later selected "+a.selectedPlayer+")"}</li>)}</ul>:<p>No itemized return is established in the available record.</p>}</section>)}</div>
    </div>
-   <p>{t.summary||t.description}</p><a class="trade-detail-link" href={tradePath(t)}>Read the full trade verdict &rarr;</a>
+   <a class="trade-detail-link" href={tradePath(t)}>Read the full trade verdict &rarr;</a>
   </li>)}
   </ol>
  </article>:<div id="empty-result" class="empty-result"><h2>Select two teams to begin</h2><p>The complete matchup archive will appear here.</p></div>}
@@ -84,6 +100,16 @@ const a=params.get("first")||params.get("teamA"),b=params.get("second")||params.
 if(a&&b&&valid.has(a)&&valid.has(b)&&a!==b){first.value=a;second.value=b;sync();navigate(true);}else sync();
 </script>
 <style>
+ .matchup-overview,.matchup-year-navigation{margin:18px 0;padding:15px;border:1px solid #2d4135;border-radius:12px;background:#0d1910}
+ .matchup-overview h3,.matchup-year-navigation h3{font-size:1.15rem;margin:0 0 12px;color:#edf3ef}
+ .matchup-record{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+ .matchup-record div{background:#131b17;border:1px solid #2d4135;border-radius:9px;padding:12px;text-align:center;display:grid;gap:4px;overflow-wrap:anywhere}
+ .matchup-record strong{font-size:1.8rem;color:#edf3ef}.matchup-record span{font-size:.8rem;color:#aabdb0}
+ .matchup-notable{padding-left:18px;line-height:1.5}.matchup-notable li+li{margin-top:8px}.matchup-notable a{color:#92bfa0}
+ .matchup-year-navigation nav{display:flex;flex-wrap:wrap;gap:6px}.matchup-year-navigation a{color:#edf3ef;background:#1d3627;border:1px solid #355741;border-radius:7px;padding:6px 9px;font-weight:700;text-decoration:none;font-size:.82rem}
+ .matchup-trade-card[id^="year-"]{scroll-margin-top:100px}
+ @media(max-width:420px){.matchup-record div{padding:8px 4px}.matchup-overview,.matchup-year-navigation{padding:12px}}
+
 
 
   .matchup-page {

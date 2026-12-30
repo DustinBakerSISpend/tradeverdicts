@@ -1,4 +1,6 @@
 ---
+import LeaguePlayerSearchMatches from "../components/LeaguePlayerSearchMatches.astro";
+import {draftPlayersEnabled} from "../lib/draft/player-integration.js";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import tradesData from '../data/nfl/trades.json';
 import { isPublicTrade } from '../utils/publicRecords.js';
@@ -72,6 +74,7 @@ const publicTrades=(Array.isArray(tradesData)?tradesData:tradesData.trades||[]).
         <a href="/search/">Clear search</a>
       </div>
 
+      {draftPlayersEnabled&&<LeaguePlayerSearchMatches sport="nfl"/>}
       <div id="resultsGrid" class="results-grid"></div>
 
       <div id="emptyState" class="empty" hidden>

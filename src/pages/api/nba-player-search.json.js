@@ -1,3 +1,4 @@
+import {mergeDraftDirectoryRows} from "../../lib/draft/player-integration.js";
 import trades from "../../data/nba/trades.json";
 import players from "../../data/nba/players.json";
 import teams from "../../data/nba/teams.json";
@@ -8,15 +9,21 @@ import {
 export const prerender = true;
 
 export function GET() {
-  const rows = createNbaPlayerDirectoryRows({
+  const rows = mergeDraftDirectoryRows("nba",createNbaPlayerDirectoryRows({
     players,
     trades,
     teams,
-  }).map((player) => ({
+  })).map((player) => ({
     name: player.name,
     slug: player.slug,
     lastInitial: player.lastInitial,
     tradeCount: player.tradeCount,
+    draftCount: player.draftCount,
+    draftYear: player.draftYear,
+    draftYears: player.draftYears,
+    draftTeams: player.draftTeams,
+    disambiguation: player.disambiguation,
+    aliases: player.aliases,
   }));
 
   return new Response(`${JSON.stringify(rows)}\n`, {

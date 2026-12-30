@@ -28,7 +28,7 @@ for(const route of globalRoutes){
  if(!nhl){assert(!hasHref(head,"/nhl/"),route+" exposes disabled NHL link");assert(!hasHref(foot,"/nhl/"),route+" exposes disabled NHL footer link");}
 }
 const home=load("/");
-assert(/<title>NFL Trade History, Grades &amp; Verdicts \| TradeVerdicts<\/title>/.test(home)||/<title>NFL Trade History, Grades & Verdicts \| TradeVerdicts<\/title>/.test(home),"Established root NFL title changed");
+assert(/<title>TradeVerdicts \| NFL Trade History, Grades &amp; Verdicts<\/title>/.test(home)||/<title>TradeVerdicts \| NFL Trade History, Grades & Verdicts<\/title>/.test(home),"Branded root NFL title changed");
 assert(/<h1[^>]*>THE NFL TRADE DATABASE<\/h1>/.test(home),"Established NFL H1 changed");
 const cards=element(home,"section","tv-league-explorer");
 assert(cards && hasHref(cards,"/#nfl-trade-database") && hasHref(cards,"/nba/") && hasHref(cards,"/master-search/"),"Root sport cards incomplete");

@@ -32,4 +32,6 @@ for(const r of sourceRows)if(["new","existing","linked"].includes(r.disposition)
 const routes=new Set(nhlRoutes().map(r=>"/nhl/"+(r.params.path?r.params.path+"/":"")));
 for(const [old,newPath] of Object.entries(redirects)){assert.ok(!routes.has(old),"Duplicate path remains "+old);assert.ok(routes.has(newPath),"Missing redirect target "+newPath)}
 assert.ok(Object.values(draftAnchors).every(a=>a.playerIds.length===1),"A verified draft slot is associated with multiple player identities");
+assert.ok(Object.values(draftAnchors).every(a=>a.names.every(n=>!/[\uFFFD]|\u00c3[\u0080-\u00bf]/u.test(n))),"A verified draft name contains malformed encoding");
+assert.ok(draftAnchors["1996:19"].names.includes("Matthieu Desc\u00f4teaux"),"1996 selection spelling regressed");
 console.log(JSON.stringify({draftIdentityChecks:Object.keys(draftAnchors).length,status:"PASSED",trades:model.active.length,playerHistories:model.playerRows.length,words,sourceCount,gradeCount,redirects:Object.keys(redirects).length}));

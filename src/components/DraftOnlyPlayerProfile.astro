@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlayerDraftPanel from "./PlayerDraftPanel.astro";
+const {sport,profile}=Astro.props;
+const prefix=sport==="nfl"?"":"/"+sport;
+const league=sport.toUpperCase();
+const title=profile.name+" "+league+" Draft History"+(profile.disambiguation?" ("+profile.firstDraftYear+")":"");
+const draft=profile.drafts[0];
+const description="Explore "+profile.name+"'s "+league+" draft history, including "+draft.year+" selection by the "+draft.team+", draft grades and team classes.";
+const canonical=new URL(prefix+"/players/"+profile.slug+"/",Astro.site).href;
+const schema={"@context":"https://schema.org","@type":"ProfilePage","name":title,"description":description,"url":canonical,"mainEntity":{"@type":"Person","name":profile.name}};
+const bread={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":league,"item":new URL(prefix+"/",Astro.site).href},{"@type":"ListItem","position":2,"name":"Players","item":new URL(prefix+"/players/",Astro.site).href},{"@type":"ListItem","position":3,"name":profile.name,"item":canonical}]};
+---
+<BaseLayout privatePreview={true} title={title+" | TradeVerdicts"} description={description} indexEligible={false} adEligible={false} robots="noindex,nofollow" navigationContext={sport}>
+<script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)}/><script slot="head" type="application/ld+json" set:html={JSON.stringify(bread)}/>
+<main class:list={["player-draft-shell",sport]}>
+<nav aria-label="Breadcrumb"><a href={prefix+"/"}>{league}</a> / <a href={prefix+"/players/"}>Players</a> / {profile.name}</nav>
+<p class="eyebrow">{league} Player History</p><h1>{title}</h1>
+<p class="intro">{profile.name} {profile.draftCount===1?"was selected":"was selected "+profile.draftCount+" times"} in the {league} draft archive. {draft.year}: {draft.team}{draft.pickLabel!=null?" at pick "+draft.pickLabel:""}.</p>
+{profile.disambiguation&&<p>{profile.disambiguation}</p>}
+<PlayerDraftPanel {sport} {profile}/>
+<section class="history"><h2>Trade History</h2>{profile.tradeLinks?.length?<><p>These transactions are linked to the player?s draft selections. A traded draft pick is not the same as a player trade.</p><ul>{profile.tradeLinks.map(t=><li><a href={prefix+"/trades/"+t.slug+"/"}>{t.headline||t.date||"Historical"}{t.kind==="player-trade"?" | Player trade":" | Draft-pick trade verdict"}</a></li>)}</ul></>:<p>No separate verified player-trade records are linked to this profile in TradeVerdicts. The draft pages above include any related pick transactions.</p>}</section>
+<p><a href={prefix+"/players/"}>Browse all {league} players</a> · <a href={prefix+"/draft/"}>All {league} draft grades</a></p>
+</main>
+</BaseLayout>
+<style>
+.player-draft-shell{max-width:1100px;margin:auto;padding:36px 24px 65px;color:#fff}.player-draft-shell nav{margin-bottom:26px;color:#d1d6de}.player-draft-shell nav a{color:#bed2eb}.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#b6c7db}.player-draft-shell h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.1;margin:14px 0}.intro{color:#e1e5ec;line-height:1.6}.mlb .history{background:#16251a;border-color:#42684a}.nhl .history{background:#27181f;border-color:#734454}.mlb nav a,.nhl nav a,.mlb .eyebrow,.nhl .eyebrow{color:#fff}.history{border:1px solid #45556f;border-radius:12px;padding:20px;background:#141b25}.history p{line-height:1.6;color:#d1d6de}.player-draft-shell>p:last-child a{color:#cadcf3}
+</style>

@@ -18,7 +18,7 @@ function card(x) {
     if(s.logo){const im=el('img','search-mark');im.src=s.logo;im.width=29;im.height=25;im.alt='';im.loading='lazy';im.decoding='async';side.append(im);}
     else if(s.code){const badge=el('span','search-mark-fallback',s.code);badge.setAttribute('aria-hidden','true');side.append(badge);}
     side.append(el('span','search-team-name',s.name));
-    if(s.grade!=='Pending'&&s.grade!=='N/A')side.append(el('span','search-team-grade',s.grade));
+    if(/^[A-F](?:[+-])?$/.test(s.grade||'')){const grade=el('span','search-team-grade',s.grade);grade.dataset.tvGrade=s.grade;side.append(grade);}
     sides.append(side);
   }
   a.append(header,sides);

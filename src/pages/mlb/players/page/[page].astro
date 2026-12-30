@@ -1,6 +1,6 @@
 ---
 import MlbPlayerDirectory from "../../../../lib/mlb/MlbPlayerDirectory.astro";
-import {playerCatalog} from "../../../../lib/mlb/archive-data.mjs";
+import {mlbDraftDirectory as playerCatalog} from "../../../../lib/draft/mlb-directory.js";
 export function getStaticPaths(){return Array.from({length:Math.max(0,Math.ceil(playerCatalog.length/120)-1)},(_,i)=>({params:{page:String(i+2)},props:{pageNumber:i+2}}));}
 const {pageNumber}=Astro.props;
 ---

@@ -1,0 +1,9 @@
+---
+import NbaDraftPage from "../../../../../components/NbaDraftPage.astro";
+import {draftYears,yearKey,allTeamSlugs} from "../../../../../lib/draft/nba.js";
+export function getStaticPaths(){
+ if(!import.meta.env.DEV || process.env.NFL_DRAFT_PRIVATE_PREVIEW!=="1")return [];
+ return [...allTeamSlugs.map(team=>({params:{team,year:undefined},props:{kind:"team",teamSlug:team}})),...draftYears.flatMap(d=>d.classes.map(c=>({params:{team:c.teamSlug,year:yearKey(d)},props:{kind:"class",d,c}})))];
+}
+---
+<NbaDraftPage {...Astro.props}/>

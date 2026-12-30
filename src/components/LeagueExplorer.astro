@@ -10,7 +10,7 @@ const sports = [
 ---
 <section class="tv-league-explorer" aria-label="Explore TradeVerdicts by sport">
   <div class="tv-league-intro">
-    <p>Explore the sports trade databases</p>
+    <p>{sports.length === 4 ? "TradeVerdicts: Four sports. One trade archive." : "Explore the TradeVerdicts databases."}</p>
     <a href="/master-search/">Search all sports <span aria-hidden="true">&rarr;</span></a>
   </div>
   <div class="tv-league-cards" style={"--league-count:"+sports.length}>

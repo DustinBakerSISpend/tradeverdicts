@@ -20,8 +20,13 @@ if(!isNhlVisible()){
   const route="/nhl/"+(r.params.path?r.params.path+"/":""),file=path.join(dist,route,"index.html");
   assert.ok(fs.existsSync(file),"Missing NHL page "+route);
   const html=fs.readFileSync(file,"utf8"),policy=getNhlRoutePolicy(route);
-  assert.ok(html.includes('content="'+policy.robots+'"'),"Invalid NHL robots "+route);
-  assert.ok(html.includes('href="https://tradeverdicts.com'+route+'"'),"Missing canonical "+route);
+  const meta=(name,value)=>assert.deepEqual([...html.matchAll(new RegExp('<meta name="'+name+'" content="([^"]*)"','g'))].map(m=>m[1]),[value],"Invalid NHL "+name+" "+route);
+  meta("robots",policy.robots);
+  meta("googlebot",policy.robots);
+  meta("tradeverdicts:index-eligible",String(policy.indexEligible));
+  meta("tradeverdicts:ad-eligible",String(policy.adEligible));
+  assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),["https://tradeverdicts.com"+route],"Invalid canonical "+route);
+  assert.equal((html.match(/<meta name="description" /g)||[]).length,1,"NHL description tag count "+route);
   const title=html.match(/<title>(.*?)<\/title>/s)?.[1];
   const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert.ok(title&&!titles.has(title),"Missing or duplicate NHL title "+route);

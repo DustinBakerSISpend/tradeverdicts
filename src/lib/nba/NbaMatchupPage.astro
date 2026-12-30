@@ -1,4 +1,5 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
@@ -134,7 +135,7 @@ const description=pair?"Browse "+pair.trades.length+" recorded NBA trades betwee
                             {trade.view.grades.map((grade) => (
                               <div class="matchup-grade" data-grade-team={grade.name}>
                                 <div>{grade.logo && <TeamLogo league="nba" teamSlug={grade.slug} season={trade.view.season} />}{grade.name}{grade.subtitle && <small>{grade.subtitle}</small>}</div>
-                                <strong>{grade.grade}</strong>
+                                {publicGrade(grade.grade)&&<strong data-tv-grade={grade.grade}>{grade.grade}</strong>}
                               </div>
                             ))}
                           </div>
@@ -151,7 +152,7 @@ const description=pair?"Browse "+pair.trades.length+" recorded NBA trades betwee
                             </section>
                           ))}
                         </div>
-                        {trade.view.gradeNote && <p class="grade-note">{trade.view.gradeNote}</p>}
+                        
                       </div>
                     )}
                     <p>

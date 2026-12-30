@@ -1,22 +1,24 @@
 ---
+import {draftPlayersEnabled} from "../lib/draft/player-integration.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {isNbaPublicFacing} from "../lib/nba/launch-controls.mjs";
 import {isMlbPublicFacing} from "../lib/mlb/launch-controls.mjs";
 import {isNhlVisible} from "../lib/nhl/launch-controls.mjs";
-const leagues=["nfl",...(isNbaPublicFacing()?["nba"]:[]),...(isMlbPublicFacing()?["mlb"]:[]),...(isNhlVisible()?["nhl"]:[])];
+const gmPreview=import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1";
+const leagues=["nfl",...(isNbaPublicFacing()||draftPlayersEnabled?["nba"]:[]),...(isMlbPublicFacing()?["mlb"]:[]),...(isNhlVisible()?["nhl"]:[])];
 ---
 <BaseLayout title="Master Search | TradeVerdicts" description="Search player and team trade histories across TradeVerdicts." indexEligible={false} adEligible={false}>
 <main class="master-search">
   <section class="search-hero">
     <p class="eyebrow">TradeVerdicts</p>
     <h1>Master Search</h1>
-    <p>Find a player or team across {leagues.map(l=>l.toUpperCase()).join(", ")}. Open any result to explore its trade history.</p>
+    <p>Find a player{gmPreview?", team or general manager":" or team"} across {leagues.map(l=>l.toUpperCase()).join(", ")}. Open any result to explore its {draftPlayersEnabled?"draft and trade history":"trade history"}.</p>
     <form id="master-search-form" role="search">
-      <label for="master-query">Player or team name</label>
+      <label for="master-query">{gmPreview?"Player, team or executive name":"Player or team name"}</label>
       <div class="input-row"><input id="master-query" name="q" type="search" placeholder="Try Nolan Ryan, Minnesota or Lakers" autocomplete="off"/><button type="submit">Search</button></div>
       <div class="filter-row">
         <label>Sport <select id="master-league"><option value="all">All sports</option>{leagues.map(l=><option value={l}>{l.toUpperCase()}</option>)}</select></label>
-        <label>Type <select id="master-type"><option value="all">Players and teams</option><option value="player">Players</option><option value="team">Teams</option></select></label>
+        <label>Type <select id="master-type"><option value="all">{gmPreview?"Players, teams and executives":"Players and teams"}</option><option value="player">Players</option><option value="team">Teams</option>{gmPreview&&<option value="executive">Executives</option>}</select></label>
       </div>
     </form>
     <p id="master-status" aria-live="polite">Enter a name to get started.</p>
@@ -60,13 +62,13 @@ async function render(){
    const section=document.createElement("section");section.className="result-group";section.dataset.sport=sport;
    const head=document.createElement("h2");head.textContent=sport.toUpperCase()+" ("+hits.length+")";section.append(head);
    const list=document.createElement("div");list.className="result-list";section.append(list);
-   if(!hits.length){const empty=document.createElement("p");empty.textContent="No matching players or teams.";list.append(empty);}
+   if(!hits.length){const empty=document.createElement("p");empty.textContent="No matching results.";list.append(empty);}
    const add=(start:number,end:number)=>{
      for(const r of hits.slice(start,end)){
       const a=document.createElement("a");a.className="master-result";a.href=masterResultUrl(r);
-      const title=document.createElement("strong");title.textContent=r.name;
-      const meta=document.createElement("span");meta.textContent=(r.type==="player"?"Player":"Team")+" | "+r.count+" "+(r.count===1?"trade":"trades");
-      a.append(title,meta);list.append(a);
+      const title=document.createElement("strong");title.textContent=r.name+(r.disambiguation?" ("+r.disambiguation+")":"");
+      const meta=document.createElement("span");meta.textContent=(r.type==="executive"?"Executive":r.type==="player"?"Player":"Team")+" | "+[r.count>0?r.count+" "+(r.count===1?"trade":"trades"):null,r.draftCount?r.draftCount+" "+(r.draftCount===1?"draft selection":"draft selections"):null].filter(Boolean).join(" · ");
+      a.append(title,meta);if(/^[A-F](?:[+-])?$/.test(r.grade||"")){const badge=document.createElement("b");badge.dataset.tvGrade=r.grade;badge.textContent=r.grade;badge.setAttribute("aria-label","Grade "+r.grade);a.append(badge)}list.append(a);
      }
    };
    add(0,24);

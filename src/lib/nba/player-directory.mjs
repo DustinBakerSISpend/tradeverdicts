@@ -82,6 +82,7 @@ export function createNbaPlayerDirectoryRows({
         slug,
         lastInitial: getNbaPlayerLastInitial(name),
         tradeCount: tradeIds.length,
+        tradeIds,
       };
     })
     .filter(

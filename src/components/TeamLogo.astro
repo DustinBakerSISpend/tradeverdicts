@@ -1,6 +1,10 @@
 ---
 import { resolveTeamLogo } from '../utils/teamLogos.mjs';
-const { league='nfl', teamSlug, season }=Astro.props;
+const { league='nfl', teamSlug, season, teamLabel='' }=Astro.props;
+const MlbTeamBadge=league==='mlb'?(await import('./MlbTeamBadge.astro')).default:null;
+const NhlTeamBadge=league==='nhl'?(await import('./NhlTeamBadge.astro')).default:null;
 const logo=resolveTeamLogo({league,teamSlug,season});
 ---
-{logo && <img class="team-logo" src={logo} alt="" aria-hidden="true" title={logo.endsWith("/current.png") ? "Modern franchise logo (editorial identifier)" : "Historical team logo"} width="24" height="24" loading="lazy" decoding="async" style="display:inline-block;width:24px;height:24px;flex:0 0 24px;object-fit:contain;vertical-align:middle;margin-inline-end:0.35rem;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0" />}
+{league==="mlb"?<span class="expansion-mark"><MlbTeamBadge {teamSlug} {teamLabel} allowCurrentFranchiseMark={true}/></span>:league==="nhl"?<span class="expansion-mark"><NhlTeamBadge {teamSlug} {teamLabel}/></span>:logo&&<img class="team-logo" src={logo} alt="" aria-hidden="true" title={logo.endsWith("/current.png") ? "Modern franchise logo (editorial identifier)" : "Historical team logo"} width="24" height="24" loading="lazy" decoding="async" style="display:inline-block;width:24px;height:24px;flex:0 0 24px;object-fit:contain;vertical-align:middle;margin-inline-end:0.35rem;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0" />}
+
+<style>.expansion-mark{display:inline-flex;vertical-align:middle;margin-inline-end:.35rem;width:24px;height:24px;align-items:center;justify-content:center}.expansion-mark :global(.mlb-mark-inline),.expansion-mark :global(.nhl-team-badge){width:24px;height:24px;margin:0}</style>

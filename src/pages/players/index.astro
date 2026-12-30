@@ -1,4 +1,5 @@
 ---
+import {mergeDraftDirectoryRows,draftPlayersEnabled} from "../../lib/draft/player-integration.js";
 import PlayerDirectoryPage from "../../components/PlayerDirectoryPage.astro";
 import players from "../../data/nfl/players.json";
 import trades from "../../data/nfl/trades.json";
@@ -8,7 +9,7 @@ import {
   getPlayerDirectoryTotalPages,
 } from "../../utils/playerDirectory.js";
 
-const directoryRows = createPlayerDirectoryRows(players, trades);
+const directoryRows = mergeDraftDirectoryRows("nfl",createPlayerDirectoryRows(players, trades));
 const totalPages = getPlayerDirectoryTotalPages(directoryRows);
 const rows = getPlayerDirectoryPage(directoryRows, 1);
 ---

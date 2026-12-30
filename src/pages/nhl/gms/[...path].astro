@@ -1,0 +1,6 @@
+---
+import GmPage from "../../../components/GmPage.astro";
+import {gmPaths} from "../../../lib/gm/model.js";
+export function getStaticPaths(){return gmPaths("nhl")}
+---
+<GmPage {...Astro.props}/>

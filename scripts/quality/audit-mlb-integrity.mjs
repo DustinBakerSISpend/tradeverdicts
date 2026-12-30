@@ -126,6 +126,15 @@ if(cab?.canonicalAdmission===true){
 }
 const kim=idMap.get('CHAT-PIT-714');
 if(kim)check(kim.duplicateOf==='mlb-b0a355f70bc9588ba9340d12697b6c04','Kim Allen duplicate not redirected');
+// The 2020 Brash PTBNL was resolved on September 17, not a separate trade.
+const brash=idMap.get('CHAT-SEA-84813');
+if(brash?.canonicalAdmission===true){
+ const asset=brash.assets.find(a=>a.playerId===666374);
+ const route='/mlb/trades/'+brash.slug+'/';
+ check(asset?.playerSlug==='matt-brash'&&asset.settlementDate==='2020-09-17'&&asset.fromTeam==='san-diego-padres'&&asset.toTeam==='seattle-mariners','Matt Brash PTBNL lost its verified identity or settlement');
+ check(playerBySlug.get('matt-brash')?.tradeIds?.includes(brash.id),'Matt Brash player profile lost trade backlink');
+ check(brash.seoIndexEligible===true&&indexPaths.has(route)&&brash.gradeNotes?.['seattle-mariners']?.hold===false&&brash.gradeNotes?.['san-diego-padres']?.hold===false,'Resolved Brash trade not eligible for indexing');
+}
 for(const [file,before] of files)check(sha(fs.readFileSync(file))===before,'Audit unexpectedly modified '+file);
 console.log(JSON.stringify({publicTrades:publicTrades.length,redirects:redirects.length,playerProfiles:players.length,...counts,warningCount:warnings.length,warnings,errorCount:errors.length,errors:errors.slice(0,50)},null,2));
 if(errors.length)process.exitCode=1;

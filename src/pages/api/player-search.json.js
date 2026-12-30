@@ -1,3 +1,4 @@
+import {mergeDraftDirectoryRows} from "../../lib/draft/player-integration.js";
 import players from "../../data/nfl/players.json";
 import trades from "../../data/nfl/trades.json";
 import {
@@ -7,7 +8,7 @@ import {
 export const prerender = true;
 
 export function GET() {
-  const rows = createPlayerSearchRows(players, trades);
+  const rows = mergeDraftDirectoryRows("nfl",createPlayerSearchRows(players, trades));
 
   return new Response(JSON.stringify(rows), {
     headers: {

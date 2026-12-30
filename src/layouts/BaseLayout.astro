@@ -1,4 +1,6 @@
 ---
+import "../styles/surface-design.css";
+import {surfaceDesign} from "../utils/surfaceDesign.mjs";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { ADS_SERVING_ENABLED } from "../config/ads.js";
@@ -12,12 +14,14 @@ const {
   adEligible: requestedAdEligible = false,
   robots: requestedRobots = "",
   navigationContext = "nfl",
+  privatePreview = false,
 } = Astro.props;
 const mlbPolicy = navigationContext === "mlb" ? getMlbRoutePolicy(Astro.url.pathname) : null;
 const nhlPolicy = navigationContext === "nhl" ? getNhlRoutePolicy(Astro.url.pathname) : null;
-const indexEligible = (nhlPolicy || mlbPolicy)?.indexEligible ?? requestedIndexEligible;
-const adEligible = (nhlPolicy || mlbPolicy)?.adEligible ?? requestedAdEligible;
-const robots = (nhlPolicy || mlbPolicy)?.robots ?? requestedRobots;
+const privateExtension = privatePreview || (import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && /^(?:\/(?:nba|mlb|nhl))?\/(?:draft|gms)(?:\/|$)|^(?:\/(?:nba|mlb|nhl))?\/teams\/[^/]+\/draft(?:\/|$)/.test(Astro.url.pathname));
+const indexEligible = privateExtension ? false : ((nhlPolicy || mlbPolicy)?.indexEligible ?? requestedIndexEligible);
+const adEligible = privateExtension ? false : ((nhlPolicy || mlbPolicy)?.adEligible ?? requestedAdEligible);
+const robots = privateExtension ? "noindex,nofollow" : ((nhlPolicy || mlbPolicy)?.robots ?? requestedRobots);
 
 if (adEligible && !indexEligible) {
   throw new Error(
@@ -112,7 +116,7 @@ if (
 {Astro.url.pathname === "/" && (
   <>
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="NFL Trade Database | TradeVerdicts" />
+    <meta property="og:title" content="TradeVerdicts | NFL Trade History, Grades & Verdicts" />
     <meta property="og:description" content={homepageSocialDescription} />
     <meta property="og:url" content="https://tradeverdicts.com/" />
     <meta property="og:image" content="https://tradeverdicts.com/social/tradeverdicts-home-card-1200x630.jpg" />
@@ -122,7 +126,7 @@ if (
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Trade Verdicts NFL trade database logo" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="NFL Trade Database | TradeVerdicts" />
+    <meta name="twitter:title" content="TradeVerdicts | NFL Trade History, Grades & Verdicts" />
     <meta name="twitter:description" content={homepageSocialDescription} />
     <meta name="twitter:image" content="https://tradeverdicts.com/social/tradeverdicts-home-card-1200x630.jpg" />
     <meta name="twitter:image:alt" content="Trade Verdicts NFL trade database logo" />
@@ -138,9 +142,17 @@ if (
           set:html={JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
+            "@id": "https://tradeverdicts.com/#website",
             name: "TradeVerdicts",
             alternateName: ["Trade Verdicts"],
             url: "https://tradeverdicts.com/",
+            publisher: {
+              "@type": "Organization",
+              "@id": "https://tradeverdicts.com/#organization",
+              name: "TradeVerdicts",
+              url: "https://tradeverdicts.com/",
+              logo: { "@type": "ImageObject", url: "https://tradeverdicts.com/logo.png" },
+            },
           })}
         />
       )
@@ -154,6 +166,7 @@ if (
     data-ad-eligible={String(Boolean(adEligible))}
     data-ads-enabled={String(Boolean(adsAllowed))}
     data-league={normalizedNavigationContext}
+    data-tv-surface={surfaceDesign(Astro.url.pathname)||undefined}
   >
     <SiteHeader league={normalizedNavigationContext} />
 
@@ -225,6 +238,12 @@ if (
     color: var(--text);
     font-family: var(--font-body);
     min-height: 100vh;
+  }
+
+  /* Reader-facing prose: a reset must never collapse adjacent paragraphs. */
+  main p + p,
+  main :is(.analysis,.analysis-section,.analysis-perspective,.expanded-analysis,.team-expanded-analysis,.trade-editorial-sections,.tv-analysis-card,.methodology,.draft-methodology,.article-body,.article-copy,.article-content,.prose) p + p {
+    margin-block-start: 1em;
   }
 
   /* Condensed type is reserved for the site's sports-data hierarchy. */

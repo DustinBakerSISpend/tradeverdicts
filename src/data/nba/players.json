@@ -29598,7 +29598,30 @@
       "relationshipActivatedAt": "2026-07-24T05:08:47.280Z",
       "relationshipSourceCheckpoint": "444ee18bc383244cabf645f2920d598fd9d61d14",
       "relationshipSourceFreezeSha256": "42af200dae6524919ded3cbda62bdfe2238d3818f3119ad99b99499c5a404238"
-    }
+    },
+    "relationshipReferences": [
+      {
+        "relationshipId": "nba-rel-aed8e517cc9be6cd5d81",
+        "referenceType": "draft_rights",
+        "relationshipRole": "draft-rights-player",
+        "tradeId": "nba-trade-19480701-d3c885366e6b",
+        "canonicalTradeId": "nba-trade-19480701-d3c885366e6b",
+        "tradeSlug": "atlanta-hawks-1948-07-01-d3c885366e6b",
+        "assetId": "ATL-1948-0001-sent-01",
+        "assetReference": "ATL-1948-0001-sent-01",
+        "sourceAssetId": "ATL-1948-0001-sent-01",
+        "sourceTradeId": "ATL-1948-0001",
+        "sourceTeam": "atlanta-hawks",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      }
+    ],
+    "tradeIds": [
+      "nba-trade-19480701-d3c885366e6b"
+    ],
+    "tradeSlugs": [
+      "atlanta-hawks-1948-07-01-d3c885366e6b"
+    ]
   },
   {
     "id": "nba-player-dominique-wilkins-7c91cfbd15",
@@ -56955,13 +56978,16 @@
     "referenceCount": 1,
     "sourceTradeCount": 1,
     "sourceTradeIds": [
-      "ATL-2026-0305"
+      "ATL-2026-0305",
+      "BOS-2025-0216"
     ],
     "canonicalTradeIds": [
-      "nba-trade-20260624-6f8612b94186"
+      "nba-trade-20260624-6f8612b94186",
+      "nba-trade-20250707-73e8b9f3a33c"
     ],
     "referenceTypes": [
-      "draft_rights"
+      "draft_rights",
+      "draft_outcome"
     ],
     "teams": [
       "atlanta-hawks",
@@ -57000,6 +57026,15 @@
         "edgeId": "preview-player-trade-f7ba5b78047e9a",
         "edgeFreezeSha256": "8a2ab6ff2f1940ddf3555ddc8e03dc06610ecf4e10b4b2472f304fd793c3953b",
         "relationshipStatus": "active-frozen-canonical-import"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-20250707-73e8b9f3a33c",
+        "sourceTradeId": "BOS-2025-0216",
+        "assetId": "BOS-2025-0216-sent-02",
+        "assetType": "draft_pick",
+        "tradeDate": "2025-07-07",
+        "displayText": "2026 conditional second-round pick"
       }
     ],
     "pendingRelationshipCount": 0,
@@ -57035,7 +57070,30 @@
       "relationshipActivatedAt": "2026-07-24T05:08:47.280Z",
       "relationshipSourceCheckpoint": "444ee18bc383244cabf645f2920d598fd9d61d14",
       "relationshipSourceFreezeSha256": "42af200dae6524919ded3cbda62bdfe2238d3818f3119ad99b99499c5a404238"
-    }
+    },
+    "relationshipReferences": [
+      {
+        "relationshipId": "nba-rel-2854ad9b17269e9c5164",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-20250707-73e8b9f3a33c",
+        "canonicalTradeId": "nba-trade-20250707-73e8b9f3a33c",
+        "tradeSlug": "boston-celtics-2025-07-07-73e8b9f3a33c",
+        "assetId": "BOS-2025-0216-sent-02",
+        "assetReference": "BOS-2025-0216-sent-02",
+        "sourceAssetId": "BOS-2025-0216-sent-02",
+        "sourceTradeId": "BOS-2025-0216",
+        "sourceTeam": "boston-celtics",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      }
+    ],
+    "tradeIds": [
+      "nba-trade-20250707-73e8b9f3a33c"
+    ],
+    "tradeSlugs": [
+      "boston-celtics-2025-07-07-73e8b9f3a33c"
+    ]
   },
   {
     "id": "nba-player-nazr-mohammed-6d7bd3b51d",
@@ -91977,24 +92035,21 @@
     "sourceCandidateId": "boston-celtics-phase-4f:nba-player-dee-brown-6da97916c1",
     "identityStatus": "source-derived-accepted",
     "externalIdentityStatus": "unverified",
-    "externalIds": {},
-    "referenceCount": 2,
-    "sourceTradeCount": 2,
+    "externalIds": {
+      "basketballReference": "brownde03"
+    },
+    "referenceCount": 1,
+    "sourceTradeCount": 1,
     "sourceTradeIds": [
-      "BOS-1998-0113",
       "HOU-2003-0108"
     ],
     "canonicalTradeIds": [
-      "nba-trade-19980218-8ac36e730895",
       "nba-trade-hou-2003-0108"
     ],
     "referenceTypes": [
-      "direct_player",
       "draft_outcome"
     ],
     "teams": [
-      "boston-celtics",
-      "toronto-raptors",
       "houston-rockets",
       "utah-jazz"
     ],
@@ -92008,32 +92063,6 @@
       }
     ],
     "sourceReferences": [
-      {
-        "referenceId": "nba-trade-19980218-8ac36e730895|BOS-1998-0113-sent-02|direct_player",
-        "referenceType": "direct_player",
-        "playerName": "Dee Brown",
-        "canonicalTradeId": "nba-trade-19980218-8ac36e730895",
-        "sourceTradeId": "BOS-1998-0113",
-        "tradeDate": "1998-02-18",
-        "teams": [
-          "boston-celtics",
-          "toronto-raptors"
-        ],
-        "assetId": "BOS-1998-0113-sent-02",
-        "sourceAssetId": "BOS-1998-0113-sent-02",
-        "syntheticAssetReference": false,
-        "assetType": "player",
-        "displayText": "Dee Brown (a)",
-        "direction": "sent",
-        "fromTeam": "boston-celtics",
-        "toTeam": "toronto-raptors",
-        "possibleFromTeams": [],
-        "possibleToTeams": [],
-        "overall": null,
-        "edgeId": "nba-rel-998219a32ab69bca64",
-        "relationshipStatus": "active-frozen-boston-phase-4h",
-        "playerId": "nba-player-dee-brown-6da97916c1"
-      },
       {
         "referenceType": "draft_outcome",
         "canonicalTradeId": "nba-trade-hou-2003-0108",
@@ -99373,7 +99402,9 @@
     "sourceCandidateId": "boston-celtics-phase-4f:nba-player-gerald-henderson-945e9868e6",
     "identityStatus": "source-derived-accepted",
     "externalIdentityStatus": "unverified",
-    "externalIds": {},
+    "externalIds": {
+      "basketballReference": "hendege01"
+    },
     "referenceCount": 1,
     "sourceTradeCount": 1,
     "sourceTradeIds": [
@@ -107341,7 +107372,10 @@
     "name": "John Williams",
     "normalizedName": "john williams",
     "slug": "john-williams-ee98a29446",
-    "aliases": [],
+    "aliases": [
+      "John Sam Williams",
+      "John Hot Plate Williams"
+    ],
     "sourceCandidateId": "boston-celtics-phase-4f:nba-player-john-williams-ee98a29446",
     "identityStatus": "source-derived-accepted",
     "externalIdentityStatus": "unverified",
@@ -107349,50 +107383,20 @@
     "referenceCount": 1,
     "sourceTradeCount": 1,
     "sourceTradeIds": [
-      "BOS-2000-0120"
+      "LAC-1992-0093"
     ],
     "canonicalTradeIds": [
-      "nba-trade-20000816-ec705f553661"
+      "nba-trade-lac-1992-0093"
     ],
     "referenceTypes": [
       "direct_player"
     ],
     "teams": [
-      "boston-celtics",
-      "dallas-mavericks",
-      "golden-state-warriors",
-      "utah-jazz"
+      "los-angeles-clippers",
+      "washington-wizards"
     ],
     "draftReferences": [],
     "sourceReferences": [
-      {
-        "referenceId": "nba-trade-20000816-ec705f553661|BOS-2000-0120-received-02|direct_player",
-        "referenceType": "direct_player",
-        "playerName": "John Williams",
-        "canonicalTradeId": "nba-trade-20000816-ec705f553661",
-        "sourceTradeId": "BOS-2000-0120",
-        "tradeDate": "2000-08-16",
-        "teams": [
-          "boston-celtics",
-          "dallas-mavericks",
-          "golden-state-warriors",
-          "utah-jazz"
-        ],
-        "assetId": "BOS-2000-0120-received-02",
-        "sourceAssetId": "BOS-2000-0120-received-02",
-        "syntheticAssetReference": false,
-        "assetType": "player",
-        "displayText": "John Williams",
-        "direction": "received",
-        "fromTeam": "dallas-mavericks",
-        "toTeam": "boston-celtics",
-        "possibleFromTeams": [],
-        "possibleToTeams": [],
-        "overall": null,
-        "edgeId": "nba-rel-947c227c27adab2762",
-        "relationshipStatus": "active-frozen-boston-phase-4h",
-        "playerId": "nba-player-john-williams-ee98a29446"
-      },
       {
         "referenceType": "direct_player",
         "canonicalTradeId": "nba-trade-lac-1992-0093",
@@ -107430,30 +107434,12 @@
       "visibilityPolicy": "private-noindex-ad-free"
     },
     "tradeIds": [
-      "nba-trade-20000816-ec705f553661",
       "nba-trade-lac-1992-0093"
     ],
     "tradeSlugs": [
-      "boston-celtics-2000-08-16-ec705f553661",
       "los-angeles-clippers-trade-1992-10-08-0093"
     ],
     "relationshipReferences": [
-      {
-        "relationshipId": "dallas-package:dal-2000-0056:sent:03:identity:01:player:nba-player-john-williams-ee98a29446",
-        "referenceType": "direct_player",
-        "relationshipRole": "traded-player",
-        "tradeId": "nba-trade-20000816-ec705f553661",
-        "canonicalTradeId": "nba-trade-20000816-ec705f553661",
-        "tradeSlug": "boston-celtics-2000-08-16-ec705f553661",
-        "assetId": "BOS-2000-0120-received-02",
-        "assetReference": "BOS-2000-0120-received-02",
-        "sourceAssetId": "BOS-2000-0120-received-02",
-        "sourceTradeId": "DAL-2000-0056",
-        "packageId": "dallas-mavericks-phase-9g-DAL-2000-0056",
-        "sourceTeam": "dallas-mavericks",
-        "perspectiveLocalAssetReference": false,
-        "privateOnly": true
-      },
       {
         "relationshipId": "los-angeles-clippers:LAC-1992-0093:received:001:identity:01:player:nba-player-john-williams-ee98a29446",
         "referenceType": "direct_player",
@@ -109688,23 +109674,29 @@
     "aliases": [],
     "sourceCandidateId": "boston-celtics-phase-4f:nba-player-justin-jackson-9e12180709",
     "identityStatus": "source-derived-accepted",
-    "externalIdentityStatus": "unverified",
-    "externalIds": {},
+    "externalIdentityStatus": "verified",
+    "externalIds": {
+      "basketballReference": "jacksju01"
+    },
     "referenceCount": 1,
     "sourceTradeCount": 1,
     "sourceTradeIds": [
       "BOS-2023-0203"
     ],
     "canonicalTradeIds": [
-      "nba-trade-20230209-8450e87baa4f"
+      "nba-trade-20230209-8450e87baa4f",
+      "nba-trade-por-2017-0173"
     ],
     "referenceTypes": [
       "direct_player",
-      "draft_outcome"
+      "draft_outcome",
+      "draft_rights"
     ],
     "teams": [
       "boston-celtics",
-      "oklahoma-city-thunder"
+      "oklahoma-city-thunder",
+      "portland-trail-blazers",
+      "sacramento-kings"
     ],
     "draftReferences": [],
     "sourceReferences": [
@@ -109732,6 +109724,16 @@
         "overall": null,
         "edgeId": "nba-rel-536cdafd5b95e9144f",
         "relationshipStatus": "active-frozen-boston-phase-4h",
+        "playerId": "nba-player-justin-jackson-9e12180709"
+      },
+      {
+        "referenceType": "draft_rights",
+        "canonicalTradeId": "nba-trade-por-2017-0173",
+        "sourceTradeId": "nba-trade-por-2017-0173",
+        "assetId": "phase27f-asset-ba66a9399033498b4272",
+        "assetType": "draft_rights",
+        "tradeDate": "2017-06-22",
+        "displayText": "rights to Justin Jackson (Aaron)",
         "playerId": "nba-player-justin-jackson-9e12180709"
       }
     ],
@@ -109762,14 +109764,16 @@
       "visibilityPolicy": "private-noindex-ad-free"
     },
     "tradeIds": [
-      "nba-trade-dal-2018-0121",
       "nba-trade-dal-2019-0127",
-      "nba-trade-dal-2020-0133"
+      "nba-trade-dal-2020-0133",
+      "nba-trade-por-2017-0173",
+      "nba-trade-20230209-8450e87baa4f"
     ],
     "tradeSlugs": [
-      "dallas-mavericks-trade-2018-02-08-0121",
       "dallas-mavericks-trade-2019-02-07-0127",
-      "dallas-mavericks-trade-2020-11-27-0133"
+      "dallas-mavericks-trade-2020-11-27-0133",
+      "portland-trail-blazers-trade-2017-06-22-0173",
+      "boston-celtics-2023-02-09-8450e87baa4f"
     ],
     "relationshipReferences": [
       {
@@ -109805,22 +109809,42 @@
         "privateOnly": true
       },
       {
-        "relationshipId": "denver-package:den-2018-0205:received:02:identity:01:player:nba-player-justin-jackson-9e12180709",
-        "referenceType": "draft_outcome",
-        "relationshipRole": "pick-became-player",
-        "tradeId": "nba-trade-dal-2018-0121",
-        "canonicalTradeId": "nba-trade-dal-2018-0121",
-        "tradeSlug": "dallas-mavericks-trade-2018-02-08-0121",
-        "assetId": "phase10g-perspective-asset-f872af492c670fcd833b",
-        "assetReference": "phase10g-perspective-asset-f872af492c670fcd833b",
-        "sourceAssetId": null,
-        "sourceTradeId": "DEN-2018-0205",
-        "packageId": "denver-nuggets-phase-10g-DEN-2018-0205",
-        "sourceTeam": "denver-nuggets",
-        "perspectiveLocalAssetReference": true,
+        "relationshipId": "nba-rel-c96aeb1f6d887bbe1746",
+        "referenceType": "draft_rights",
+        "relationshipRole": "draft-rights-player",
+        "tradeId": "nba-trade-por-2017-0173",
+        "canonicalTradeId": "nba-trade-por-2017-0173",
+        "tradeSlug": "portland-trail-blazers-trade-2017-06-22-0173",
+        "assetId": "phase27f-asset-ba66a9399033498b4272",
+        "assetReference": "phase27f-asset-ba66a9399033498b4272",
+        "sourceAssetId": "phase27f-asset-ba66a9399033498b4272",
+        "sourceTradeId": "nba-trade-por-2017-0173",
+        "sourceTeam": "portland-trail-blazers",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      },
+      {
+        "relationshipId": "nba-rel-d042f82498332c09d5bf",
+        "referenceType": "direct_player",
+        "relationshipRole": "traded-player",
+        "tradeId": "nba-trade-20230209-8450e87baa4f",
+        "canonicalTradeId": "nba-trade-20230209-8450e87baa4f",
+        "tradeSlug": "boston-celtics-2023-02-09-8450e87baa4f",
+        "assetId": "BOS-2023-0203-sent-01",
+        "assetReference": "BOS-2023-0203-sent-01",
+        "sourceAssetId": "BOS-2023-0203-sent-01",
+        "sourceTradeId": "nba-trade-20230209-8450e87baa4f",
+        "sourceTeam": "boston-celtics",
+        "perspectiveLocalAssetReference": false,
         "privateOnly": true
       }
-    ]
+    ],
+    "verifiedDraftIdentity": {
+      "selectionId": "nba:2017:15-justin-jackson",
+      "playerId": "jacksju01",
+      "tradeSlug": "portland-trail-blazers-trade-2017-06-22-0173",
+      "source": "https://www.nba.com/kings/news/kings-acquire-draft-rights-jackson-giles"
+    }
   },
   {
     "id": "nba-player-justin-reed-56982269a8",
@@ -139184,10 +139208,12 @@
       "draft_rights"
     ],
     "tradeIds": [
-      "nba-trade-20140626-9db36d09fc51"
+      "nba-trade-20140626-9db36d09fc51",
+      "nba-trade-sas-2014-0002"
     ],
     "tradeSlugs": [
-      "20140626-9db36d09fc51"
+      "20140626-9db36d09fc51",
+      "san-antonio-spurs-trade-2014-06-26-0002"
     ],
     "relationshipReferences": [
       {
@@ -139203,11 +139229,47 @@
         "sourceTradeId": "BKN-2014-0195",
         "packageId": "brooklyn-nets-phase-5e-BKN-2014-0195",
         "sourceTeam": "brooklyn-nets",
+        "privateOnly": true,
+        "perspectiveLocalAssetReference": false
+      },
+      {
+        "relationshipId": "nba-rel-14c4306e1fff24ae292b",
+        "referenceType": "draft_rights",
+        "relationshipRole": "draft-rights-player",
+        "tradeId": "nba-trade-sas-2014-0002",
+        "canonicalTradeId": "nba-trade-sas-2014-0002",
+        "tradeSlug": "san-antonio-spurs-trade-2014-06-26-0002",
+        "assetId": "phase29f-asset-7a1f25564a9873150227",
+        "assetReference": "phase29f-asset-7a1f25564a9873150227",
+        "sourceAssetId": "phase29f-asset-7a1f25564a9873150227",
+        "sourceTradeId": "SAS-2014-0002",
+        "sourceTeam": "san-antonio-spurs",
+        "perspectiveLocalAssetReference": false,
         "privateOnly": true
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
-    "privateOnly": true
+    "privateOnly": true,
+    "sourceReferences": [
+      {
+        "referenceType": "draft_rights",
+        "canonicalTradeId": "nba-trade-sas-2014-0002",
+        "sourceTradeId": "SAS-2014-0002",
+        "assetId": "phase29f-asset-7a1f25564a9873150227",
+        "assetType": "draft_rights",
+        "tradeDate": "2014-06-26",
+        "displayText": "rights to Cory Jefferson"
+      },
+      {
+        "referenceType": "draft_rights",
+        "canonicalTradeId": "nba-trade-20140626-9db36d09fc51",
+        "sourceTradeId": "BKN-2014-0195",
+        "assetId": "BKN-2014-0195-received-01",
+        "assetType": "draft_rights",
+        "tradeDate": "2014-06-26",
+        "displayText": "rights to Cory Jefferson"
+      }
+    ]
   },
   {
     "id": "nba-player-damion-james-10e76aab55",
@@ -155434,13 +155496,15 @@
       "nba-trade-20190706-e07c8dcce22e",
       "nba-trade-20240719-9c1df49b05ee",
       "nba-trade-hou-2012-0155",
-      "nba-trade-mil-2013-0152"
+      "nba-trade-mil-2013-0152",
+      "nba-trade-sas-2014-0002"
     ],
     "tradeSlugs": [
       "20190706-e07c8dcce22e",
       "20240719-9c1df49b05ee",
       "houston-rockets-trade-2012-06-27-0155",
-      "milwaukee-bucks-trade-2013-06-27-0152"
+      "milwaukee-bucks-trade-2013-06-27-0152",
+      "san-antonio-spurs-trade-2014-06-26-0002"
     ],
     "relationshipReferences": [
       {
@@ -155536,6 +155600,21 @@
         "sourceTeam": "milwaukee-bucks",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "nba-rel-fdd56ac5bec66aa41018",
+        "referenceType": "draft_rights",
+        "relationshipRole": "draft-rights-player",
+        "tradeId": "nba-trade-sas-2014-0002",
+        "canonicalTradeId": "nba-trade-sas-2014-0002",
+        "tradeSlug": "san-antonio-spurs-trade-2014-06-26-0002",
+        "assetId": "phase29f-asset-5eba2660196d274fb0cd",
+        "assetReference": "phase29f-asset-5eba2660196d274fb0cd",
+        "sourceAssetId": "phase29f-asset-5eba2660196d274fb0cd",
+        "sourceTradeId": "SAS-2014-0002",
+        "sourceTeam": "san-antonio-spurs",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
       }
     ],
     "importReviewStatus": "private-shell-imported-nets-phase-5h",
@@ -155567,6 +155646,15 @@
         "assetType": "draft_pick",
         "sourceTeam": "milwaukee-bucks",
         "privateOnly": true
+      },
+      {
+        "referenceType": "draft_rights",
+        "canonicalTradeId": "nba-trade-sas-2014-0002",
+        "sourceTradeId": "SAS-2014-0002",
+        "assetId": "phase29f-asset-5eba2660196d274fb0cd",
+        "assetType": "draft_rights",
+        "tradeDate": "2014-06-26",
+        "displayText": "rights to Nemanja Dangubic"
       }
     ]
   },
@@ -169114,7 +169202,17 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T02:42:31.4176443Z",
-    "updatedAt": "2026-07-26T02:42:31.4176443Z"
+    "updatedAt": "2026-07-26T02:42:31.4176443Z",
+    "verifiedDraftIdentity": {
+      "selectionId": "nba:2009:12-gerald-henderson",
+      "playerId": "hendege02",
+      "tradeSlug": "cha-2015-0074-nicolas-batum-2015",
+      "source": "https://www.nba.com/blazers/trail-blazers-acquire-gerald-henderson-and-noah-vonleh-nicolas-batum"
+    },
+    "externalIds": {
+      "basketballReference": "hendege02"
+    },
+    "externalIdentityStatus": "verified"
   },
   {
     "id": "nba-player-glen-rice-90b6173522",
@@ -171792,9 +171890,18 @@
         "displayText": "Larry Johnson"
       }
     ],
-    "externalIdentityStatus": "verified-basketball-reference-b508",
+    "externalIdentityStatus": "verified",
     "auditMetadata": {
       "b508PickOutcome": "Chicago received Buffalo 1977 second-round pick and used No. 24 on Larry Johnson, whose NBA career totaled four games."
+    },
+    "verifiedDraftIdentity": {
+      "selectionId": "nba:1991:1-larry-johnson",
+      "playerId": "johnsla02",
+      "tradeSlug": "cha-1996-0022-anthony-mason-1996",
+      "source": "https://www.nba.com/hornets/when-lj-ruled-city"
+    },
+    "externalIds": {
+      "basketballReference": "johnsla02"
     }
   },
   {
@@ -180952,13 +181059,15 @@
       "nba-trade-chi-2026-0217",
       "nba-trade-det-2022-0254",
       "nba-trade-nop-2022-0093",
-      "nba-trade-20230628-d120a4a1294c"
+      "nba-trade-20230628-d120a4a1294c",
+      "nba-trade-20260205-04e0ca46075a"
     ],
     "tradeSlugs": [
       "chicago-bulls-trade-2026-06-24-0217",
       "detroit-pistons-trade-44748-0254",
       "new-orleans-pelicans-trade-2022-02-08-0093",
-      "boston-celtics-2023-06-28-d120a4a1294c"
+      "boston-celtics-2023-06-28-d120a4a1294c",
+      "boston-celtics-2026-02-05-04e0ca46075a"
     ],
     "relationshipReferences": [
       {
@@ -181021,6 +181130,21 @@
         "sourceTeam": "detroit-pistons",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "BOS-2026-0222:BOS-2026-0222-sent-02:nba-player-braden-smith",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-20260205-04e0ca46075a",
+        "canonicalTradeId": "nba-trade-20260205-04e0ca46075a",
+        "tradeSlug": "boston-celtics-2026-02-05-04e0ca46075a",
+        "assetId": "BOS-2026-0222-sent-02",
+        "assetReference": "BOS-2026-0222-sent-02",
+        "sourceAssetId": "BOS-2026-0222-sent-02",
+        "sourceTradeId": "BOS-2026-0222",
+        "sourceTeam": "boston-celtics",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -181068,6 +181192,15 @@
         "assetType": "draft_pick",
         "tradeDate": "2023-06-28",
         "displayText": "2026 second-round pick (most favorable of Portland/New York/New Orleans/Minnesota; No. 38 Braden Smith)"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-20260205-04e0ca46075a",
+        "sourceTradeId": "BOS-2026-0222",
+        "assetId": "BOS-2026-0222-sent-02",
+        "assetType": "draft_pick",
+        "tradeDate": "2026-02-05",
+        "displayText": "2026 second-round pick (most favorable of Minnesota, New Orleans, New York and Portland; No. 38 Braden Smith)"
       }
     ]
   },
@@ -199124,7 +199257,8 @@
       "nba-trade-rn288-cha-2025-0110",
       "nba-trade-atl-2025-0296",
       "nba-trade-den-2024-0226",
-      "nba-trade-cha-2025-0112"
+      "nba-trade-cha-2025-0112",
+      "nba-trade-chi-2026-0213"
     ],
     "tradeSlugs": [
       "chicago-bulls-trade-2026-06-24-0218",
@@ -199132,7 +199266,8 @@
       "hornets-trade-nick-richards-to-the-suns-2025-01-15",
       "kevin-durant-seven-team-trade-2025-07-06",
       "denver-nuggets-trade-2024-06-27-0226",
-      "cha-2025-0112-jusuf-nurkic-2025"
+      "cha-2025-0112-jusuf-nurkic-2025",
+      "chicago-bulls-trade-2026-02-05-0213"
     ],
     "relationshipReferences": [
       {
@@ -199223,6 +199358,21 @@
         "sourceTeam": "phoenix-suns",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "nba-rel-d5484a3df00d794d9ac2",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-chi-2026-0213",
+        "canonicalTradeId": "nba-trade-chi-2026-0213",
+        "tradeSlug": "chicago-bulls-trade-2026-02-05-0213",
+        "assetId": "phase7h-asset-cd88a4eebac2c489d983",
+        "assetReference": "phase7h-asset-cd88a4eebac2c489d983",
+        "sourceAssetId": "phase7h-asset-cd88a4eebac2c489d983",
+        "sourceTradeId": "CHI-2026-0213",
+        "sourceTeam": null,
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -199279,6 +199429,15 @@
         "assetType": "draft_pick",
         "tradeDate": "2025-02-06",
         "displayText": "2026 second-round pick (less favorable of Denver and Golden State; Denver No. 56 Vsevolod Ishchenko)"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-chi-2026-0213",
+        "sourceTradeId": "CHI-2026-0213",
+        "assetId": "phase7h-asset-cd88a4eebac2c489d983",
+        "assetType": "draft_pick",
+        "tradeDate": "2026-02-05",
+        "displayText": "2026 second round pick (least favorable of Nuggets, Warriors picks) (#56-Vsevolod Ishchenko)"
       }
     ]
   },
@@ -203192,29 +203351,12 @@
       "draft_outcome"
     ],
     "tradeIds": [
-      "nba-trade-cle-2001-0108",
       "nba-trade-lac-1983-0065"
     ],
     "tradeSlugs": [
-      "cleveland-cavaliers-trade-2001-08-03-0108",
       "los-angeles-clippers-trade-1983-10-06-0065"
     ],
     "relationshipReferences": [
-      {
-        "relationshipId": "cleveland-cavaliers:CLE-2001-0108:sent:3:identity:1:player:nba-player-cedric-henderson",
-        "referenceType": "direct_player",
-        "relationshipRole": "traded-player",
-        "tradeId": "nba-trade-cle-2001-0108",
-        "canonicalTradeId": "nba-trade-cle-2001-0108",
-        "tradeSlug": "cleveland-cavaliers-trade-2001-08-03-0108",
-        "assetId": "phase8h-asset-e027193be00baa69db25",
-        "assetReference": "phase8h-asset-e027193be00baa69db25",
-        "sourceAssetId": null,
-        "sourceTradeId": "CLE-2001-0108",
-        "packageId": "cleveland-cavaliers-phase-8h-CLE-2001-0108",
-        "sourceTeam": "cleveland-cavaliers",
-        "privateOnly": true
-      },
       {
         "relationshipId": "los-angeles-clippers:LAC-1983-0065:sent:001:identity:01:player:nba-player-cedric-henderson",
         "referenceType": "draft_outcome",
@@ -203251,7 +203393,10 @@
         "tradeDate": "1983-10-06",
         "displayText": "conditional second-round pick (1986 #32-Cedric Henderson)"
       }
-    ]
+    ],
+    "externalIds": {
+      "basketballReference": "hendece01"
+    }
   },
   {
     "id": "nba-player-chad-kinch",
@@ -208556,18 +208701,22 @@
     "fullName": "Hot Rod Williams",
     "playerName": "Hot Rod Williams",
     "league": "nba",
-    "aliases": [],
+    "aliases": [
+      "John Hot Rod Williams"
+    ],
     "referenceTypes": [
       "direct_player",
       "draft_outcome"
     ],
     "tradeIds": [
       "nba-trade-cle-1985-0068",
-      "nba-trade-cle-1995-0094"
+      "nba-trade-cle-1995-0094",
+      "nba-trade-20000816-ec705f553661"
     ],
     "tradeSlugs": [
       "cleveland-cavaliers-trade-1985-02-12-0068",
-      "cleveland-cavaliers-trade-1995-10-07-0094"
+      "cleveland-cavaliers-trade-1995-10-07-0094",
+      "boston-celtics-2000-08-16-ec705f553661"
     ],
     "relationshipReferences": [
       {
@@ -208599,6 +208748,22 @@
         "packageId": "cleveland-cavaliers-phase-8h-CLE-1995-0094",
         "sourceTeam": "cleveland-cavaliers",
         "privateOnly": true
+      },
+      {
+        "relationshipId": "dallas-package:dal-2000-0056:sent:03:identity:01:player:nba-player-hot-rod-williams",
+        "referenceType": "direct_player",
+        "relationshipRole": "traded-player",
+        "tradeId": "nba-trade-20000816-ec705f553661",
+        "canonicalTradeId": "nba-trade-20000816-ec705f553661",
+        "tradeSlug": "boston-celtics-2000-08-16-ec705f553661",
+        "assetId": "BOS-2000-0120-received-02",
+        "assetReference": "BOS-2000-0120-received-02",
+        "sourceAssetId": "BOS-2000-0120-received-02",
+        "sourceTradeId": "DAL-2000-0056",
+        "packageId": "dallas-mavericks-phase-9g-DAL-2000-0056",
+        "sourceTeam": "dallas-mavericks",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -208609,7 +208774,43 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-26T23:00:00.000Z",
-    "updatedAt": "2026-07-26T23:00:00.000Z"
+    "updatedAt": "2026-07-26T23:00:00.000Z",
+    "sourceReferences": [
+      {
+        "referenceId": "nba-trade-20000816-ec705f553661|BOS-2000-0120-received-02|direct_player",
+        "referenceType": "direct_player",
+        "playerName": "Hot Rod Williams",
+        "canonicalTradeId": "nba-trade-20000816-ec705f553661",
+        "sourceTradeId": "BOS-2000-0120",
+        "tradeDate": "2000-08-16",
+        "teams": [
+          "boston-celtics",
+          "dallas-mavericks",
+          "golden-state-warriors",
+          "utah-jazz"
+        ],
+        "assetId": "BOS-2000-0120-received-02",
+        "sourceAssetId": "BOS-2000-0120-received-02",
+        "syntheticAssetReference": false,
+        "assetType": "player",
+        "displayText": "John Williams",
+        "direction": "received",
+        "fromTeam": "dallas-mavericks",
+        "toTeam": "boston-celtics",
+        "possibleFromTeams": [],
+        "possibleToTeams": [],
+        "overall": null,
+        "edgeId": "nba-rel-947c227c27adab2762",
+        "relationshipStatus": "active-frozen-boston-phase-4h",
+        "playerId": "nba-player-hot-rod-williams"
+      }
+    ],
+    "canonicalTradeIds": [
+      "nba-trade-20000816-ec705f553661"
+    ],
+    "sourceTradeIds": [
+      "BOS-2000-0120"
+    ]
   },
   {
     "id": "nba-player-ilkan-karaman",
@@ -237011,7 +237212,9 @@
     "fullName": "Raymond Spalding",
     "playerName": "Raymond Spalding",
     "league": "nba",
-    "aliases": [],
+    "aliases": [
+      "Ray Spalding"
+    ],
     "referenceTypes": [
       "draft_rights"
     ],
@@ -237047,7 +237250,18 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-27T05:00:00.000Z",
-    "updatedAt": "2026-07-27T05:00:00.000Z"
+    "updatedAt": "2026-07-27T05:00:00.000Z",
+    "sourceReferences": [
+      {
+        "referenceType": "draft_rights",
+        "canonicalTradeId": "nba-trade-dal-2018-0123",
+        "sourceTradeId": "DAL-2018-0123",
+        "assetId": "phase9g-asset-88c98574781a2a9d2481",
+        "assetType": "draft_rights",
+        "tradeDate": "2018-06-21",
+        "displayText": "draft rights to Raymond Spalding"
+      }
+    ]
   },
   {
     "id": "nba-player-reggie-bullock-9aab6361b0",
@@ -243839,10 +244053,12 @@
       "direct_player"
     ],
     "tradeIds": [
-      "nba-trade-den-2006-0159"
+      "nba-trade-den-2006-0159",
+      "nba-trade-lac-1998-0100"
     ],
     "tradeSlugs": [
-      "denver-nuggets-trade-2006-02-23-0159"
+      "denver-nuggets-trade-2006-02-23-0159",
+      "los-angeles-clippers-trade-1998-02-19-0100"
     ],
     "relationshipReferences": [
       {
@@ -243860,6 +244076,22 @@
         "sourceTeam": "denver-nuggets",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "los-angeles-clippers:LAC-1998-0100:received:002:identity:01:player:nba-player-charles-smith-cornelius-39a6c9b7c3",
+        "referenceType": "direct_player",
+        "relationshipRole": "traded-player",
+        "tradeId": "nba-trade-lac-1998-0100",
+        "canonicalTradeId": "nba-trade-lac-1998-0100",
+        "tradeSlug": "los-angeles-clippers-trade-1998-02-19-0100",
+        "assetId": "phase15h-asset-d764fa410299d656464d",
+        "assetReference": "phase15h-asset-d764fa410299d656464d",
+        "sourceAssetId": "phase15h-asset-d764fa410299d656464d",
+        "sourceTradeId": "LAC-1998-0100",
+        "packageId": "los-angeles-clippers-phase-15h-LAC-1998-0100",
+        "sourceTeam": "los-angeles-clippers",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -243870,7 +244102,28 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-27T14:00:00.000Z",
-    "updatedAt": "2026-07-27T14:00:00.000Z"
+    "updatedAt": "2026-07-27T14:00:00.000Z",
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-lac-1998-0100",
+        "sourceTradeId": "LAC-1998-0100",
+        "assetId": "phase15h-asset-d764fa410299d656464d",
+        "assetType": "player",
+        "tradeDate": "1998-02-19",
+        "displayText": "Charles Smith (Cornelius)",
+        "playerId": "nba-player-charles-smith-cornelius-39a6c9b7c3"
+      }
+    ],
+    "externalIds": {
+      "basketballReference": "smithch04"
+    },
+    "verifiedDraftIdentity": {
+      "selectionId": "nba:1997:26-charles-smith",
+      "playerId": "smithch04",
+      "tradeSlug": "los-angeles-clippers-trade-1998-02-19-0100",
+      "source": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/basketball/yearbooks/KSASPMG-2002.pdf#page=77"
+    }
   },
   {
     "id": "nba-player-cheikh-samb-b3de8ecc06",
@@ -250314,15 +250567,18 @@
     "aliases": [],
     "referenceTypes": [
       "direct_player",
-      "draft_outcome"
+      "draft_outcome",
+      "draft_rights"
     ],
     "tradeIds": [
       "nba-trade-den-2020-0212",
-      "nba-trade-lac-2010-0132"
+      "nba-trade-lac-2010-0132",
+      "nba-trade-sas-2014-0002"
     ],
     "tradeSlugs": [
       "denver-nuggets-trade-2020-02-06-0212",
-      "los-angeles-clippers-trade-2010-01-26-0132"
+      "los-angeles-clippers-trade-2010-01-26-0132",
+      "san-antonio-spurs-trade-2014-06-26-0002"
     ],
     "relationshipReferences": [
       {
@@ -250356,6 +250612,21 @@
         "sourceTeam": "los-angeles-clippers",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "nba-rel-9b603e1fcd6934a4e10d",
+        "referenceType": "draft_rights",
+        "relationshipRole": "draft-rights-player",
+        "tradeId": "nba-trade-sas-2014-0002",
+        "canonicalTradeId": "nba-trade-sas-2014-0002",
+        "tradeSlug": "san-antonio-spurs-trade-2014-06-26-0002",
+        "assetId": "phase29f-asset-bef81251e6f03b3a888e",
+        "assetReference": "phase29f-asset-bef81251e6f03b3a888e",
+        "sourceAssetId": "phase29f-asset-bef81251e6f03b3a888e",
+        "sourceTradeId": "SAS-2014-0002",
+        "sourceTeam": "san-antonio-spurs",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -250376,6 +250647,15 @@
         "assetType": "draft_pick",
         "tradeDate": "2010-01-26",
         "displayText": "2014 second-round pick (protected top 55) (#58-Jordan McRae)"
+      },
+      {
+        "referenceType": "draft_rights",
+        "canonicalTradeId": "nba-trade-sas-2014-0002",
+        "sourceTradeId": "SAS-2014-0002",
+        "assetId": "phase29f-asset-bef81251e6f03b3a888e",
+        "assetType": "draft_rights",
+        "tradeDate": "2014-06-26",
+        "displayText": "rights to Jordan McRae"
       }
     ]
   },
@@ -250804,11 +251084,13 @@
     ],
     "tradeIds": [
       "nba-trade-den-2018-0206",
-      "nba-trade-nyk-2014-0171"
+      "nba-trade-nyk-2014-0171",
+      "nba-trade-dal-2018-0121"
     ],
     "tradeSlugs": [
       "denver-nuggets-trade-2018-06-21-0206",
-      "new-york-knicks-trade-2014-10-27-0171"
+      "new-york-knicks-trade-2014-10-27-0171",
+      "dallas-mavericks-trade-2018-02-08-0121"
     ],
     "relationshipReferences": [
       {
@@ -250841,6 +251123,22 @@
         "sourceTeam": "new-york-knicks",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "nba-rel-b99769bb60ddef6e5523",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-dal-2018-0121",
+        "canonicalTradeId": "nba-trade-dal-2018-0121",
+        "tradeSlug": "dallas-mavericks-trade-2018-02-08-0121",
+        "assetId": "20261015-nba-official-76675cac10426bd600",
+        "assetReference": "20261015-nba-official-76675cac10426bd600",
+        "sourceAssetId": null,
+        "sourceTradeId": "DEN-2018-0205",
+        "sourceTeam": "denver-nuggets",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true,
+        "packageId": "denver-nuggets-phase-10g-DEN-2018-0205"
       }
     ],
     "publishStatus": "private",
@@ -250861,7 +251159,31 @@
         "assetType": "draft_pick",
         "tradeDate": "2014-10-27",
         "displayText": "2018 Clippers-origin second-round pick (No. 43 Justin Jackson; conveyed via Philadelphia swap)"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-dal-2018-0121",
+        "sourceTradeId": "DEN-2018-0205",
+        "assetId": "20261015-nba-official-76675cac10426bd600",
+        "assetType": "draft_pick",
+        "tradeDate": "2018-02-08",
+        "displayText": "2018 second-round pick from New York (No. 43 Justin Jackson)",
+        "playerId": "nba-player-justin-jackson-nicholas-826c929000"
       }
+    ],
+    "verifiedDraftIdentity": {
+      "selectionId": "nba:2018:43-justin-jackson",
+      "playerId": "jacksju02",
+      "tradeSlug": "denver-nuggets-trade-2018-06-21-0206",
+      "source": "https://www.nba.com/magic/news/magic-continue-add-length-second-round"
+    },
+    "externalIds": {
+      "basketballReference": "jacksju02"
+    },
+    "externalIdentityStatus": "verified",
+    "teams": [
+      "new-york-knicks",
+      "denver-nuggets"
     ]
   },
   {
@@ -315671,8 +315993,8 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "direct_player",
-      "draft_outcome"
+      "draft_outcome",
+      "draft_rights"
     ],
     "tradeIds": [
       "nba-trade-lac-2003-0113",
@@ -315701,8 +316023,8 @@
       },
       {
         "relationshipId": "memphis-grizzlies:MEM-2004-0028:received:001:identity:01:player:nba-player-andre-emmett",
-        "referenceType": "direct_player",
-        "relationshipRole": "traded-player",
+        "referenceType": "draft_rights",
+        "relationshipRole": "draft-rights-player",
         "tradeId": "nba-trade-mem-2004-0028",
         "canonicalTradeId": "nba-trade-mem-2004-0028",
         "tradeSlug": "memphis-grizzlies-trade-2004-06-24-0028",
@@ -315727,11 +316049,11 @@
         "displayText": "second-round pick (2004 #35-Andre Emmett )"
       },
       {
-        "referenceType": "direct_player",
+        "referenceType": "draft_rights",
         "canonicalTradeId": "nba-trade-mem-2004-0028",
         "sourceTradeId": "MEM-2004-0028",
         "assetId": "phase17h-asset-148c3d2e2654eafa5058",
-        "assetType": "player",
+        "assetType": "draft_rights",
         "tradeDate": "2004-06-24",
         "displayText": "Andre Emmett"
       }
@@ -316275,13 +316597,11 @@
     ],
     "tradeIds": [
       "nba-trade-lac-1988-0083",
-      "nba-trade-lac-1998-0100",
       "nba-trade-nyk-1992-0115",
       "nba-trade-nyk-1996-0118"
     ],
     "tradeSlugs": [
       "los-angeles-clippers-trade-1988-06-28-0083",
-      "los-angeles-clippers-trade-1998-02-19-0100",
       "new-york-knicks-trade-1992-09-22-0115",
       "new-york-knicks-trade-1996-02-08-0118"
     ],
@@ -316298,22 +316618,6 @@
         "sourceAssetId": "phase15h-asset-4323062196d44dd06d08",
         "sourceTradeId": "LAC-1988-0083",
         "packageId": "los-angeles-clippers-phase-15h-LAC-1988-0083",
-        "sourceTeam": "los-angeles-clippers",
-        "perspectiveLocalAssetReference": false,
-        "privateOnly": true
-      },
-      {
-        "relationshipId": "los-angeles-clippers:LAC-1998-0100:received:002:identity:01:player:nba-player-charles-smith",
-        "referenceType": "direct_player",
-        "relationshipRole": "traded-player",
-        "tradeId": "nba-trade-lac-1998-0100",
-        "canonicalTradeId": "nba-trade-lac-1998-0100",
-        "tradeSlug": "los-angeles-clippers-trade-1998-02-19-0100",
-        "assetId": "phase15h-asset-d764fa410299d656464d",
-        "assetReference": "phase15h-asset-d764fa410299d656464d",
-        "sourceAssetId": "phase15h-asset-d764fa410299d656464d",
-        "sourceTradeId": "LAC-1998-0100",
-        "packageId": "los-angeles-clippers-phase-15h-LAC-1998-0100",
         "sourceTeam": "los-angeles-clippers",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
@@ -316363,15 +316667,6 @@
       },
       {
         "referenceType": "direct_player",
-        "canonicalTradeId": "nba-trade-lac-1998-0100",
-        "sourceTradeId": "LAC-1998-0100",
-        "assetId": "phase15h-asset-d764fa410299d656464d",
-        "assetType": "player",
-        "tradeDate": "1998-02-19",
-        "displayText": "Charles Smith (Cornelius)"
-      },
-      {
-        "referenceType": "direct_player",
         "canonicalTradeId": "nba-trade-nyk-1992-0115",
         "sourceTradeId": "NYKNBA-1992-0115",
         "assetId": "phase22h-r3-asset-0863b733c3aafcf6d1ce",
@@ -316397,7 +316692,10 @@
     "adEligible": false,
     "publicationReady": false,
     "createdAt": "2026-07-28T22:00:00.000Z",
-    "updatedAt": "2026-07-28T22:00:00.000Z"
+    "updatedAt": "2026-07-28T22:00:00.000Z",
+    "externalIds": {
+      "basketballReference": "smithch01"
+    }
   },
   {
     "id": "nba-player-cheick-diallo",
@@ -356745,11 +357043,13 @@
     ],
     "tradeIds": [
       "nba-trade-det-2026-0276",
-      "nba-trade-20250706-b98e83fe451a"
+      "nba-trade-20250706-b98e83fe451a",
+      "nba-trade-20230628-4771de3757b1"
     ],
     "tradeSlugs": [
       "detroit-pistons-trade-46197-0276",
-      "c-j-mccollum-pelicans-rockets-2025-07-06"
+      "c-j-mccollum-pelicans-rockets-2025-07-06",
+      "2026-second-round-pick-bulls-2023-06-28"
     ],
     "relationshipReferences": [
       {
@@ -356780,6 +357080,21 @@
         "sourceTeam": "houston-rockets",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "nba-rel-083744fc7a2892a7a9b2",
+        "referenceType": "draft_outcome",
+        "relationshipRole": "pick-became-player",
+        "tradeId": "nba-trade-20230628-4771de3757b1",
+        "canonicalTradeId": "nba-trade-20230628-4771de3757b1",
+        "tradeSlug": "2026-second-round-pick-bulls-2023-06-28",
+        "assetId": "WAS-2023-0020-received-01",
+        "assetReference": "WAS-2023-0020-received-01",
+        "sourceAssetId": "WAS-2023-0020-received-01",
+        "sourceTradeId": "WAS-2023-0020",
+        "sourceTeam": "washington-wizards",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
       }
     ],
     "sourceReferences": [
@@ -356801,11 +357116,21 @@
         "assetType": "draft_pick",
         "tradeDate": "2025-07-06",
         "displayText": "2026 Chicago second-round pick (No. 39 Jack Kayil)"
+      },
+      {
+        "referenceType": "draft_outcome",
+        "canonicalTradeId": "nba-trade-20230628-4771de3757b1",
+        "sourceTradeId": "WAS-2023-0020",
+        "assetId": "WAS-2023-0020-received-01",
+        "assetType": "draft_pick",
+        "tradeDate": "2023-06-28",
+        "displayText": "2026 second round pick"
       }
     ],
     "sourceTradeIds": [
       "DET-2026-0276",
-      "WAS-2025-0013"
+      "WAS-2025-0013",
+      "WAS-2023-0020"
     ],
     "publishStatus": "private",
     "reviewStatus": "manual-review",
@@ -356818,7 +357143,10 @@
     "updatedAt": "2026-12-24T06:40:41.932874+00:00",
     "auditMetadata": {
       "graphRepair": "Created only because a source-verified canonical trade asset had no matching private player node."
-    }
+    },
+    "canonicalTradeIds": [
+      "nba-trade-20230628-4771de3757b1"
+    ]
   },
   {
     "id": "nba-player-mojave-king",
@@ -374229,10 +374557,165 @@
       }
     ],
     "publishStatus": "private",
-    "reviewStatus": "reported-agreement",
     "privateOnly": true,
     "indexEligible": false,
     "adEligible": false,
-    "publicationReady": false
+    "publicationReady": false,
+    "reviewStatus": "reported-agreement"
+  },
+  {
+    "id": "nba-player-cedric-henderson-1997",
+    "playerId": "nba-player-cedric-henderson-1997",
+    "slug": "cedric-henderson-1997",
+    "name": "Cedric Henderson (1997)",
+    "displayName": "Cedric Henderson (1997)",
+    "fullName": "Cedric Henderson (1997)",
+    "playerName": "Cedric Henderson (1997)",
+    "league": "nba",
+    "aliases": [],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "tradeIds": [
+      "nba-trade-cle-2001-0108"
+    ],
+    "tradeSlugs": [
+      "cleveland-cavaliers-trade-2001-08-03-0108"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "nba-rel-06128e58c0adcd4fd561",
+        "referenceType": "direct_player",
+        "relationshipRole": "traded-player",
+        "tradeId": "nba-trade-cle-2001-0108",
+        "canonicalTradeId": "nba-trade-cle-2001-0108",
+        "tradeSlug": "cleveland-cavaliers-trade-2001-08-03-0108",
+        "assetId": "phase8h-asset-e027193be00baa69db25",
+        "assetReference": "phase8h-asset-e027193be00baa69db25",
+        "sourceAssetId": null,
+        "sourceTradeId": "CLE-2001-0108",
+        "sourceTeam": "cleveland-cavaliers",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true,
+        "packageId": "cleveland-cavaliers-phase-8h-CLE-2001-0108"
+      }
+    ],
+    "sourceReferences": [
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-cle-2001-0108",
+        "sourceTradeId": "CLE-2001-0108",
+        "assetId": "phase8h-asset-e027193be00baa69db25",
+        "assetType": "player",
+        "tradeDate": "2001-08-03",
+        "displayText": "Cedric Henderson",
+        "playerId": "nba-player-cedric-henderson-1997"
+      }
+    ],
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "privateOnly": true,
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "externalIds": {
+      "basketballReference": "hendece02"
+    },
+    "verifiedDraftIdentity": {
+      "selectionId": "nba:1997:45-cedric-henderson",
+      "playerId": "hendece02",
+      "tradeSlug": "cleveland-cavaliers-trade-2001-08-03-0108",
+      "source": "https://cdn.nba.com/teams/uploads/sites/1610612739/2022/10/08-roster.pdf#page=25"
+    },
+    "externalIdentityStatus": "verified",
+    "teams": [
+      "cleveland-cavaliers",
+      "philadelphia-76ers"
+    ]
+  },
+  {
+    "id": "nba-player-dee-brown-1990",
+    "playerId": "nba-player-dee-brown-1990",
+    "slug": "dee-brown-1990",
+    "name": "Dee Brown (1990)",
+    "displayName": "Dee Brown (1990)",
+    "fullName": "Dee Brown (1990)",
+    "playerName": "Dee Brown (1990)",
+    "league": "nba",
+    "aliases": [],
+    "referenceTypes": [
+      "direct_player"
+    ],
+    "tradeIds": [
+      "nba-trade-19980218-8ac36e730895"
+    ],
+    "tradeSlugs": [
+      "boston-celtics-1998-02-18-8ac36e730895"
+    ],
+    "relationshipReferences": [
+      {
+        "relationshipId": "nba-rel-a9afe3b6d43ba84e8d3d",
+        "referenceType": "direct_player",
+        "relationshipRole": "traded-player",
+        "tradeId": "nba-trade-19980218-8ac36e730895",
+        "canonicalTradeId": "nba-trade-19980218-8ac36e730895",
+        "tradeSlug": "boston-celtics-1998-02-18-8ac36e730895",
+        "assetId": "BOS-1998-0113-sent-02",
+        "assetReference": "BOS-1998-0113-sent-02",
+        "sourceAssetId": "BOS-1998-0113-sent-02",
+        "sourceTradeId": "nba-trade-19980218-8ac36e730895",
+        "sourceTeam": "boston-celtics",
+        "perspectiveLocalAssetReference": false,
+        "privateOnly": true
+      }
+    ],
+    "sourceReferences": [
+      {
+        "referenceId": "nba-trade-19980218-8ac36e730895|BOS-1998-0113-sent-02|direct_player",
+        "referenceType": "direct_player",
+        "playerName": "Dee Brown (1990)",
+        "canonicalTradeId": "nba-trade-19980218-8ac36e730895",
+        "sourceTradeId": "BOS-1998-0113",
+        "tradeDate": "1998-02-18",
+        "teams": [
+          "boston-celtics",
+          "toronto-raptors"
+        ],
+        "assetId": "BOS-1998-0113-sent-02",
+        "sourceAssetId": "BOS-1998-0113-sent-02",
+        "syntheticAssetReference": false,
+        "assetType": "player",
+        "displayText": "Dee Brown (a)",
+        "direction": "sent",
+        "fromTeam": "boston-celtics",
+        "toTeam": "toronto-raptors",
+        "possibleFromTeams": [],
+        "possibleToTeams": [],
+        "overall": null,
+        "edgeId": "nba-rel-a9afe3b6d43ba84e8d3d",
+        "relationshipStatus": "active-frozen-boston-phase-4h",
+        "playerId": "nba-player-dee-brown-1990"
+      }
+    ],
+    "publishStatus": "private",
+    "reviewStatus": "manual-review",
+    "privateOnly": true,
+    "indexEligible": false,
+    "adEligible": false,
+    "publicationReady": false,
+    "externalIds": {
+      "basketballReference": "brownde01"
+    },
+    "verifiedDraftIdentity": {
+      "selectionId": "nba:1990:19-dee-brown",
+      "playerId": "brownde01",
+      "tradeSlug": "boston-celtics-1998-02-18-8ac36e730895",
+      "source": "https://www.nba.com/celtics/news/sidebar/misc-20220401-celtics-decade-night-recapping-1990s"
+    },
+    "externalIdentityStatus": "verified",
+    "teams": [
+      "boston-celtics",
+      "toronto-raptors"
+    ]
   }
 ]

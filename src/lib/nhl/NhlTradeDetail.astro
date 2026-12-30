@@ -1,4 +1,8 @@
 ---
+import {publicGrade} from "../../utils/publicGrade.mjs";
+import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
+import ExpansionTradeDraftLinks from "../../components/ExpansionTradeDraftLinks.astro";
+import {tradeSourceLinks} from "../../utils/tradeSources.mjs";
 import {nhlSourceLabel} from "./source-label.mjs";
 import NhlBreadcrumbs from "./NhlBreadcrumbs.astro";
 import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
@@ -7,6 +11,7 @@ import {cleanReaderHeading,cleanReaderCopy,cleanReaderAsset} from "../../utils/r
 import {readableTradeParagraphs} from "../../utils/tradeAnalysisCards.mjs";
 import "../../utils/tradeAnalysisCards.css";
 const {trade,related=[],pairLinks=[],crumbItems=[],seoTitle=cleanReaderHeading(trade.headline)}=Astro.props;
+const sourceLinks=tradeSourceLinks(trade.sources,nhlSourceLabel);
 const assetTypes={"player":"Player","rights":"Player rights","draft-pick":"Draft pick","cash":"Cash","future":"Future considerations","conditional":"Conditional consideration","other":"Other consideration"};
 const teamHref=k=>"/nhl/teams/"+k+"/";
 const playerHref=id=>"/nhl/players/"+playerMap.get(id).slug+"/";
@@ -49,7 +54,7 @@ const relatedReason=t=>{
   <section class="scoreboard" aria-label="Trade grades" style={"--team-columns:"+trade.teams.length}>
     {trade.teams.map(team=><div class="team-panel" data-grade-team={team}>
       <h2><a href={teamHref(team)}><NhlTeamBadge teamSlug={team} teamLabel={teamName(team)}/>{teamName(team)}</a></h2>
-      <div class:list={["grade",["D","F"].includes(trade.grades[team]?.[0])&&"bad",trade.grades[team]==="N/A"&&"neutral"]} data-grade>{trade.grades[team]}</div>
+      {publicGrade(trade.grades[team])&&<div class:list={["grade",["D","F"].includes(trade.grades[team]?.[0])&&"bad",trade.grades[team]==="N/A"&&"neutral"]} data-grade data-tv-grade={trade.grades[team]}>{trade.grades[team]}</div>}
     </div>)}
   </section>
   <section class="analysis tv-analysis-card-panel" data-tv-analysis-layout="cards">
@@ -59,8 +64,9 @@ const relatedReason=t=>{
       <div class="analysis-section tv-analysis-card tv-analysis-card--verdict"><h3 class="analysis-subhead">The Verdict</h3>{readableTradeParagraphs(cleanReaderCopy(trade.verdict)).map(p=><p>{p}</p>)}</div>
     </div>
   </section>
-  {trade.usesHockeyDatabank&&<p class="historical-credit">The information used herein was obtained free of charge from and is copyrighted by the Hockey Databank project. For more information about the Hockey Databank project please visit <a href="http://sports.groups.yahoo.com/group/hockey-databank">sports.groups.yahoo.com/group/hockey-databank</a>.</p>}
-  {trade.sources?.length>0&&<details class="analysis sources source-dropdown tv-analysis-sources"><summary>Research sources ({trade.sources.length})</summary><ul>{trade.sources.map(url=><li><a href={url} target="_blank" rel="noopener noreferrer">{nhlSourceLabel(url)}</a></li>)}</ul></details>}
+  <GmDecisionLinks league="nhl" kind="trade" slug={trade.slug}/><ExpansionTradeDraftLinks sport="nhl" slug={trade.slug}/>
+{trade.usesHockeyDatabank&&<p class="historical-credit">The information used herein was obtained free of charge from and is copyrighted by the Hockey Databank project. For more information about the Hockey Databank project please visit <a href="http://sports.groups.yahoo.com/group/hockey-databank">sports.groups.yahoo.com/group/hockey-databank</a>.</p>}
+  {sourceLinks.length>0&&<details class="analysis sources source-dropdown tv-analysis-sources"><summary>Research sources ({sourceLinks.length})</summary><ul>{sourceLinks.map(source=><li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></details>}
   {related.length>0&&<section class="analysis related-trades"><h2>Related NHL Trades</h2><div class="tv-analysis-grid">{related.map(t=><a class="tv-analysis-card" href={"/nhl/trades/"+t.slug+"/"}><strong>{cleanReaderHeading(t.headline)}</strong><p>{formatDate(t.date)} - {relatedReason(t)}</p></a>)}</div></section>}
   <nav class="trade-nav" aria-label="Browse NHL trades"><a href="/nhl/">NHL Home</a><a href="/nhl/teams/">Browse Teams</a><a href="/nhl/players/">Browse Players</a><a href={"/nhl/browse-by-year/"+trade.date.slice(0,4)+"/"}>{trade.date.slice(0,4)} NHL Trades</a><a href="/nhl/search/">Find a Trade</a><a href="/corrections/">Suggest a correction</a></nav>
 </main>

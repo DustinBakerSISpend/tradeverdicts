@@ -1,10 +1,13 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
+import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
+const coveredLeagues = ["NFL", "NBA", ...(isMlbPublicFacing() ? ["MLB"] : []), ...(isNhlVisible() ? ["NHL"] : [])];
+const leagueScope = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" }).format(coveredLeagues);
 import SiteFooter from "../components/SiteFooter.astro";
 const title = "About TradeVerdicts | The Sports Trade Archive";
 const description =
-  "TradeVerdicts is building the who, what, when, and where of every sports trade in history, with searchable trade details, team pages, player pages, grades, verdicts, and context.";
+  `TradeVerdicts is an independent archive of ${leagueScope} trades, with searchable transaction details, player and team histories, original grades and verdicts.`;
 ---
 
 <html lang="en">
@@ -57,7 +60,7 @@ const description =
           radial-gradient(circle at top left, rgba(245, 181, 68, 0.12), transparent 34rem),
           linear-gradient(180deg, #07111f 0%, #081522 48%, #06101b 100%);
         color: var(--text);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: var(--font-body);
         line-height: 1.65;
       }
 
@@ -424,7 +427,7 @@ const description =
         <article class="panel">
           <h2>Current scope</h2>
           <p>
-            TradeVerdicts covers the NFL and NBA{isMlbPublicFacing() && ", plus MLB"}. NHL coverage is planned. The long-term goal is to make sports trade history easy to explore by league, team, player and date.
+            TradeVerdicts covers the {leagueScope}. Explore the archives by league, team, player or date, and compare what teams received in each trade.
           </p>
           <p>
             That kind of archive takes time. Older trades can be messy, especially when records are incomplete, franchise names changed, draft-pick chains moved through multiple teams, or contemporary reporting was limited. The site is designed to improve over time as more trades are added, reviewed, corrected, and organized.
@@ -462,8 +465,10 @@ const description =
 
           <div class="cta-row">
             <a class="button primary" href="/master-search/">Search the archive</a>
-            <a class="button" href="/players/">Browse players</a>
-            <a class="button" href="/teams/">Browse teams</a>
+            <a class="button" href="/">NFL trades</a>
+            <a class="button" href="/nba/">NBA trades</a>
+            {isMlbPublicFacing() && <a class="button" href="/mlb/">MLB trades</a>}
+            {isNhlVisible() && <a class="button" href="/nhl/">NHL trades</a>}
           </div>
         </article>
       </section>

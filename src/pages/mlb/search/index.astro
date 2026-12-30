@@ -1,4 +1,6 @@
 ---
+import LeaguePlayerSearchMatches from "../../../components/LeaguePlayerSearchMatches.astro";
+import {expansionReady} from "../../../lib/draft/expansion.js";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import trades from '../../../data/mlb/trades.json';
 import '../../../lib/mlb/mlb-search.css';
@@ -32,6 +34,7 @@ const count=trades.filter(t=>!t.duplicateOf&&!t.suppressed&&!t.suppressedFromArc
        <div><p class="search-eyebrow">Results</p><h2 id="resultsTitle" aria-live="polite" tabindex="-1">Loading trades...</h2><p id="resultQuery" hidden></p></div>
        <div class="search-result-actions"><a href="#searchControls" id="modifySearch">Modify search</a><a href="/mlb/search/" id="clearSearch">Clear search</a></div>
      </div>
+     {expansionReady("mlb")&&<LeaguePlayerSearchMatches sport="mlb"/>}
      <div id="resultsGrid" class="results-grid"></div>
      <div id="emptyState" class="search-empty" hidden><h3>No trade verdicts matched that search.</h3><p>Try a broader player name, team name, year, or trade search term.</p></div>
      <div id="errorState" class="search-empty" hidden><h3>Search couldn't load.</h3><p>Try again in a moment, or browse trades by team, player or year.</p><button id="retrySearch" type="button">Try Again</button></div>

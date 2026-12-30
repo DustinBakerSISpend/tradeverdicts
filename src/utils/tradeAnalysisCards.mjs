@@ -38,10 +38,11 @@ export function groupNbaAnalysisSections(sections = []) {
 /** Split oversized prose at complete sentence boundaries; never edit copy or create new cards. */
 const sentenceSegmenter = new Intl.Segmenter('en-US', { granularity: 'sentence' });
 const countWords = value => value.trim().split(/\s+/u).filter(Boolean).length;
-const abbreviation = /(?:\b(?:Jr|Sr|St|Mt|Mr|Mrs|Ms|Dr|Prof|vs|No|Nos|Inc|Ltd|Co|U\.S|U\.K|e\.g|i\.e)|(?:\b[A-Z]\.)*[A-Z])\.$/u;
+const abbreviation = /(?:\b(?:Jr|Sr|St|Mt|Mr|Mrs|Ms|Dr|Prof|vs|No|Nos|Inc|Ltd|Co|U\.S|U\.K|e\.g|i\.e)|\b(?:[A-Z]\.)*[A-Z])\.$/u;
 
-export function readableTradeParagraphs(value) {
-  return cleanReaderCopy(value).split(/\r?\n\s*\r?\n/u).map(x => x.trim()).filter(Boolean).flatMap(block => {
+export function readableProseParagraphs(value) {
+  if (Array.isArray(value)) return value.flatMap(readableProseParagraphs);
+  return String(value ?? '').split(/\r?\n\s*\r?\n/u).map(x => x.trim()).filter(Boolean).flatMap(block => {
     const words = countWords(block);
     if (words < 75 && block.length < 480) return [block];
     const sentences = [];
@@ -53,29 +54,35 @@ export function readableTradeParagraphs(value) {
         sentences.push(segment);
       }
     }
-    if (sentences.length < 2) return [block];
-    const target = (words >= 135 || block.length >= 850) && sentences.length >= 3 ? 3 : 2;
+    // Contract and draft-pick conditions can contain a single enormous sentence.
+    // Separate complete semicolon-delimited clauses while preserving the exact words.
+    const units = sentences.flatMap(sentence => countWords(sentence) > 75
+      ? sentence.split(/(?<=;|\),)\s+(?=\S)/u).map((part,i)=>i===0?part:' '+part) : [sentence]);
+    if (units.length < 2) return [block];
+    const target = Math.min(units.length, Math.max(2, Math.ceil(words / 65), block.length >= 850 ? 3 : 2));
     const cumulative = [0];
-    for (const s of sentences) cumulative.push(cumulative.at(-1) + countWords(s));
+    for (const unit of units) cumulative.push(cumulative.at(-1) + countWords(unit));
     const ideal = cumulative.at(-1) / target;
-    // Select balanced contiguous sentence groups; favor useful paragraph lengths over tiny tails.
     const cost = (a,b) => {
       const n = cumulative[b] - cumulative[a];
-      return (n-ideal)**2 + (n < 20 ? 900 : 0);
+      return (n-ideal)**2 + (n < 18 ? 600 : 0) + 8 * Math.max(0,n-75)**2;
     };
-    let best = Infinity, cuts = [];
-    for(let i=1;i<sentences.length;i++) {
-      if (target === 2) {
-        const score=cost(0,i)+cost(i,sentences.length);
-        if(score<best){best=score;cuts=[i];}
-      } else {
-        for(let j=i+1;j<sentences.length;j++) {
-          const score=cost(0,i)+cost(i,j)+cost(j,sentences.length);
-          if(score<best){best=score;cuts=[i,j];}
-        }
-      }
+    // Use all necessary paragraphs for exceptional long sections, not just three.
+    const dp=Array.from({length:target+1},()=>Array(units.length+1).fill(Infinity));
+    const prev=Array.from({length:target+1},()=>Array(units.length+1).fill(-1));
+    dp[0][0]=0;
+    for(let k=1;k<=target;k++)for(let end=k;end<=units.length;end++)for(let start=k-1;start<end;start++){
+      const score=dp[k-1][start]+cost(start,end);
+      if(score<dp[k][end]){dp[k][end]=score;prev[k][end]=start;}
     }
-    const edges=[0,...cuts,sentences.length];
-    return edges.slice(1).map((end,i)=>sentences.slice(edges[i],end).join('').trim());
+    const cuts=[];let at=units.length;
+    for(let k=target;k>1;k--){at=prev[k][at];cuts.unshift(at);}
+    const edges=[0,...cuts,units.length];
+    return edges.slice(1).map((end,i)=>units.slice(edges[i],end).join('').trim());
   });
+}
+
+// Existing trade rendering still applies its dedicated reader-copy cleanup.
+export function readableTradeParagraphs(value) {
+  return readableProseParagraphs(cleanReaderCopy(value));
 }

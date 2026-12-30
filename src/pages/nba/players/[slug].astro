@@ -1,4 +1,7 @@
 ---
+import DraftOnlyPlayerProfile from "../../../components/DraftOnlyPlayerProfile.astro";
+import AmbiguousDraftPlayer from "../../../components/AmbiguousDraftPlayer.astro";
+import {draftOnlyProfiles,draftPlayerProfile,draftMergedAliases,ambiguousDraftPlayer,draftTradeAliases} from "../../../lib/draft/player-integration.js";
 import trades from "../../../data/nba/trades.json";
 import players from "../../../data/nba/players.json";
 import teams from "../../../data/nba/teams.json";
@@ -10,7 +13,7 @@ export function getStaticPaths() {
   const models = buildPrivateRouteModels({ trades, players, teams }).models;
   const renderContext = buildPrivatePageRenderContext(models, trades);
 
-  return models
+  const existing=models
     .filter((entry) => entry.routeType === "player_detail")
     .map((model) => ({
       params: { slug: model.path.split("/").filter(Boolean).at(-1) },
@@ -19,8 +22,22 @@ export function getStaticPaths() {
         renderedLinks: renderContext.renderLinks(model),
       },
     }));
+  const aliases=draftTradeAliases("nba");
+  const routeMap=new Map(existing.map(r=>[r.params.slug,r]));
+  for(const [alias,target] of Object.entries(aliases)){
+    const a=routeMap.get(alias),t=routeMap.get(target);
+    if(!a||!t)continue;
+    t.props.renderedLinks=[...new Map([...t.props.renderedLinks,...a.props.renderedLinks].map(x=>[x.path,x])).values()];
+    a.props={mergedPlayerTarget:target};
+  }
+  const used=new Set(existing.map(p=>p.params.slug));
+  return [...existing,...draftOnlyProfiles("nba",used).map(profile=>({params:{slug:profile.slug},props:{draftOnlyProfile:profile}})),...draftMergedAliases("nba",used).map(([alias,target])=>({params:{slug:alias},props:{mergedPlayerTarget:target}}))];
 }
 
-const { model, renderedLinks } = Astro.props;
+const { model, renderedLinks, draftOnlyProfile, mergedPlayerTarget } = Astro.props;
+if(mergedPlayerTarget)return Astro.redirect("/nba/players/"+encodeURIComponent(mergedPlayerTarget)+"/",302);
+const ambiguous=ambiguousDraftPlayer("nba",Astro.params.slug);
+const profile=model&&draftPlayerProfile("nba",Astro.params.slug);
+const enhanced=profile&&!model.nonPlayerAsset?{...model,title:profile.name+" NBA Draft Grades and Trade History | TradeVerdicts",description:profile.name+" NBA draft grades, team classes and related trade verdicts."}:model;
 ---
-<PublicNbaPage {model} {renderedLinks} />
+{ambiguous?<AmbiguousDraftPlayer sport="nba" group={ambiguous}/>:draftOnlyProfile?<DraftOnlyPlayerProfile sport="nba" profile={draftOnlyProfile}/>:<PublicNbaPage model={enhanced} {renderedLinks} />}

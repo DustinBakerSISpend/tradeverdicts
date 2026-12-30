@@ -4,10 +4,15 @@ const { league } = Astro.props;
 const slugPrefix=league==="nfl"?"/trades/":"/"+league+"/trades/";
 const poolUrl=league==="nfl"?"/api/random-trade.json":"/"+league+"/random-trade.json";
 const label=league.toUpperCase();
+const description=Astro.props.description || "Discover a random "+label+" trade from the TradeVerdicts archive.";
+const leagueHome=league==="nfl"?"/":"/"+league+"/";
+const breadcrumbSchema={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:label,item:new URL(leagueHome,Astro.site).href},{"@type":"ListItem",position:2,name:"Random "+label+" Trade",item:new URL(Astro.url.pathname,Astro.site).href}]};
 ---
-<BaseLayout title={"Random " + label + " Trade Verdict | TradeVerdicts"} navigationContext={league} indexEligible={false} adEligible={false}>
+<BaseLayout title={"Random " + label + " Trade Verdict | TradeVerdicts"} description={description} navigationContext={league} indexEligible={false} adEligible={false}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)}/>
   <main class="random-shell">
     <section class="random-card" aria-live="polite" data-random-trade data-league={league} data-prefix={slugPrefix} data-pool={poolUrl}>
+      <nav class="random-breadcrumb" aria-label="Breadcrumb"><a href={leagueHome}>{label}</a><span aria-hidden="true"> / </span><span aria-current="page">Random Trade</span></nav>
       <p class="eyebrow">{label} Trade Database</p>
       <h1>Finding a Random Trade</h1>
       <p data-random-status>Selecting a verdict from the TradeVerdicts archive...</p>
@@ -79,6 +84,16 @@ const label=league.toUpperCase();
     background:
       linear-gradient(180deg, rgba(19, 29, 42, 0.99), rgba(8, 13, 20, 0.99));
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+  }
+
+  .random-breadcrumb {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .random-breadcrumb a {
+    font-weight: 700;
   }
 
   .eyebrow {

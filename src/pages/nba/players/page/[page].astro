@@ -1,4 +1,5 @@
 ---
+import {mergeDraftDirectoryRows,draftPlayersEnabled} from "../../../../lib/draft/player-integration.js";
 import trades from "../../../../data/nba/trades.json";
 import players from "../../../../data/nba/players.json";
 import teams from "../../../../data/nba/teams.json";
@@ -10,11 +11,11 @@ import {
 } from "../../../../lib/nba/player-directory.mjs";
 
 export function getStaticPaths() {
-  const directoryRows = createNbaPlayerDirectoryRows({
+  const directoryRows = mergeDraftDirectoryRows("nba",createNbaPlayerDirectoryRows({
     players,
     trades,
     teams,
-  });
+  }));
   const totalPages =
     getNbaPlayerDirectoryTotalPages(directoryRows);
 

@@ -70,7 +70,11 @@ const escapeRE = s => s.replace(/[.*+?^${\}()|[\]\\]/g, "\\$&");
 const literalRules = boilerplate.map(s => new RegExp(escapeRE(s).replace(/['\u2019']/g,"['\u2019']"), "gi"));
 const rewriteRules = rewrites.map(([a,b])=>[new RegExp(escapeRE(a).replace(/['\u2019']/g,"['\u2019']"),"gi"),b]);
 function cleanReaderCopyOnce(value) {
-  let result=cleanReaderAsset(String(value ?? ''));
+  let result=cleanReaderAsset(String(value ?? ''))
+    .replace(/\\r\\n|\\n/g, '\n')
+    .replace(/\b(a|an|hit|of|batting|and|his|hitting|to|batted|at|from|then|was|shooting|no|shot|with|above|the|by|below|slugged|only|just|on|earlier|reached|were|including|combined|subsequent|modest|exceeded|remained|preceding|recorded|resulting|least|but|excellent|between|game|exceptional|another|later|different|both|initial|near|their|plus|reported)\.(?=\d{2,}\b)/giu,'$1 .')
+    .replace(/(?<=['\u2019]s)\.(?=\d{2,}\b)/giu,' .')
+    .replace(/\bNo \.(?=\d)/giu,'No. ');
   // Translate production vocabulary without changing facts, names, or stated uncertainty.
   result=result
     .replace(/Seattle['\u2019]s earlier row listed No\. 52 twice; the clean return is/giu,'Seattle received')
@@ -109,7 +113,7 @@ function cleanReaderCopyOnce(value) {
     .replace(/\b(?:in the organization with)\b/g,'with')
     .replace(/\b[aA] (8|11|18)\.\d{2} ERA\b/g,m=>m.replace(/^a /,'an ').replace(/^A /,'An '))
     .replace(/[ \t]{2,}/g,' ')
-    .replace(/ +([.!?,;])/g,'$1');
+    .replace(/ +([!?,;]|\.(?!\d))/g,'$1');
   result=result
     .replace(/\bThe grade reflects [^.!?\n]{1,180}['\u2019]s performance for the club, as described above\./gi,'')
     .replace(/\bThe grade reflects the player['\u2019]s known contributions for this club after the deal, without assuming unknown costs\./gi,'')
@@ -140,6 +144,14 @@ function cleanReaderCopyOnce(value) {
     .replace(/\b(?:source row|source record)s?\b/gi,m=>m.toLowerCase().endsWith('s')?'transaction listings':'transaction listing')
     .replace(/\b(?:legacy intake|legacy review|legacy source conflict|legacy record)\b/gi,'earlier account')
     .replace(/\bsource conflict\b/gi,'conflicting dates')
+    .replace(/\bThe trade belongs as a minor database entry because its documented impact was real but not franchise-shaping\./gi,'The deal had a limited but identifiable impact.')
+    .replace(/\bThe additional asset is therefore a documented correction to the direct source ledger rather than a speculative downstream extrapolation\./gi,'The additional pick was part of the original trade.')
+    .replace(/\b(?:public |direct )?source ledger\b/gi,'transaction record')
+    .replace(/\btime with the new club with\b/gi,'time with')
+    .replace(/\(age (\d+) in the trade year\)\s+\((\d{4} (?:MLB|AAA|AA|A\+|A-|A|Rookie|Foreign|Independent|DSL|FCL|ACL):[^()]*)\)/gu,'(age $1; $2)')
+    .replace(/\btrade-day opportunity-cost assessment draws upon\b/gi,'evaluation at the time rests on')
+    .replace(/\bcashs\b/gi,'cash')
+    .replace(/\bThe grade reflects the acquired player['\u2019]s documented performance, role and level of competition\./gi,'')
     .replace(/\bcanonical (?=[A-Za-z])/gi,'')
     .replace(/\bdownstream asset value\b/gi,'later trade value')
     .replace(/\bdownstream NBA value\b/gi,'later NBA value')
@@ -154,12 +166,36 @@ function cleanReaderCopyOnce(value) {
     .replace(/\bThe player['\u2019]s known performance for his new club earned a[n]? ([A-F][+-]?); the clubs competed at different levels\./gi,'The two clubs competed at different levels.')
     .replace(/\bThe payout and how the club used it are unknown\./gi,'The purchase price was not disclosed.');
   // A score-only line conveys no new information; letter grades already appear in the grade cards.
-  return result.replace(/[ \t]{2,}/g,' ').replace(/ +([.!?,;])/g,'$1').split(/\r?\n\s*\r?\n/u).map(p=>p.trim()).filter(p=>p && !/^[^\n]{1,130}(?:\([A-F][+-]?\)\s*:|:\s*(?:N\/A|[A-F][+-]?)\.)\s*$/u.test(p)).join('\n\n');
+  return result.replace(/[ \t]{2,}/g,' ').replace(/ +([!?,;]|\.(?!\d))/g,'$1').split(/\r?\n\s*\r?\n/u).map(p=>p.trim()).filter(p=>p && !/^[^\n]{1,130}(?:\([A-F][+-]?\)\s*:|:\s*(?:N\/A|[A-F][+-]?)\.)\s*$/u.test(p)).join('\n\n');
 }
 
 // Rule ordering is deliberate, and running to a fixed point handles adjacent phrases.
+
+// Internal grade codes are never reader-facing. Where the record is incomplete,
+// retain the documented facts rather than assigning a grade or declaring a winner.
+export function readerGradeLanguage(value) {
+ let v=String(value??'');
+ if(/^\s*(?:N\/A|NA|Pending|Review|Not graded|Verdict pending)\s*[.!]?\s*$/i.test(v))return '';
+ return v
+  .replace(/\bBoth (?:original )?grades (?:are|remain) N\/A(?: and the inherited result is Insufficient Evidence)? because /gi,'The outcome cannot be judged from the available records because ')
+  .replace(/\bN\/A means (?:there is not enough information for a comparable performance grade|the known playing results cannot be compared)\.?/gi,'')
+  .replace(/\bN\/A means (the return involved something other than playing services[^.]*\.)/gi,(_,m)=>m.charAt(0).toUpperCase()+m.slice(1))
+  .replace(/\b(?:receives?|earns?|gets?) N\/A for (?:the |its |a )?(?:documented )?cash-only return\b/gi,'received cash')
+  .replace(/\b(?:receives?|earns?|gets?) N\/A (?:[-—–:] )?historical consideration unverified\b/gi,'received consideration whose terms are unknown')
+  .replace(/\b(?:receives?|earns?|gets?) N\/A for (?:on-field return from )?cash of unknown amount\b/gi,'received cash of unknown amount')
+  .replace(/\s*\(\s*N\/A\s*\)/gi,'')
+  .replace(/:\s*N\/A\.\s*/gi,': ')
+  .replace(/\bN\/A\.\s*(?=[A-Z])/g,'')
+  .replace(/\b(?:is|was) graded N\/A\b/gi,'has no documented comparative return')
+  .replace(/\b(?:receives?|earns?|gets?) N\/A\b/gi,'received a return that cannot be fully evaluated')
+  .replace(/;\s*([^;.!?]{1,100})\s+N\/A(?=[.;])/gi,'; $1 received consideration of undetermined value')
+  .replace(/\bN\/A\b/gi,'return not fully documented')
+  .replace(/\b(?:grade|verdict|assessment) (?:is |remains )?(?:pending|under review)\b/gi,'the available evidence does not establish the full return')
+  .trim();
+}
+
 export function cleanReaderCopy(value) {
-  let text=String(value ?? '');
+  let text=readerGradeLanguage(value);
   for(let i=0;i<4;i++){
     const next=cleanReaderCopyOnce(text);
     if(next===text)return next;
@@ -169,7 +205,7 @@ export function cleanReaderCopy(value) {
 }
 
 export function cleanReaderHeading(value) {
-  return String(value ?? '')
+  return cleanReaderAsset(value)
     .replace(/^Canonical Transaction$/i,'Trade Overview')
     .replace(/^Source Conflict$/i,'Conflicting Reports')
     .replace(/^Canonical Record Already Exists$/i,'Related Trade')
@@ -186,7 +222,10 @@ export function cleanReaderHeading(value) {
 /** Render an explicit unknown rather than a database placeholder. Keep the asset itself. */
 export function cleanReaderAsset(value) {
   return String(value ?? '')
+    .replace(/\u00e2\u20ac\u2122/gu,'\u2019')
+    .replace(/\u00c3\u00b4/gu,'\u00f4')
     .replace(/\(\s*\?\s*-\s*\?\s*\)/gu,'(selection not specified)')
+      .replace(/\(pending\)/gi,'(selection to come)')
     .replace(/(\p{L})\?s(?=\s|[.,;:]|$)/gu,"$1's");
 }
 

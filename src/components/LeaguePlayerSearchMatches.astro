@@ -1,0 +1,44 @@
+---
+const {sport}=Astro.props;
+---
+<section id="league-player-matches" data-sport={sport} hidden aria-label="Matching player profiles"><div class="match-heading"><h2>Player and Draft Profiles</h2><a id="league-player-more" href={(sport==="nfl"?"":"/"+sport)+"/players/"}>Browse Players</a></div><div id="league-player-cards" class="match-grid"></div></section>
+<script>
+import {matchMasterSearch,masterResultUrl,normalizeSearch} from "../utils/masterSearch.mjs";
+const box=document.querySelector<HTMLElement>("#league-player-matches");
+if(box){
+ const sp=box.dataset.sport||"nfl";
+ let dataPromise:Promise<any[]>|null=null,revision=0;
+ async function renderProfiles(){
+  const v=++revision,params=new URLSearchParams(location.search),q=params.get("player")||params.get("q")||"",year=params.get("year")||"",team=normalizeSearch(params.get("team")||"");
+  box.hidden=true;
+  const cards=document.querySelector("#league-player-cards")!;
+  cards.replaceChildren();
+  if(q.trim().length<2)return;
+  try{
+   dataPromise??=fetch(sp==="nba"?"/api/nba-player-search.json":sp==="mlb"?"/mlb-player-index.json":sp==="nhl"?"/nhl/player-index.json":"/api/player-search.json").then(r=>r.ok?r.json():[]);
+   const rows=await dataPromise;
+   if(v!==revision)return;
+   const candidates=rows.filter((p:any)=>!year||p.draftYears?.includes(Number(year))||p.tradeCount>0).filter((p:any)=>!team||p.draftTeams?.some((t:string)=>normalizeSearch(t).includes(team))||p.tradeCount>0);
+   const hits=matchMasterSearch(candidates.map((p:any)=>({...p,count:p.tradeCount||p.count||0,type:"player",league:sp})),q,"player").slice(0,12);
+   if(!hits.length)return;
+   for(const p of hits){
+    const a=document.createElement("a");a.href=masterResultUrl(p);
+    const title=document.createElement("strong");title.textContent=(p.displayName||p.name)+(p.disambiguation?" ("+p.disambiguation+")":"");
+    const meta=document.createElement("span");meta.textContent=[p.draftCount?p.draftCount+" draft selection"+(p.draftCount===1?"":"s"):null,p.tradeCount?p.tradeCount+" related trade"+(p.tradeCount===1?"":"s"):null].filter(Boolean).join(" | ");
+    a.append(title,meta);cards.append(a);
+   }
+   box.hidden=false;
+  }catch{dataPromise=null;}
+ }
+ renderProfiles();
+ if(sp==="mlb"){
+  document.querySelector("#universalForm")?.addEventListener("submit",()=>setTimeout(renderProfiles,0));
+  document.querySelector("#detailForm")?.addEventListener("submit",()=>setTimeout(renderProfiles,0));
+  document.querySelector("#clearSearch")?.addEventListener("click",()=>setTimeout(renderProfiles,0));
+  window.addEventListener("popstate",renderProfiles);
+ }
+}
+</script>
+<style>
+#league-player-matches{padding:18px;margin:14px 0;border:1px solid #60718b;border-radius:12px;background:#162130}#league-player-matches[data-sport="mlb"]{background:#16251a;border-color:#42684a}#league-player-matches[data-sport="nhl"]{background:#27181f;border-color:#734454}#league-player-matches[data-sport="nba"]{background:#241d12;border-color:#8c7137}.match-heading{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.match-heading h2{margin:0;font-size:1.3rem}.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px}.match-grid :global(a){display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid #52637e;border-radius:9px;color:#fff;text-decoration:none}.match-grid :global(span){font-size:.85rem;color:#e0e4e8}.match-grid :global(a:hover){border-color:#fff}
+</style>
