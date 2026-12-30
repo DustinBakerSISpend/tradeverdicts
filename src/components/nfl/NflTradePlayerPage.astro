@@ -388,7 +388,7 @@ const tradeCards = [...relatedTrades].sort(
 ---
 
 <BaseLayout
-  title={draftProfile?publicProfileName+" NFL Draft Grades and Trade History | TradeVerdicts":title}
+  title={draftProfile?publicProfileName+(draftProfile.disambiguation?" ("+draftProfile.disambiguation+")":"")+" NFL Draft Grades and Trade History | TradeVerdicts":title}
   description={draftProfile?publicProfileName+" NFL draft grades and linked trade history, with team classes, transaction details and verdicts.":description}
   indexEligible={playerEligibility.indexEligible}
   adEligible={playerEligibility.adEligible}

@@ -1,9 +1,10 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../lib/draft/release-gate.mjs";
 import {publicGrade} from "../utils/publicGrade.mjs";
 import {expansionYears,classPath as expansionClass} from "../lib/draft/expansion.js";
 import GmDecisionLinks from "./GmDecisionLinks.astro";
 const {sport,teamSlug,teamName}=Astro.props;
-const enabled=import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1";
+const enabled=draftEnabled(sport);
 const legacy=enabled&&(sport==="nfl"||sport==="nba")?await (sport==="nfl"?import("../lib/draft/nfl.js"):import("../lib/draft/nba.js")):null;
 const years=legacy?legacy.draftYears:expansionYears(sport);
 const classPath=legacy?legacy.classPath:(d,c)=>expansionClass(sport,d,c);

@@ -1,4 +1,5 @@
 ---
+import {publicDraftEnabled} from "../lib/draft/release-gate.mjs";
 import "../styles/surface-design.css";
 import {surfaceDesign} from "../utils/surfaceDesign.mjs";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -17,7 +18,8 @@ const {
   privatePreview = false,
 } = Astro.props;
 const mlbPolicy = navigationContext === "mlb" ? getMlbRoutePolicy(Astro.url.pathname) : null;
-const nhlPolicy = navigationContext === "nhl" ? getNhlRoutePolicy(Astro.url.pathname) : null;
+const releasedEditorial = publicDraftEnabled(navigationContext) && /^(?:\/(?:nba|nhl))?\/(?:draft|gms)(?:\/|$)|^(?:\/(?:nba|nhl))?\/teams\/[^/]+\/draft(?:\/|$)/.test(Astro.url.pathname);
+const nhlPolicy = navigationContext === "nhl" && !releasedEditorial ? getNhlRoutePolicy(Astro.url.pathname) : null;
 const privateExtension = privatePreview || (import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && /^(?:\/(?:nba|mlb|nhl))?\/(?:draft|gms)(?:\/|$)|^(?:\/(?:nba|mlb|nhl))?\/teams\/[^/]+\/draft(?:\/|$)/.test(Astro.url.pathname));
 const indexEligible = privateExtension ? false : ((nhlPolicy || mlbPolicy)?.indexEligible ?? requestedIndexEligible);
 const adEligible = privateExtension ? false : ((nhlPolicy || mlbPolicy)?.adEligible ?? requestedAdEligible);

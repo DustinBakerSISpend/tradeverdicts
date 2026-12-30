@@ -1,4 +1,5 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../lib/draft/release-gate.mjs";
 import {expansionReady} from "../lib/draft/expansion.js";
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
 import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
@@ -6,11 +7,11 @@ const { league = "general" } = Astro.props;
 const currentLeague = ["nfl","nba","mlb","nhl"].includes(league) ? league : "general";
 const home = currentLeague === "nba" ? "/nba/" : currentLeague === "mlb" ? "/mlb/" : currentLeague === "nhl" ? "/nhl/" : "/";
 const navRoot = home === "/" ? "" : home.slice(0,-1);
-const gmReady=import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1"&&currentLeague!=="general"&&(await import("../lib/gm/model.js")).gmIndex(currentLeague).people.length>0;
+const gmReady=draftEnabled(currentLeague)&&currentLeague!=="general"&&(await import("../lib/gm/model.js")).gmIndex(currentLeague).people.length>0;
 const links = [
   { label:"Home", href:home },
   { label:"Teams", href:navRoot+"/teams/" },
-  ...((currentLeague==="nfl" || currentLeague==="nba" || expansionReady(currentLeague)) && import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1" ? [{label:"Drafts",href:navRoot+"/draft/"}] : []),
+  ...((currentLeague==="nfl" || currentLeague==="nba" || expansionReady(currentLeague)) && draftEnabled(currentLeague) ? [{label:"Drafts",href:navRoot+"/draft/"}] : []),
   ...(gmReady ? [{label:"GMs",href:navRoot+"/gms/"}] : []),
   { label:"Players", href:navRoot+"/players/" },
   { label:"Search", href:navRoot+"/search/" }

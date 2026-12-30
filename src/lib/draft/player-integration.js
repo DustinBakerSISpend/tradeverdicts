@@ -1,12 +1,13 @@
+import {draftEnabled,hasDraftFeature} from "./release-gate.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {expansionIndex} from "./expansion.js";
-export const draftPlayersEnabled=import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1";
+export const draftPlayersEnabled=hasDraftFeature;
 const empty={profiles:[],bySelection:{},legacyAmbiguities:{},mergedAliases:{}};
 let legacyCache=null,legacyMtime=0;
 const legacyFile=path.join(process.cwd(),"src","data","draft","player-integration.json");
 function sportData(sport){
- if(!draftPlayersEnabled)return empty;
+ if(!draftEnabled(sport))return empty;
  if(sport==="mlb"||sport==="nhl")return expansionIndex(sport);
  if(sport!=="nfl"&&sport!=="nba")return empty;
  const info=fs.statSync(legacyFile);
@@ -28,7 +29,7 @@ export const draftProfiles=(sport)=>draftPlayersEnabled?(sportData(sport).profil
 export const draftOnlyProfiles=(sport,existing)=>draftProfiles(sport).filter(p=>!existing.has(p.slug));
 export const draftPlayerHref=(sport,p)=>{const slug=sportData(sport).bySelection[p.selectionId];return draftPlayersEnabled&&slug?(sport==="nfl"?"":"/"+sport)+"/players/"+encodeURIComponent(slug)+"/":null};
 export function mergeDraftDirectoryRows(sport,rows){
- if(!draftPlayersEnabled)return rows;
+ if(!draftEnabled(sport))return rows;
  const archive=sportData(sport);
  const map=new Map(rows.filter(r=>!archive.legacyAmbiguities?.[r.slug]).map(r=>[r.slug,{...r}]));
  for(const [alias,target] of Object.entries(sportData(sport).tradeAliases||{})){
@@ -46,7 +47,7 @@ export function mergeDraftDirectoryRows(sport,rows){
  return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name)||a.slug.localeCompare(b.slug));
 }
 export function mergeDraftMasterRows(sport,rows){
- if(!draftPlayersEnabled)return rows;
+ if(!draftEnabled(sport))return rows;
  const map=new Map(rows.filter(r=>r.type==="player").map(r=>[r.slug,r]));
  const teams=rows.filter(r=>r.type!=="player");
  const players=mergeDraftDirectoryRows(sport,[...map.values()].map(r=>({...r,tradeCount:r.count}))).map(r=>({league:sport,type:"player",name:r.name,slug:r.slug,count:r.tradeCount||0,draftCount:r.draftCount||0,draftYear:r.draftYear,disambiguation:r.disambiguation,aliases:r.aliases||[]}));

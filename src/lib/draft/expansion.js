@@ -1,8 +1,9 @@
+import {draftEnabled,hasDraftFeature} from "./release-gate.mjs";
 import fs from "node:fs";
 import {expansionRevision} from "./expansion-revision.js";
 import path from "node:path";
 const root=path.join(process.cwd(),"src","data","draft");
-export const expansionPreviewEnabled=import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1";
+export const expansionPreviewEnabled=hasDraftFeature;
 const empty={years:[],profiles:[],bySelection:{},byTrade:{},pickLinks:{},report:{}};
 // These are local private preview files, not public client assets. Read JSON on demand
 // instead of asking Vite to transform many megabytes of data into JavaScript.
@@ -18,7 +19,7 @@ function cachedRead(file,map,limit=4){
  return value;
 }
 export const expansionIndex=sport=>{
- if(!expansionPreviewEnabled||!["mlb","nhl"].includes(sport))return empty;
+ if(!draftEnabled(sport)||!["mlb","nhl"].includes(sport))return empty;
  const file=path.join(root,"expansion-index",sport+".json");
  return fs.existsSync(file)?cachedRead(file,cache):empty;
 };
@@ -29,7 +30,7 @@ export const pickPath=(sport,d,p)=>"/"+sport+"/draft/"+yearKey(d)+"/"+p.slug+"/"
 export const classPath=(sport,d,p)=>"/"+sport+"/teams/"+p.teamSlug+"/draft/"+yearKey(d)+"/";
 export const gradeText=g=>g||"N/A";
 export async function expansionDocument(sport,edition){
- if(!expansionPreviewEnabled||!["mlb","nhl"].includes(sport)||!/^\d{4}(?:-[a-z-]+)?$/.test(edition))throw Error("Invalid private draft edition");
+ if(!draftEnabled(sport)||!["mlb","nhl"].includes(sport)||!/^\d{4}(?:-[a-z-]+)?$/.test(edition))throw Error("Invalid private draft edition");
  const file=path.join(root,sport,edition+".json");
  if(!fs.existsSync(file))throw Error("Missing draft edition "+sport+" "+edition);
  return {...cachedRead(file,yearCache,8),edition};

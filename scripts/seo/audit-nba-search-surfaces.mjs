@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import {draftTradeAliases} from "../../src/lib/draft/player-integration.js";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -266,6 +267,15 @@ for (const model of built.models) {
     if (candidateTradeSlugs.includes(suppressed.slug) || sitemapText.includes("<loc>" + expectedUrl + "</loc>")) {
       errors.push({ route, issue: "suppressed-redirect-indexed" });
     }
+    continue;
+  }
+  // A verified merged player alias is a real redirect, not a player detail page.
+  const aliasTarget = model.routeType === "player_detail" ? draftTradeAliases("nba")[route.split("/").filter(Boolean).at(-1)] : null;
+  if (aliasTarget) {
+    const targetRoute = "/nba/players/" + encodeURIComponent(aliasTarget) + "/";
+    const targetFile = path.join(dist,...targetRoute.split("/").filter(Boolean),"index.html");
+    const refresh = [...html.matchAll(/<meta\b[^>]*>/giu)].map(m=>attrs(m[0])).find(a=>String(a["http-equiv"]??"").toLowerCase()==="refresh");
+    if (!fs.existsSync(targetFile) || meta.canonical!==site+targetRoute || !meta.robots.includes("noindex") || !refresh || !new RegExp("^\\d+;url=").test(refresh.content) || !refresh.content.endsWith(targetRoute) || metadata(fs.readFileSync(targetFile,"utf8")).canonical!==site+targetRoute || sitemapText.includes("<loc>"+expectedUrl+"</loc>")) errors.push({route,issue:"merged-player-redirect-policy-drift",targetRoute,meta});
     continue;
   }
   if (meta.canonical !== expectedUrl) {

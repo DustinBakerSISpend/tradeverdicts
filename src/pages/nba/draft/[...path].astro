@@ -1,8 +1,9 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../../../lib/draft/release-gate.mjs";
 import NbaDraftPage from "../../../components/NbaDraftPage.astro";
 import {draftYears,yearKey} from "../../../lib/draft/nba.js";
 export function getStaticPaths(){
- if(!import.meta.env.DEV || process.env.NFL_DRAFT_PRIVATE_PREVIEW!=="1") return [];
+ if(!draftEnabled("nba")) return [];
  return [{params:{path:undefined},props:{kind:"hub"}},...draftYears.flatMap(d=>[
  {params:{path:yearKey(d)},props:{kind:"year",d}},
  ...d.picks.map(p=>({params:{path:yearKey(d)+"/"+p.slug},props:{kind:"pick",d,p}}))

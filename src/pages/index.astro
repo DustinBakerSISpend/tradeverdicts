@@ -1,4 +1,6 @@
 ---
+import {mergeDraftDirectoryRows} from "../lib/draft/player-integration.js";
+import {draftEnabled,hasDraftFeature} from "../lib/draft/release-gate.mjs";
 import {cleanReaderCopy} from "../utils/readerCopy.mjs";
 import {publicGrade} from "../utils/publicGrade.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -28,7 +30,7 @@ const hasFeaturedLogo = (trade, teamSlug) => Boolean(resolveTeamLogo({ league: "
 const editorialTrades = getIndexEligibleTrades(publicTrades);
 
 const publicTradeCount = publicTrades.length;
-const trackedPlayerCount = createPlayerDirectoryRows(players,trades).length;
+const trackedPlayerCount = mergeDraftDirectoryRows("nfl",createPlayerDirectoryRows(players,trades)).length;
 const searchablePlayers = getSearchablePlayerRecords(
   players,
   publicTrades
@@ -398,8 +400,8 @@ const angleLinks = [
             </section>
           )}
 
-          {import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && (<section class="section-block"><div class="section-header"><h2>NFL Draft Grades</h2><a href="/draft/">All draft years →</a></div><a class="featured-card" href="/draft/"><div class="featured-topline"><span>Complete draft history</span><span>Through 2026</span></div><h2>The NFL Draft Database</h2><p class="featured-summary">Every selection, every team class, and the value each club received from its picks.</p><div class="featured-read-more">Explore all 29,872 selections →</div></a></section>)}
-      {import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && (<section class="section-block"><div class="section-header"><h2>NFL General Manager Grades</h2><a href="/gms/">All executives &rarr;</a></div><a class="featured-card" href="/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The NFL General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
+          {draftEnabled("nfl") && (<section class="section-block"><div class="section-header"><h2>NFL Draft Grades</h2><a href="/draft/">All draft years →</a></div><a class="featured-card" href="/draft/"><div class="featured-topline"><span>Complete draft history</span><span>Through 2026</span></div><h2>The NFL Draft Database</h2><p class="featured-summary">Every selection, every team class, and the value each club received from its picks.</p><div class="featured-read-more">Explore all 29,872 selections →</div></a></section>)}
+      {draftEnabled("nfl") && (<section class="section-block"><div class="section-header"><h2>NFL General Manager Grades</h2><a href="/gms/">All executives &rarr;</a></div><a class="featured-card" href="/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The NFL General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
           <section class="section-block">
             <div class="section-header">
               <h2>Recent verdicts</h2>

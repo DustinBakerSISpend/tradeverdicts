@@ -1,7 +1,8 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../lib/draft/release-gate.mjs";
 const {league,kind,slug,selectionId,team,edition}=Astro.props;
 let links=[];let teamLink=null;
-if(import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1"){
+if(draftEnabled(league)){
  const g=await import("../lib/gm/model.js");
  if(kind==="trade")links=g.gmTradeLinks(league,slug);
  if(kind==="pick")links=g.gmPickLinks(league,selectionId);

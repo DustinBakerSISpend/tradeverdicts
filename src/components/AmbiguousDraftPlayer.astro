@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import {publicDraftEnabled} from "../lib/draft/release-gate.mjs";
 import trades from "../data/nfl/trades.json";
 import nbaTrades from "../data/nba/trades.json";
 import {getPublicTrades} from "../utils/publicRecords.js";
@@ -10,7 +11,7 @@ const title="Players Named "+group.name+" | "+sport.toUpperCase()+" TradeVerdict
 const bySlug=new Map((sport==="nba"?nbaTrades.filter(t=>!t.archiveWithdrawn&&!t.excluded&&t.canonicalAdmission!==false&&!(t.archiveSuppressed&&t.supersededBy)):getPublicTrades(trades)).map(t=>[t.slug,t]));
 const linked=group.tradeSlugs.map(s=>bySlug.get(s)).filter(Boolean);
 ---
-<BaseLayout privatePreview={true} {title} description={"Separate draft and trade histories for players named "+group.name+"."} indexEligible={false} adEligible={false} robots="noindex,follow" navigationContext={sport}>
+<BaseLayout privatePreview={!publicDraftEnabled(sport)} {title} description={"Separate draft and trade histories for players named "+group.name+"."} indexEligible={false} adEligible={false} robots="noindex,follow" navigationContext={sport}>
 <main class="same-name"><nav aria-label="Breadcrumb"><a href={prefix+"/"}>{sport.toUpperCase()}</a> / <a href={prefix+"/players/"}>Players</a></nav><h1>Players Named {group.name}</h1><p>More than one athlete with this name appears in the historical records. Choose the player by draft year, position and team.</p><div class="choices">{group.profiles.map(p=><a href={prefix+"/players/"+p.slug+"/"}><strong>{p.name} ({p.firstDraftYear})</strong><span>{p.drafts[0].position} ? {p.draftTeams.join(", ")}</span></a>)}</div><h2>Trade records connected to this name</h2><p>These links preserve the original transaction records. The individual profiles above identify the verified draft connections.</p><ul>{linked.map(t=><li><a href={prefix+"/trades/"+t.slug+"/"}>{t.teams.map(s=>sport==="nba"?(nbaTeams.find(tm=>tm.slug===s)?.name||s):getTeamDisplayName(s)).join(" / ")} ({t.tradeDate||t.season})</a></li>)}</ul></main>
 </BaseLayout>
 <style>.same-name{max-width:950px;margin:auto;padding:32px 24px 60px;color:#fff}.same-name nav{margin-bottom:24px;color:#b6c4dc}.same-name h1{font-size:clamp(2rem,4vw,3rem)}.same-name p{line-height:1.6;color:#d7dfeb}.choices{display:grid;gap:12px;margin:22px 0}.choices a{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid #4a6587;background:#162131;border-radius:8px;color:#fff;text-decoration:none}.choices span{color:#c7d6ee}.same-name li{margin:10px 0;overflow-wrap:anywhere}</style>

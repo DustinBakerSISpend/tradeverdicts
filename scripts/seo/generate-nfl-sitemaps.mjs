@@ -1,3 +1,4 @@
+import {ambiguousDraftPlayer} from "../../src/lib/draft/player-integration.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -35,6 +36,7 @@ const tradeUrls = publicTrades
 
 const playerUrls = playerEligibility
   .getIndexEligiblePlayers(publicPlayers, publicTrades, playerContext)
+  .filter(player=>!ambiguousDraftPlayer("nfl",player.slug))
   .map((player) => site + "/players/" + player.slug + "/")
   .sort();
 

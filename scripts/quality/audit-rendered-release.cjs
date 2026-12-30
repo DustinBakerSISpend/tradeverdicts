@@ -23,7 +23,7 @@ for(const file of htmls){
  if(isNo){noindex.add(u);hist.noindex++}else hist.indexable++;
  const c=links.find(a=>a.rel==='canonical')?.href; if(c){canonical.set(u,c);if(!isNo){try{let z=new URL(c,origin);if(z.origin!==origin||z.pathname!==u){hist.canonicalCross++;issue('canonicalCross',{u,c})}}catch{hist.canonicalCross++;issue('canonicalCross',{u,c})}}}else if(!isNo){hist.canonicalMissing++;issue('canonicalMissing',u)}
  const isTrade=/^\/(?:nba\/|mlb\/|nhl\/)?trades\/[^/]+\/$/.test(u)&&!/^\/(?:nba\/|mlb\/|nhl\/)?trades\/page-\d+\/$/.test(u);
- if(/^\/(?:(?:nba|mlb|nhl)\/)?(?:gms\/|draft\/|teams\/[^/]+\/draft\/)/.test(u)){hist.privateDraftRoutes++;issue("privateDraftRoutes",u)}
+ if(/^\/mlb\/(?:gms\/|draft\/|teams\/[^/]+\/draft\/)/.test(u)){hist.privateDraftRoutes++;issue("privateDraftRoutes",u)}
  for(const match of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(attrs(match[1]).type==="application/ld+json"){try{JSON.parse(match[2])}catch{hist.invalidJsonLd++;issue("invalidJsonLd",u)}}}
  if(isTrade){hist.tradePages++;if(/\uFFFD|[a-zA-Z]\?[a-zA-Z]/.test(title)){hist.tradeTitlesMojibake++;issue('tradeTitlesMojibake',{u,title})}}
  if(!title&&!isNo){hist.titleMissing++;issue('titleMissing',u)}

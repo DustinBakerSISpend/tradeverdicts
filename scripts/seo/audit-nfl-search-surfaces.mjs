@@ -1,3 +1,4 @@
+import {ambiguousDraftPlayer} from "../../src/lib/draft/player-integration.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -20,11 +21,11 @@ const pc=playerEligibility.createPlayerEligibilityContext(publicPlayers,publicTr
 
 const groups={
  trades: publicTrades.filter(t=>eligibility.getTradeEligibility(t,tc).indexEligible).map(t=>"/trades/"+t.slug+"/"),
- players: playerEligibility.getIndexEligiblePlayers(publicPlayers,publicTrades,pc).map(p=>"/players/"+p.slug+"/"),
+ players: playerEligibility.getIndexEligiblePlayers(publicPlayers,publicTrades,pc).filter(p=>!ambiguousDraftPlayer("nfl",p.slug)).map(p=>"/players/"+p.slug+"/"),
  teams: teamRegistry.CURRENT_NFL_TEAM_SLUGS.map(slug=>"/teams/"+slug+"/"),
  pairs: teamPairs.getTeamPairEntries(publicTrades).map(x=>x.path),
 };
-const heldPlayers=publicPlayers.filter(p=>!playerEligibility.getPlayerEligibility(p,publicTrades,pc).indexEligible);
+const heldPlayers=publicPlayers.filter(p=>!playerEligibility.getPlayerEligibility(p,publicTrades,pc).indexEligible||ambiguousDraftPlayer("nfl",p.slug));
 const sitemapFiles={
  trades:"sitemap-nfl-trades.xml",
  players:"sitemap-nfl-players.xml",

@@ -1,5 +1,6 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import GmPage from "../../components/GmPage.astro";
-export async function getStaticPaths(){if(!import.meta.env.DEV||process.env.NFL_DRAFT_PRIVATE_PREVIEW!=="1")return [];const {gmPaths}=await import("../../lib/gm/model.js");return gmPaths("nfl");}
+export async function getStaticPaths(){if(!draftEnabled("nfl"))return [];const {gmPaths}=await import("../../lib/gm/model.js");return gmPaths("nfl");}
 ---
 <GmPage {...Astro.props}/>

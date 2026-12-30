@@ -1,4 +1,5 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import TeamWinPercentage from "../../components/TeamWinPercentage.astro";
 import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
@@ -33,7 +34,7 @@ export function getStaticPaths() {
 }
 
 const { team } = Astro.props;
-const draftHistoryLink = import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" && (await import("../../lib/draft/nfl.js")).allTeamSlugs.includes(team);
+const draftHistoryLink = draftEnabled("nfl") && (await import("../../lib/draft/nfl.js")).allTeamSlugs.includes(team);
 const renderPublicTrades = getPublicTrades(trades);
 
 const teamTrades = getTeamArchiveTrades(

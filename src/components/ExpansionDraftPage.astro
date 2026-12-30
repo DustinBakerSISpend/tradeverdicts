@@ -1,4 +1,6 @@
 ---
+import {publicDraftEnabled} from "../lib/draft/release-gate.mjs";
+import DraftSourceCredits from "./DraftSourceCredits.astro";
 import {publicGrade} from "../utils/publicGrade.mjs";
 import { readableProseParagraphs } from "../utils/tradeAnalysisCards.mjs";
 import DraftSelectionMeta from "./DraftSelectionMeta.astro";
@@ -49,7 +51,7 @@ const bestClasses=[...classLeaders].sort((a,b)=>b.c.gradeScore-a.c.gradeScore||(
 const worstClasses=[...classLeaders].sort((a,b)=>a.c.gradeScore-b.c.gradeScore||a.d.year-b.d.year).slice(0,12);
 const gradeClass=g=>g?.startsWith("A")?"a":g?.startsWith("B")?"b":g?.startsWith("C")?"c":g?.startsWith("D")||g==="F"?"d":"na";
 ---
-<BaseLayout privatePreview={true} title={title+" | TradeVerdicts"} description={description} indexEligible={false} adEligible={false} robots="noindex,nofollow" navigationContext={sport}>
+<BaseLayout privatePreview={!publicDraftEnabled(sport)} title={title+" | TradeVerdicts"} description={description} indexEligible={publicDraftEnabled(sport)} adEligible={false} robots={publicDraftEnabled(sport)?"index,follow":"noindex,nofollow"} navigationContext={sport}>
 <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}/><script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)}/>
 <main class:list={["draft-shell",sport]}>
   <nav aria-label="Breadcrumb" class="crumb"><a href={prefix+"/"}>{league}</a> / <a href={prefix+"/draft/"}>Draft Grades</a>{d&&kind!=="hub"&&<> / <a href={`${prefix}/draft/${yearKey(d)}/`}>{yearTitle(d)}</a></>}{kind==="pick"&&<> / {p.name}</>}{kind==="class"&&<> / {c.teamName}</>}</nav>
@@ -97,6 +99,7 @@ const gradeClass=g=>g?.startsWith("A")?"a":g?.startsWith("B")?"b":g?.startsWith(
 {sport==="mlb"&&<section class="intro-card draft-methodology"><h2>Historical data credits</h2><p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at <a href="https://www.retrosheet.org/">www.retrosheet.org</a>.</p><p>Career statistics may include the <a href="https://sabr.org/lahman-database/">SABR Lahman Baseball Database</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, and historical draft research from Wikimedia contributors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sources and coverage vary by year; see the source links for each documented selection. Player identity research may include the <a href="https://github.com/chadwickbureau/register">Chadwick Baseball Bureau Persons Register</a>, licensed under <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License 1.0</a>.</p></section>}
 {sport==="nhl"&&<section class="intro-card draft-methodology"><h2>Historical data credits</h2><p>The information used herein was obtained free of charge from and is copyrighted by the Hockey Databank project. For more information about the Hockey Databank project please visit <a href="http://sports.groups.yahoo.com/group/hockey-databank">http://sports.groups.yahoo.com/group/hockey-databank</a>.</p><p>See <a href="https://github.com/rippinrobr/hockey-databank/blob/master/README.md">Hockey Databank's source notice</a> for historical data coverage and accuracy limitations. Additional sources are linked to each draft selection.</p></section>}
 </main>
+<DraftSourceCredits sport={sport} />
 </BaseLayout>
 <script>
 let input=document.querySelector("#draft-q"); let results=document.querySelector("#draft-results"); let status=document.querySelector("#draft-status"); let dataPromise;
@@ -110,5 +113,6 @@ if(input&&results&&status){input.addEventListener("input",async()=>{const query=
 .grade-stack{display:inline-flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0}.grade-score{display:block;font-size:.82rem;color:#e8e8e8;font-weight:650;white-space:nowrap;text-align:center}.verdict-card .grade-score{font-size:1.05rem;margin-top:3px}  .draft-methodology { margin-top: 32px; }
   .recent-metric-note {font-size:.8rem;color:#fff;margin:8px 0 0;}
 
-.analysis p + p, .draft-methodology p + p, .sources p + p { margin-block-start: 1em; }
+.metrics:empty { display: none; }
+ .analysis p + p, .draft-methodology p + p, .sources p + p { margin-block-start: 1em; }
 </style>

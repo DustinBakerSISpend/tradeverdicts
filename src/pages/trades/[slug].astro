@@ -1,4 +1,5 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import {publicGrade} from "../../utils/publicGrade.mjs";
 import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
 import { cleanReaderHeading, cleanReaderCopy, readerSourceLabel, cleanReaderAsset } from "../../utils/readerCopy.mjs";
@@ -202,7 +203,7 @@ export function getStaticPaths() {
   });
 }
 const { trade, playerLinks = [], relatedTrades = [], pageTitle, override, tradeEligibility } = Astro.props;
-const verifiedDraftPicks = import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1" ? (await import("../../lib/draft/nfl.js")).draftPicksForTrade(trade.slug) : [];
+const verifiedDraftPicks = draftEnabled("nfl") ? (await import("../../lib/draft/nfl.js")).draftPicksForTrade(trade.slug) : [];
 const mb042NflPilotSlugs = new Set(["1983-first-round-pick-2-eric-dickerson-houston-oilers-tennessee-titans-1983","2016-1st-round-pick-1st-overall-jared-goff-2016-4th-round-pick-113th-overall-sub"]);
 const showMb042NflLocalPilot =
   import.meta.env.PUBLIC_MB042_NFL_LINEAGE_PILOT === "enabled" &&

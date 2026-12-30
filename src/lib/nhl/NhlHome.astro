@@ -1,10 +1,12 @@
 ---
+import {nhlDraftDirectory} from "../draft/nhl-directory.js";
+import {draftEnabled,hasDraftFeature} from "../draft/release-gate.mjs";
 import {publicGrade} from "../../utils/publicGrade.mjs";
 import {expansionReady,expansionIndex} from "../draft/expansion.js";
 import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
 import {teams,model,playerMap,displayTeam,formatDate,gradeOrder,isGrade,gradeClass} from "./model.mjs";
 import {cleanReaderCopy,cleanReaderHeading} from "../../utils/readerCopy.mjs";
-const draftReady=expansionReady("nhl"),gmReady=import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1"&&(await import("../gm/model.js")).gmIndex("nhl").people.length>0;
+const draftReady=expansionReady("nhl"),gmReady=draftEnabled("nhl")&&(await import("../gm/model.js")).gmIndex("nhl").people.length>0;
 const activeTrades=model.active;
 const formatTeamName=(key,item)=>displayTeam(key,item?.trade);
 const trimSummary=(summary="",limit=190)=>{const v=cleanReaderCopy(summary).replace(/\s+/g," ").trim();return v.length<=limit?v:v.slice(0,limit).replace(/\s+\S*$/,"")+"\u2026";};
@@ -28,7 +30,7 @@ const featuredTrade=model.feature?makeItem(model.feature):null;
 const recentVerdicts=model.recent.map(makeItem);
 const mostTradedPlayers=model.mostTraded.slice(0,8).map(({player,count})=>({name:player.name,count,path:"/nhl/players/"+player.slug+"/"}));
 const angleLinks=[{title:"Lopsided wins",subtitle:"Clear grade separation",href:"/nhl/trades/most-lopsided/"},{title:"Blockbusters",subtitle:"Franchise-changing deals",href:"/nhl/trades/blockbusters/"},{title:"Disasters",subtitle:"The costliest outcomes",href:"/nhl/trades/disasters/"}];
-const homepage={teamCards:teams.filter(t=>t.current),canonicalTradeCount:model.active.length,canonicalPlayerCount:model.playerRows.length,otherClubCount:teams.filter(t=>t.category==="other-club"&&model.byTeam.get(t.slug)?.length).length};
+const homepage={teamCards:teams.filter(t=>t.current),canonicalTradeCount:model.active.length,canonicalPlayerCount:nhlDraftDirectory.length,otherClubCount:teams.filter(t=>t.category==="other-club"&&model.byTeam.get(t.slug)?.length).length};
 const importedTeams=model.clubsCovered,nhlTeamsTotal=32;
 const randomTradeHref="/nhl/random-trade/";
 const getVerdictLabel=item=>item.verdict;

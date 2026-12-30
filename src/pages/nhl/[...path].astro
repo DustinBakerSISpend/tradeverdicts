@@ -12,7 +12,7 @@ export function getStaticPaths(){
  const existing=new Set(original.filter(x=>x.props.kind==="player").map(x=>x.props.player.slug));
  for(const profile of draftOnlyProfiles("nhl",existing))routes.push({params:{path:"players/"+profile.slug},props:{kind:"draft-only",profile}});
  const totalPages=Math.max(1,Math.ceil(nhlDraftDirectory.length/120));
- for(let page=1;page<=totalPages;page++)routes.push({params:{path:page===1?"players":"players/page/"+page},props:{kind:"players",title:"NHL Players",description:"Browse NHL player draft and trade histories.",playerRows:nhlDraftDirectory.slice((page-1)*120,page*120),page,totalPages,basePath:"/nhl/players/"}});
+ for(let page=1;page<=totalPages;page++)routes.push({params:{path:page===1?"players":"players/page/"+page},props:{kind:"players",title:"NHL Players",seoTitle:"NHL Player Draft and Trade Histories"+(page>1?" | Page "+page:""),description:"Browse NHL player draft and trade histories.",seoDescription:"Browse NHL player draft and trade histories, page "+page+" of "+totalPages+".",playerRows:nhlDraftDirectory.slice((page-1)*120,page*120),page,totalPages,basePath:"/nhl/players/"}});
  return routes;
 }
 ---

@@ -1,10 +1,11 @@
 ---
+import {draftEnabled,hasDraftFeature} from "../lib/draft/release-gate.mjs";
 import {draftPlayersEnabled} from "../lib/draft/player-integration.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {isNbaPublicFacing} from "../lib/nba/launch-controls.mjs";
 import {isMlbPublicFacing} from "../lib/mlb/launch-controls.mjs";
 import {isNhlVisible} from "../lib/nhl/launch-controls.mjs";
-const gmPreview=import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1";
+const gmPreview=hasDraftFeature;
 const leagues=["nfl",...(isNbaPublicFacing()||draftPlayersEnabled?["nba"]:[]),...(isMlbPublicFacing()?["mlb"]:[]),...(isNhlVisible()?["nhl"]:[])];
 ---
 <BaseLayout title="Master Search | TradeVerdicts" description="Search player and team trade histories across TradeVerdicts." indexEligible={false} adEligible={false}>

@@ -1,7 +1,8 @@
+import {draftEnabled,hasDraftFeature} from "./release-gate.mjs";
 import {legacyDraftRevision} from "./legacy-revision.js";
 import fs from "node:fs";
 import path from "node:path";
-const enabled = Boolean(legacyDraftRevision) && import.meta.env.DEV && process.env.NFL_DRAFT_PRIVATE_PREVIEW === "1";
+const enabled = Boolean(legacyDraftRevision) && draftEnabled("nba");
 export const draftPreviewEnabled = enabled;
 const dir=path.resolve(process.cwd(),"src/data/draft/nba");
 // Private archive data is never compiled into the production module graph.

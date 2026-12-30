@@ -1,3 +1,4 @@
+import {draftEnabled,hasDraftFeature} from "../lib/draft/release-gate.mjs";
 import {mergeDraftMasterRows,draftPlayersEnabled} from "../lib/draft/player-integration.js";
 import nflTrades from "../data/nfl/trades.json";
 import nflPlayers from "../data/nfl/players.json";
@@ -46,7 +47,7 @@ export async function GET(){
  }
  if(isNhlVisible())groups.nhl=nhlSearchRows().filter(r=>r.type==="team"||r.type==="player");
  if(draftPlayersEnabled){groups.nfl=mergeDraftMasterRows("nfl",groups.nfl);groups.nba=mergeDraftMasterRows("nba",groups.nba||[]);if(groups.mlb)groups.mlb=mergeDraftMasterRows("mlb",groups.mlb);if(groups.nhl)groups.nhl=mergeDraftMasterRows("nhl",groups.nhl);}
- if(import.meta.env.DEV&&process.env.NFL_DRAFT_PRIVATE_PREVIEW==="1"){
+ if(hasDraftFeature){
   const {gmIndex}=await import("../lib/gm/model.js");
   for(const l of ["nfl","nba","mlb","nhl"]){const q=gmIndex(l);groups[l]??=[];groups[l].push(...q.people.map(p=>({...record(l,"executive",p.name,p.id,p.trades),draftCount:p.picks,disambiguation:"Executive",grade:p.grade})))}
  }

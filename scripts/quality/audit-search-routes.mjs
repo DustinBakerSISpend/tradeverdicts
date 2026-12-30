@@ -28,12 +28,12 @@ for(const l of ['nfl','nba','mlb','nhl']){
  check(new Set(rand).size===rand.length,l,'duplicate random endpoint trade slugs');
  check(equal(new Set(rand),setOf(tradeRows)),l,'random pool vs trade search mismatch',rand.length,tradeRows.length);
  for(const r of groups){
-   check(r.league===l&&(r.type==='player'||r.type==='team')&&typeof r.name==='string'&&r.name.trim().length>0&&typeof r.slug==='string'&&r.slug.length>0,l,'malformed search record',r.type,r.slug);
+   check(r.league===l&&(r.type==='player'||r.type==='team'||(l!=='mlb'&&r.type==='executive'))&&typeof r.name==='string'&&r.name.trim().length>0&&typeof r.slug==='string'&&r.slug.length>0,l,'malformed search record',r.type,r.slug);
    const key=r.type+':'+r.slug;check(!allSlugs.has(key),l,'duplicate master identity',key);allSlugs.add(key);
-   check(!rowPrivate(r),l,'private record exposed by Master Search',key);
+   check(l!=='mlb'||!rowPrivate(r),l,'private MLB record exposed by Master Search',key);
    check(htmlExists(masterResultUrl(r)),l,'master target missing',masterResultUrl(r));
  }
- for(const r of playerRows){check(!rowPrivate(r),l,'private player data exposed',r.slug);check(htmlExists(pre+'/players/'+r.slug+'/'),l,'player target missing',r.slug)}
+ for(const r of playerRows){check(l!=='mlb'||!rowPrivate(r),l,'private MLB player data exposed',r.slug);check(htmlExists(pre+'/players/'+r.slug+'/'),l,'player target missing',r.slug)}
  for(const r of tradeRows){check(!rowPrivate(r),l,'private trade data exposed',r.slug);check(htmlExists(pre+'/trades/'+r.slug+'/'),l,'trade target missing',r.slug)}
  for(const s of rand)check(htmlExists(pre+'/trades/'+s+'/'),l,'random target missing',s);
  // Exhaust representative pools, including duplicate/invalid history and cycle boundary.
