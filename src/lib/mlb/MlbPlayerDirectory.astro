@@ -19,7 +19,7 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
 <BaseLayout title={"MLB Players and Trade Histories"+(pageNumber>1?" - Page "+pageNumber:"")+" | TradeVerdicts"} description={"Browse MLB player trade histories, page "+pageNumber+" of "+page.totalPages+"."} navigationContext="mlb" indexEligible={false} adEligible={false} robots="noindex,follow">
 <main class="mlb-main mlb-directory-shell">
 <section class="mlb-hero mlb-centered-hero"><div class="mlb-eyebrow">MLB Trade Database</div><h1>Browse MLB Players</h1><p>Explore {playerCatalog.length.toLocaleString("en-US")} players and their trade histories. Players who share a name have separate profiles.</p><nav class="mlb-actions"><a class="mlb-button" href="/mlb/search/">Search Trades</a><a class="mlb-button" href="/mlb/teams/">Teams</a><a class="mlb-button" href="/mlb/most-traded-players/">Most-Traded Players</a></nav></section>
-<section class="mlb-card"><h2>Find a Player</h2><input type="search" id="player-filter" class="mlb-input" aria-label="Search all MLB player names" placeholder="Enter a player's name" autocomplete="off"/>
+<section class="mlb-card"><h2>Find a Player</h2><input type="search" id="player-filter" enterkeyhint="search" aria-controls="player-results" class="mlb-input" aria-label="Search all MLB player names" placeholder="Enter a player's name" autocomplete="off"/>
 <p class="filter-help">Search the complete directory or choose a last-name initial below. Typing a name clears the letter filter; choosing a letter clears your search.</p>
 <div class="alphabet" aria-label="Filter search results by last-name initial">{alphabet.map(letter=>jumps.has(letter)?<a href={jumps.get(letter)} data-letter={letter}>{letter}</a>:<span class="unavailable-letter">{letter}</span>)}</div>
 <p id="player-count" aria-live="polite"></p><nav id="filter-pages-top" class="filter-pagination" aria-label="Matching player pages" hidden></nav><div id="player-results" class="mlb-grid mlb-player-directory" hidden></div><nav id="filter-pages-bottom" class="filter-pagination" aria-label="Matching player pages" hidden></nav></section>
@@ -27,6 +27,7 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
 </main>
 </BaseLayout>
 <script>
+ import {bindSearchEnter,finishSearch} from "../../utils/searchKeyboard.mjs";
  import {normalizeSearch,matchMasterSearch} from "../../utils/masterSearch.mjs";
  import {nearbyPages,paginateArchive} from "../../utils/archivePagination.mjs";
  const i=document.querySelector<HTMLInputElement>("#player-filter")!;
@@ -68,7 +69,7 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
    }
    if(focusResults){out.querySelector<HTMLAnchorElement>("a")?.focus();}
  }
- async function updateResults(){
+ async function updateResults(submitted=false){
    const q=i.value.trim(),letter=activeLetter,v=++revision;
    if(!q&&!letter){browse.hidden=false;out.hidden=true;out.replaceChildren();count.textContent="";navs.forEach(nav=>{nav.hidden=true;nav.replaceChildren();});return;}
    count.textContent="Searching player names...";
@@ -79,9 +80,11 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
      if(revision!==v)return;
      hits=letter?data.filter(x=>x.surname[0]?.toUpperCase()===letter).sort((a,b)=>a.surname.localeCompare(b.surname)||a.name.localeCompare(b.name)||a.slug.localeCompare(b.slug)):matchMasterSearch(data,q,"player");
      renderPage(1);
+     if(submitted&&q)finishSearch(hits,q,x=>[x.name,...(x.aliases||[])],x=>"/mlb/players/"+encodeURIComponent(x.slug)+"/",out);
    }catch{if(revision===v){promise=null;count.textContent="Player results could not load. Try again or use Search Trades.";browse.hidden=false;}}
  }
  i.addEventListener("input",()=>{selectLetter("");updateResults();});
+ bindSearchEnter(i,()=>{selectLetter("");updateResults(true);});
  for(const button of letters)button.addEventListener("click",event=>{event.preventDefault();i.value="";selectLetter(activeLetter===button.dataset.letter?"":button.dataset.letter||"");updateResults();});
 </script>
 <style>

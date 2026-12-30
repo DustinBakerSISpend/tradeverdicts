@@ -76,6 +76,8 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
         <label for="playerSearch">Search the complete directory</label>
         <input
           id="playerSearch"
+          enterkeyhint="search"
+          aria-controls="liveResultGrid"
           type="search"
           placeholder="Try Randy Moss, Jerome Bettis, or Minkah Fitzpatrick"
           autocomplete="off"
@@ -195,6 +197,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 </BaseLayout>
 
 <script>
+  import {bindSearchEnter,finishSearch} from "../utils/searchKeyboard.mjs";
   const searchInput = document.getElementById("playerSearch");
   const liveResults = document.getElementById("liveResults");
   const browseResults = document.getElementById("browseResults");
@@ -206,6 +209,8 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   );
 
   let playerIndex = null;
+  let indexPromise = null;
+  let searchRevision = 0;
   let activeLetter = "";
 
   const normalize = (value) =>
@@ -219,13 +224,8 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   async function loadPlayerIndex() {
     if (playerIndex) return playerIndex;
 
-    const response = await fetch("/api/player-search.json");
-
-    if (!response.ok) {
-      throw new Error("Player search index could not be loaded.");
-    }
-
-    playerIndex = await response.json();
+    indexPromise ||= fetch("/api/player-search.json").then(response=>{if(!response.ok)throw new Error("Player search index could not be loaded.");return response.json();});
+    try { playerIndex=await indexPromise; } catch(error) { indexPromise=null; throw error; }
     return playerIndex;
   }
 
@@ -242,7 +242,8 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     return link;
   }
 
-  async function renderSearch() {
+  async function renderSearch(submitted=false) {
+    const version=++searchRevision;
     const query = normalize(searchInput?.value);
     const hasFilter = Boolean(query || activeLetter);
 
@@ -254,6 +255,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
     try {
       const rows = await loadPlayerIndex();
+      if(version!==searchRevision||query!==normalize(searchInput?.value))return;
 
       const matches = rows.filter((player) => {
         const queryMatch =
@@ -289,7 +291,11 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
       if (liveResults) liveResults.hidden = false;
       if (browseResults) browseResults.hidden = true;
+      if(submitted&&query)finishSearch(matches,query,p=>[p.name,...(p.aliases||[])],p=>`/players/${encodeURIComponent(p.slug)}/`,liveResultGrid);
     } catch (error) {
+      if(version!==searchRevision)return;
+      if(liveResultGrid)liveResultGrid.replaceChildren();
+      if(liveResultCount)liveResultCount.textContent="";
       if (liveResultNote) {
         liveResultNote.textContent =
           error instanceof Error
@@ -320,6 +326,8 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
     renderSearch();
   });
+
+  bindSearchEnter(searchInput,()=>renderSearch(true));
 
   letterButtons.forEach((button) => {
     button.addEventListener("click", () => {

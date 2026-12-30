@@ -16,7 +16,7 @@ const leagues=["nfl",...(isNbaPublicFacing()||draftPlayersEnabled?["nba"]:[]),..
     <p>Find a player{gmPreview?", team or general manager":" or team"} across {leagues.map(l=>l.toUpperCase()).join(", ")}. Open any result to explore its {draftPlayersEnabled?"draft and trade history":"trade history"}.</p>
     <form id="master-search-form" role="search">
       <label for="master-query">{gmPreview?"Player, team or executive name":"Player or team name"}</label>
-      <div class="input-row"><input id="master-query" name="q" type="search" placeholder="Try Nolan Ryan, Minnesota or Lakers" autocomplete="off"/><button type="submit">Search</button></div>
+      <div class="input-row"><input id="master-query" enterkeyhint="search" aria-controls="master-results" name="q" type="search" placeholder="Try Nolan Ryan, Minnesota or Lakers" autocomplete="off"/><button type="submit">Search</button></div>
       <div class="filter-row">
         <label>Sport <select id="master-league"><option value="all">All sports</option>{leagues.map(l=><option value={l}>{l.toUpperCase()}</option>)}</select></label>
         <label>Type <select id="master-type"><option value="all">{gmPreview?"Players, teams and executives":"Players and teams"}</option><option value="player">Players</option><option value="team">Teams</option>{gmPreview&&<option value="executive">Executives</option>}</select></label>
@@ -30,6 +30,7 @@ const leagues=["nfl",...(isNbaPublicFacing()||draftPlayersEnabled?["nba"]:[]),..
 </main>
 </BaseLayout>
 <script>
+import {finishSearch} from "../utils/searchKeyboard.mjs";
 import {matchMasterSearch,masterResultUrl} from "../utils/masterSearch.mjs";
 const form=document.querySelector<HTMLFormElement>("#master-search-form")!;
 const input=document.querySelector<HTMLInputElement>("#master-query")!;
@@ -41,7 +42,7 @@ let promise:Promise<Record<string, any[]>>|null=null;
 let version=0;
 let timer: ReturnType<typeof setTimeout>;
 const cache=()=>promise??=fetch("/master-search-index.json").then(r=>{if(!r.ok)throw Error("Search unavailable");return r.json()});
-async function render(){
+async function render(submitted=false){
  const revision=++version;
  const q=input.value.trim();
  const url=new URL(location.href);
@@ -55,11 +56,11 @@ async function render(){
   const groups=await cache();
   if(revision!==version)return;
   out.replaceChildren();
-  let total=0;
+  let total=0;const allHits=[];
   for(const [sport,rows] of Object.entries(groups)){
    if(league.value!=="all"&&league.value!==sport)continue;
    const hits=matchMasterSearch(rows,q,type.value);
-   total+=hits.length;
+   total+=hits.length;allHits.push(...hits);
    const section=document.createElement("section");section.className="result-group";section.dataset.sport=sport;
    const head=document.createElement("h2");head.textContent=sport.toUpperCase()+" ("+hits.length+")";section.append(head);
    const list=document.createElement("div");list.className="result-list";section.append(list);
@@ -77,11 +78,12 @@ async function render(){
    out.append(section);
   }
   status.textContent=total+" matching "+(total===1?"result":"results")+".";
+  if(submitted)finishSearch(allHits,q,r=>[r.name,...(r.aliases||[])],masterResultUrl,out);
  }catch{if(revision===version){promise=null;out.replaceChildren();status.textContent="Search could not load. Try again.";}}
 }
-form.addEventListener("submit",e=>{e.preventDefault();clearTimeout(timer);render();});
-input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(render,150);});
-league.addEventListener("change",render);type.addEventListener("change",render);
+form.addEventListener("submit",e=>{e.preventDefault();clearTimeout(timer);render(true);});
+input.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>render(),150);});
+league.addEventListener("change",()=>render());type.addEventListener("change",()=>render());
 const params=new URL(location.href).searchParams;
 input.value=params.get("q")||"";
 if([...league.options].some(o=>o.value===params.get("sport")))league.value=params.get("sport")!;

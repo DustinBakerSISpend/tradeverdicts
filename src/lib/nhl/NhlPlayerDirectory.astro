@@ -16,7 +16,7 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
  <h2>Player Directory</h2>
  <p class="lede">Browse and search all {directory.length.toLocaleString()} players by name or last-name initial.</p>
  <form action="/nhl/search/" method="get" class="searchbar" id="nhl-player-filter-form">
-  <input name="q" type="search" id="nhl-player-filter" aria-label="Search all NHL players" placeholder="Find a player..." autocomplete="off"/>
+  <input name="q" type="search" id="nhl-player-filter" enterkeyhint="search" aria-controls="nhl-player-grid" aria-label="Search all NHL players" placeholder="Find a player..." autocomplete="off"/>
   <input type="hidden" name="type" value="player"/><button>Search</button>
  </form>
  <div class="nhl-alphabet" role="group" aria-label="Filter by last-name initial">
@@ -38,6 +38,7 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
  </section>
 </section>
 <script>
+ import {finishSearch} from "../../utils/searchKeyboard.mjs";
  import {matchMasterSearch,normalizeSearch} from "../../utils/masterSearch.mjs";
  import {NHL_PLAYER_PAGE_SIZE as size} from "./player-directory.mjs";
  import {surnameKey} from "../../utils/archiveDiscovery.mjs";
@@ -67,7 +68,7 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
    count.textContent=hits.length?hits.length.toLocaleString()+" matching "+(hits.length===1?"player":"players")+" (showing "+(start+1).toLocaleString()+"-"+end.toLocaleString()+")":"No NHL players match that filter.";
    pagination.hidden=totalPages<=1;pageLabel.textContent="Page "+currentPage+" of "+totalPages;prev.disabled=currentPage<=1;next.disabled=currentPage>=totalPages;
   }
-  async function render(){
+  async function render(submitted=false){
    const query=normalizeSearch(input.value),letter=activeLetter,v=++revision;
    if(!query&&!letter){matches.hidden=true;browse.hidden=false;return}
    matches.hidden=false;browse.hidden=true;grid.replaceChildren();pagination.hidden=true;count.textContent="Searching player names...";
@@ -75,10 +76,11 @@ const firstInitial=p=>{const i=surnameInitial(p.name);if(!i||ids.has(i))return u
     promise??=fetch("/nhl/player-index.json").then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()});
     const rows=await promise;if(v!==revision)return;
     hits=letter?rows.filter(p=>p.lastInitial===letter).sort((a,b)=>(a.surname||surnameKey(a.name)).localeCompare(b.surname||surnameKey(b.name))||a.name.localeCompare(b.name)||a.slug.localeCompare(b.slug)):matchMasterSearch(rows,query,"player");currentPage=1;renderPage();
+    if(submitted&&query)finishSearch(hits,query,p=>[p.name,...(p.aliases||[])],p=>"/nhl/players/"+encodeURIComponent(p.slug)+"/",grid);
    }catch{if(v===revision){promise=null;count.textContent="Player results could not load. Try again or use Search Trades.";browse.hidden=false}}
   }
   input.addEventListener("input",()=>{select("");render()});
-  form.addEventListener("submit",e=>{e.preventDefault();select("");render()});
+  form.addEventListener("submit",e=>{e.preventDefault();select("");render(true)});
   for(const b of buttons)b.addEventListener("click",e=>{e.preventDefault();const letter=b.dataset.nhlLetter||"";input.value="";select(activeLetter===letter?"":letter);render()});
   prev.addEventListener("click",()=>{currentPage--;renderPage();matches.scrollIntoView({block:"start"})});
   next.addEventListener("click",()=>{currentPage++;renderPage();matches.scrollIntoView({block:"start"})});
