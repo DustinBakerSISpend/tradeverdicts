@@ -12,6 +12,7 @@ import { isActiveNbaTrade } from "../../lib/nba/archive-suppression.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EditorialFeature from "../../components/EditorialFeature.astro";
+import yearEndArticle from "../../data/editorial/biggest-sports-trades-2026.json";
 import nbaArticle from "../../data/editorial/biggest-nba-trades-since-2000.json";
 import adArticle from "../../data/editorial/anthony-davis-trade-early-grades.json";
 import { createNbaPlayerDirectoryRows } from "../../lib/nba/player-directory.mjs";
@@ -230,6 +231,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
       </section>
 
 
+      <div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div>
       <section class="content-grid home-primary-grid">
         <div class="main-col">
           <section class="section-block">

@@ -56,6 +56,7 @@ const getPerspectiveCount = (value) => {
 };
 
 export const STATIC_INDEXABLE_PATHS = Object.freeze([
+  "/articles/biggest-sports-trades-2026/",
   "/nfl/articles/biggest-nfl-trades-since-2015/",
   "/nfl/articles/best-nfl-team-draft-classes-since-2000/",
   "/",

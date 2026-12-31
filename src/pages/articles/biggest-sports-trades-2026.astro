@@ -1,0 +1,20 @@
+---
+import EditorialArticle from "../../layouts/EditorialArticle.astro";
+import article from "../../data/editorial/biggest-sports-trades-2026.json";
+import nflTrades from "../../data/nfl/trades.json";
+import nbaTrades from "../../data/nba/trades.json";
+import mlbTrades from "../../data/mlb/trades.json";
+import nhlTrades from "../../data/nhl/trades.json";
+import { publicGrade } from "../../utils/publicGrade.mjs";
+const sources={nfl:nflTrades,nba:nbaTrades,mlb:mlbTrades,nhl:nhlTrades};
+const readableTeam=(key)=>key==="los-angeles-clippers"?"LA Clippers":key.split("-").map(word=>word==="red"?"Red":word.charAt(0).toUpperCase()+word.slice(1)).join(" ");
+const tradeGradesByRank=Object.fromEntries(article.entries.map(entry=>{
+ const path=entry.paragraphs.flat().find(part=>part.href?.startsWith("/"))?.href;
+ const pieces=path?.split("/").filter(Boolean)||[];
+ const league=pieces[0]==="trades"?"nfl":pieces[0];
+ const trade=sources[league]?.find(t=>t.slug===pieces.at(-1));
+ if(!trade)throw new Error("Missing year-end canonical trade at rank "+entry.rank);
+ return [entry.rank,{path,league,teams:trade.teams.filter(key=>publicGrade(trade.grades?.[key])).map(key=>({key,label:trade.teamLabels?.[key]||trade.labels?.[key]||readableTeam(key),grade:trade.grades[key]}))}];
+}));
+---
+<EditorialArticle article={article} tradeGradesByRank={tradeGradesByRank} />

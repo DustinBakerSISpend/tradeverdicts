@@ -379,3 +379,12 @@ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col:has(.h
  body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col>.editorial-feature .editorial-feature-copy p:not(.label){display:none!important}
  body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col .editorial-feature .read-link{margin-top:7px}
 }
+
+/* Editorial trade-grade boxes use the same maroon ledger stamps as trade pages. */
+body.tv-almanac[data-league] main .editorial-trade-grades{margin:22px 0 0!important;padding:14px 0 0!important;border-top:1px solid var(--tv-rule)!important;font-size:14px!important}
+body.tv-almanac[data-league] main .editorial-grade-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 9px!important;font:700 12px/1.25 var(--font-data)!important;letter-spacing:.05em}
+body.tv-almanac[data-league] main .editorial-grade-heading a{font-size:13px!important;letter-spacing:0!important}
+body.tv-almanac[data-league] main .editorial-trade-grade-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;gap:9px!important}
+body.tv-almanac[data-league] main .editorial-trade-team-grade{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:10px 12px!important;border:1px solid var(--tv-rule)!important;min-width:0}
+body.tv-almanac[data-league] main .editorial-trade-team-name{display:flex!important;align-items:center!important;gap:3px!important;min-width:0;font-size:14px!important;font-weight:700!important;line-height:1.25!important}
+body.tv-almanac[data-league] main .editorial-trade-grade[data-tv-grade]{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;width:40px!important;height:40px!important;padding:4px!important;box-sizing:border-box!important;font:700 17px/1 var(--font-mono)!important;color:#45192c!important;background:#fff!important;border:1.5px solid #45192c!important}

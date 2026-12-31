@@ -1,6 +1,7 @@
 ---
 import HomepageAnglePreviews from "../../components/HomepageAnglePreviews.astro";
 import EditorialFeature from "../../components/EditorialFeature.astro";
+import yearEndArticle from "../../data/editorial/biggest-sports-trades-2026.json";
 import nhlArticle from "../../data/editorial/biggest-nhl-trades-since-2000.json";
 import TradeExchange from "../../components/TradeExchange.astro";
 import RecentVerdictLedger from "../../components/RecentVerdictLedger.astro";
@@ -129,6 +130,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
         </a>
       </section>
 
+      <div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div>
       <section class="content-grid home-primary-grid">
         <div class="main-col">
           <section class="section-block">

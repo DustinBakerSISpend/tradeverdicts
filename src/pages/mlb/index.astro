@@ -8,6 +8,7 @@ import {publicGrade} from "../../utils/publicGrade.mjs";
 import {expansionReady,expansionIndex} from "../../lib/draft/expansion.js";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EditorialFeature from "../../components/EditorialFeature.astro";
+import yearEndArticle from "../../data/editorial/biggest-sports-trades-2026.json";
 import mlbArticle from "../../data/editorial/biggest-mlb-trades-since-2015.json";
 import { isNhlVisible } from "../../lib/nhl/launch-controls.mjs";
 import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
@@ -132,6 +133,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
         </a>
       </section>
 
+      <div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div>
       <section class="content-grid home-primary-grid">
         <div class="main-col">
           <section class="section-block">

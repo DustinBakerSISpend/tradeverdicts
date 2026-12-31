@@ -45,4 +45,22 @@ if(mlb){
  const marks=[...terms.matchAll(/MLB:\s*[^<]*<a[^>]+href=["']https:\/\/www\.mlbstatic\.com\/team-logos\//gi)];
  assert(marks.length===30,"MLB logo source credits expected 30, got "+marks.length);
 }
+
+// Cross-league editorial is one canonical page, featured before the homepage ledger.
+const yearEnd="/articles/biggest-sports-trades-2026/";
+const yearEndHtml=load(yearEnd);
+assert((yearEndHtml.match(/class="editorial-trade-grades"/g)||[]).length===10,"Year-end trade grade panels missing");
+assert((yearEndHtml.match(/class="editorial-trade-grade"[^>]*data-tv-grade=/g)||[]).length===21,"Year-end team grade count mismatch");
+assert([...yearEndHtml.matchAll(/<h3[^>]*id="trade-(\d+)"/g)].map(m=>Number(m[1])).join(",")==="10,9,8,7,6,5,4,3,2,1","Year-end trade ranking order changed");
+for(const homeRoute of sports){
+ const page=load(homeRoute);
+ assert(page.includes('home-cross-sport-editorial')&&hasHref(page,yearEnd),homeRoute+" year-end editorial feature missing");
+ assert(page.indexOf('class="home-cross-sport-editorial')<page.indexOf('class="content-grid home-primary-grid'),homeRoute+" year-end feature moved below ledger");
+}
+for(const name of ["giannis-antetokounmpo-heat","adley-rutschman-red-sox","connor-hellebuyck-devils","myles-garrett-rams"]){
+ const image=yearEnd+name+".jpg";
+ assert(yearEndHtml.includes(image) && fs.existsSync(path.join(dist,image)),"Missing year-end editorial photo: "+image);
+}
+assert(fs.readdirSync(dist).filter(n=>/^sitemap-\d+\.xml$/.test(n)).some(n=>fs.readFileSync(path.join(dist,n),"utf8").includes("https://tradeverdicts.com"+yearEnd)),"Year-end editorial absent from generic sitemap");
+
 console.log("Shared navigation passed across "+globalRoutes.length+" rendered routes; sport cards, trust links, launch guard, NFL title/H1, player counts"+(mlb?", and MLB logo credits":"")+".");

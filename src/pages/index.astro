@@ -12,6 +12,7 @@ import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
 import LeagueExplorer from "../components/LeagueExplorer.astro";
 import { createPlayerDirectoryRows } from "../utils/playerDirectory.js";
 import EditorialFeature from "../components/EditorialFeature.astro";
+import yearEndArticle from "../data/editorial/biggest-sports-trades-2026.json";
 import nflDraftArticle from "../data/editorial/best-nfl-team-draft-classes-since-2000.json";
 import TeamLogo from "../components/TeamLogo.astro";
 import TeamLogoStrip from "../components/TeamLogoStrip.astro";
@@ -356,6 +357,7 @@ const anglePreviewRows=angleLinks.map((angle,i)=>{
       </section>
 
 
+      <div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div>
       <section class="content-grid home-primary-grid">
         <div class="main-col">
           <section class="section-block">
