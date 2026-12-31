@@ -231028,17 +231028,20 @@
     "league": "nba",
     "aliases": [],
     "referenceTypes": [
-      "draft_outcome"
+      "draft_outcome",
+      "direct_player"
     ],
     "tradeIds": [
       "nba-trade-cha-2024-0108",
       "nba-trade-dal-2025-0150",
-      "nba-trade-nyk-2021-0190"
+      "nba-trade-nyk-2021-0190",
+      "nba-trade-20260728-broome-phi-lac"
     ],
     "tradeSlugs": [
       "cha-2024-0108-josh-green-2024",
       "dallas-mavericks-trade-2025-02-04-0150",
-      "new-york-knicks-trade-2021-03-25-0190"
+      "new-york-knicks-trade-2021-03-25-0190",
+      "johni-broome-76ers-clippers-trade-2026-07-28"
     ],
     "relationshipReferences": [
       {
@@ -231102,6 +231105,19 @@
         "sourceTeam": "oklahoma-city-thunder",
         "perspectiveLocalAssetReference": false,
         "privateOnly": true
+      },
+      {
+        "relationshipId": "NBA-OFFICIAL-2026-07-28-PHI-LAC-BROOME:1:nba-player-johni-broome-f30118f62f",
+        "referenceType": "direct_player",
+        "relationshipRole": "direct_player",
+        "tradeId": "nba-trade-20260728-broome-phi-lac",
+        "canonicalTradeId": "nba-trade-20260728-broome-phi-lac",
+        "tradeSlug": "johni-broome-76ers-clippers-trade-2026-07-28",
+        "assetId": "official-20260728-broome-01",
+        "sourceAssetId": "NBA-OFFICIAL-2026-07-28-PHI-LAC-BROOME-01",
+        "sourceTradeId": "NBA-OFFICIAL-2026-07-28-PHI-LAC-BROOME",
+        "sourceTeam": "los-angeles-clippers",
+        "privateOnly": true
       }
     ],
     "publishStatus": "private",
@@ -231122,7 +231138,21 @@
         "assetType": "draft_pick",
         "tradeDate": "2021-03-25",
         "displayText": "2025 Philadelphia second-round pick (No. 35 Johni Broome; later returned to Philadelphia via Charlotte)"
+      },
+      {
+        "referenceType": "direct_player",
+        "canonicalTradeId": "nba-trade-20260728-broome-phi-lac",
+        "sourceTradeId": "NBA-OFFICIAL-2026-07-28-PHI-LAC-BROOME",
+        "assetId": "official-20260728-broome-01",
+        "assetType": "player",
+        "tradeDate": "2026-07-28",
+        "displayText": "Johni Broome",
+        "playerId": "nba-player-johni-broome-f30118f62f"
       }
+    ],
+    "teams": [
+      "philadelphia-76ers",
+      "los-angeles-clippers"
     ]
   },
   {

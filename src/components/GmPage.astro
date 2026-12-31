@@ -112,6 +112,7 @@ const policyText="Grades measure franchise return from documented trades and dra
 </>}
 {league==="mlb"&&<section class="tile methodology"><h2>Historical data sources</h2><p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".</p><p>Baseball statistics from the <a href="https://sabr.org/lahman-database/">Lahman Baseball Database</a> (Sean Lahman and the Chadwick Baseball Bureau), licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Player identity cross-references from the <a href="https://github.com/chadwickbureau/register">Chadwick Register</a>, <a href="https://opendatacommons.org/licenses/by/">ODC Attribution 1.0</a>. TradeVerdicts independently calculates the grades.</p></section>}
 {league==="nhl"&&<section class="tile methodology"><h2>Historical data sources</h2><p>The information used herein was obtained free of charge from and is copyrighted by the Hockey Databank project. For more information about the Hockey Databank project please visit <a href="http://sports.groups.yahoo.com/group/hockey-databank">http://sports.groups.yahoo.com/group/hockey-databank</a>.</p><p>The Hockey Databank project does not guarantee the accuracy of its data. TradeVerdicts independently calculates the grades.</p></section>}
+{league!=="nhl"&&<DraftSourceCredits sport={league} />}
 </main>
 <script>
 import {normalizeSearch} from "../utils/masterSearch.mjs";

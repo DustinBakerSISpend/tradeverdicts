@@ -7,6 +7,8 @@ const unique=(arr,k)=>assert.equal(new Set(arr.map(x=>x[k])).size,arr.length,k+'
 unique(t,'id');unique(t,'slug');unique(p,'id');unique(p,'slug');unique(e,'tradeSlug');
 const active=t.filter(x=>!x.archiveWithdrawn&&!(x.archiveSuppressed&&x.supersededBy));
 const slugs=new Set(active.map(x=>x.slug)),ids=new Set(active.map(x=>x.id));
+assert.ok(active.every(x=>typeof x.canonicalKey==='string'&&x.canonicalKey.trim()),'Missing canonical trade identity');
+unique(active,'canonicalKey');
 for(let x of t.filter(x=>x.archiveWithdrawn)){assert.ok(x.withdrawalReason&&x.withdrawalSources?.length,x.slug);assert.ok(!slugs.has(x.slug));}
 for(let x of t.filter(x=>x.archiveSuppressed&&x.supersededBy))assert.ok(ids.has(x.supersededBy)||t.some(y=>y.id===x.supersededBy&&(y.archiveSuppressed||y.archiveWithdrawn)),x.slug+' redirect target');
 const em=new Map(e.map(x=>[x.tradeSlug,x]));
