@@ -1,4 +1,7 @@
 ---
+import HomepageAnglePreviews from "../../components/HomepageAnglePreviews.astro";
+import TradeExchange from "../../components/TradeExchange.astro";
+import RecentVerdictLedger from "../../components/RecentVerdictLedger.astro";
 import {mergeDraftDirectoryRows} from "../../lib/draft/player-integration.js";
 import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
@@ -10,6 +13,7 @@ import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EditorialFeature from "../../components/EditorialFeature.astro";
 import nbaArticle from "../../data/editorial/biggest-nba-trades-since-2000.json";
+import adArticle from "../../data/editorial/anthony-davis-trade-early-grades.json";
 import { createNbaPlayerDirectoryRows } from "../../lib/nba/player-directory.mjs";
 import TeamLogo from "../../components/TeamLogo.astro";
 import TeamLogoStrip from "../../components/TeamLogoStrip.astro";
@@ -20,16 +24,18 @@ import players from "../../data/nba/players.json";
 import teams from "../../data/nba/teams.json";
 import {
   buildNbaHomepageModel,
+  buildNbaAngleCollections,
   formatNbaTeamName,
 } from "../../lib/nba/build-homepage-model.mjs";
 
-const homepage = buildNbaHomepageModel({ trades, players, teams });
+const homepage = buildNbaHomepageModel({ trades, players, teams, recentLimit: 8 });
 const directoryPlayerCount = mergeDraftDirectoryRows("nba",createNbaPlayerDirectoryRows({ players, trades, teams })).length;
 const activeTrades = trades.filter(isActiveNbaTrade);
 const rawTradeBySlug = new Map(trades.map(trade => [trade.slug, trade]));
 const logoTradeSeason = (trade, teamSlug) => { const raw = rawTradeBySlug.get(trade?.slug); return raw?.teams?.includes(teamSlug) ? getTeamLogoSeason(raw) : undefined; };
 const hasFeaturedLogo = (trade, teamSlug) => Object.hasOwn(logoLaunchLedger.tradeRoutes, trade?.slug) && Boolean(resolveTeamLogo({ league: "nba", teamSlug, season: logoTradeSeason(trade, teamSlug) }));
 const featuredTrade = homepage.featuredTrade || homepage.recentVerdicts?.[0];
+const isReported = item => /^(?:live-)?reported(?:-agreement|-only)?(?:-|$)/i.test(item?.trade?.auditMetadata?.transactionStatus || "");
 const recentVerdicts = [homepage.featuredTrade, ...homepage.recentVerdicts]
   .filter(Boolean)
   .filter((item, index, all) =>
@@ -40,7 +46,7 @@ const recentVerdicts = [homepage.featuredTrade, ...homepage.recentVerdicts]
     right.tradeDate.localeCompare(left.tradeDate) ||
     left.slug.localeCompare(right.slug)
   )
-  .slice(0, 6);
+  .slice(0, 8);
 const mostTradedPlayers = homepage.mostTradedPlayers;
 const angleLinks = homepage.angleLinks;
 const importedTeams = homepage.importedTeams;
@@ -119,6 +125,17 @@ const launchPolicy = getNbaRoutePolicy({
   routeType: "nba_root_index",
 });
 
+
+const angleUsed=new Set([featuredTrade?.slug]);
+const nbaAngleCollections=buildNbaAngleCollections({trades,teams});
+const anglePreviewRows=angleLinks.map(angle=>{
+ const pool=/lopsided/i.test(angle.title)?nbaAngleCollections.lopsidedWins:/blockbuster/i.test(angle.title)?nbaAngleCollections.blockbusters:nbaAngleCollections.disasters;
+ const preferred=/lopsided/i.test(angle.title)?"20230206-9637cb24d30e":/blockbuster/i.test(angle.title)?"san-antonio-spurs-trade-2018-07-18-0001":"boston-celtics-2013-07-12-15ece16372e1";
+ const item=pool?.find(x=>x.slug===preferred&&!angleUsed.has(x.slug))||pool?.find(x=>!angleUsed.has(x.slug)&&x.teams?.length===2&&x.gradeEntries?.length===2)||pool?.find(x=>!angleUsed.has(x.slug));
+ if(item)angleUsed.add(item.slug);
+ return {angle,trade:item?.trade,title:item?.title,href:item?.path,entries:item?.gradeEntries,verdict:item?.verdict,label:formatTeamName};
+});
+
 ---
 
 <BaseLayout
@@ -160,7 +177,7 @@ const launchPolicy = getNbaRoutePolicy({
         <form class="search-bar" id="siteSearchForm" action="/nba/search/" method="get">
           <span aria-hidden="true">⌕</span>
           <input
-            id="siteSearch"
+            id="siteSearch" aria-label="Search NBA trades"
             name="q"
             type="text"
             placeholder="Search NBA players, teams, or trades, e.g. Kareem Abdul-Jabbar, Lakers, 1975..."
@@ -212,9 +229,24 @@ const launchPolicy = getNbaRoutePolicy({
         </a>
       </section>
 
-      <EditorialFeature article={nbaArticle} />
 
-      <section class="content-grid">
+      <section class="content-grid home-primary-grid">
+        <div class="main-col">
+          <section class="section-block">
+            <div class="section-header">
+              <h2>Latest verdicts</h2>
+              <a href="/nba/trades/">View all →</a>
+            </div>
+
+            <RecentVerdictLedger league="nba" rows={[...(featuredTrade&&featuredTrade.tradeDate>=(recentVerdicts[0]?.tradeDate||"")&&!recentVerdicts.some(t=>t.slug===featuredTrade.slug)?[featuredTrade]:[]),...recentVerdicts].map(item=>({date:item.tradeDate,dateLabel:formatDate(item.tradeDate),href:"/nba/trades/"+item.slug+"/",title:item.title,reported:isReported(item),grades:getVisibleGrades(item).map(g=>({...g,season:logoTradeSeason(item,g.team)})),verdict:cleanReaderCopy(item.verdict)}))} />
+          </section>
+        </div>
+        <aside class="side-col">
+          <EditorialFeature article={adArticle} />
+          <div class="home-secondary-editorial" id="nba-rankings"><EditorialFeature article={nbaArticle} compact={true}/></div>
+        </aside>
+      </section>
+      <section class="content-grid home-secondary-grid">
         <div class="main-col">
           {featuredTrade && (
             <section class="section-block">
@@ -225,7 +257,7 @@ const launchPolicy = getNbaRoutePolicy({
 
               <a class="featured-card" href={`/nba/trades/${featuredTrade.slug}/`}>
                 <div class="featured-topline">
-                  <span>Latest · {String(featuredTrade.tradeDate || "NBA").slice(0, 4)}</span>
+                  <span>{isReported(featuredTrade) ? "Reported agreement" : "Latest"} · {String(featuredTrade.tradeDate || "NBA").slice(0, 4)}</span>
                   <time datetime={featuredTrade.tradeDate}>{formatDate(featuredTrade.tradeDate)}</time>
                 </div>
 
@@ -253,21 +285,7 @@ const launchPolicy = getNbaRoutePolicy({
                   <p>{featuredTrade.featuredContext || trimSummary(featuredTrade.summary, 220)}</p>
                 </div>
 
-                <div class="grade-row">
-                  {(featuredTrade.teams || []).map((team) => {
-                    const grade = featuredTrade.grades?.[team] || "—";
-
-                    return (
-                      <div class="grade-block">
-                        {publicGrade(grade)&&<strong class={getGradeClass(grade)} data-tv-grade={grade}>{grade}</strong>}
-                        <span>{launchPolicy.publicFacing && hasFeaturedLogo(featuredTrade, team) && <TeamLogo league="nba" teamSlug={team} season={logoTradeSeason(featuredTrade, team)} />}{formatTeamName(team)}</span>
-                      </div>
-                    );
-                  })}
-                  <div class="verdict-pill">
-                    {featuredTrade.featuredVerdictLabel || getVerdictLabel(featuredTrade)}
-                  </div>
-                </div>
+                <TradeExchange trade={featuredTrade.trade||featuredTrade} entries={getVisibleGrades(featuredTrade)} verdict={getVerdictLabel(featuredTrade)} label={formatTeamName} league="nba" />
 
                 <div class="featured-read-more">
                   Read the full trade analysis <span aria-hidden="true">→</span>
@@ -275,79 +293,8 @@ const launchPolicy = getNbaRoutePolicy({
               </a>
             </section>
           )}
-
-          {draftEnabled("nba") && (<section class="section-block"><div class="section-header"><h2>NBA Draft Grades</h2><a href="/nba/draft/">All draft years →</a></div><a class="featured-card" href="/nba/draft/"><div class="featured-topline"><span>Complete draft history</span><span>Through 2026</span></div><h2>The NBA Draft Database</h2><p class="featured-summary">Every selection, every team class, and the value each club received from its picks.</p><div class="featured-read-more">Explore all 9,886 selections →</div></a></section>)}
-          {draftEnabled("nba") && (<section class="section-block"><div class="section-header"><h2>NBA General Manager Grades</h2><a href="/nba/gms/">All executives &rarr;</a></div><a class="featured-card" href="/nba/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The NBA General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
-          <section class="section-block">
-            <div class="section-header">
-              <h2>Recent verdicts</h2>
-              <a href="/nba/trades/">View all →</a>
-            </div>
-
-            <div class="recent-grid">
-              {recentVerdicts.map((item) => {
-                const visibleGrades = getVisibleGrades(item);
-
-                return (
-                  <a class="recent-card" href={`/nba/trades/${item.slug}/`}>
-                    <div class="recent-topline">
-                      <span>{item.eyebrow}</span>
-                      <b>{cleanReaderCopy(item.verdict)}</b>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{trimSummary(item.summary, 155)}</p>
-                    {item.keyPlayers.length > 0 && (
-                      <p class="recent-players">
-                        <span>Key names</span>
-                        {item.keyPlayers.slice(0, 3).join(", ")}
-                      </p>
-                    )}
-                    <div class="recent-meta">
-                      <time datetime={item.tradeDate}>{formatDate(item.tradeDate)}</time>
-                      <div class="mini-grades">
-                        {visibleGrades.map((grade) => (
-                          <b class={getGradeClass(grade.grade)} title={grade.teamName}>
-                            {launchPolicy.publicFacing && hasFeaturedLogo(item, grade.team) && <TeamLogo league="nba" teamSlug={grade.team} season={logoTradeSeason(item, grade.team)} />}{publicGrade(grade.grade)&&<span data-tv-grade={grade.grade}>{grade.grade}</span>}
-                          </b>
-                        ))}
-                      </div>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-
-          <section class="method-strip">
-            <div>
-              <p>How verdicts work</p>
-              <h2>Every trade is graded with hindsight.</h2>
-            </div>
-            <p>
-              TradeVerdicts weighs player value, draft return, roster impact,
-              timing, championships, and long-term outcome. The goal is simple:
-              show who actually won after the dust settled.
-            </p>
-          </section>
         </div>
-
         <aside class="side-col">
-          <section class="side-section">
-            <h2>Browse by angle</h2>
-            <p class="side-note">
-              Curated views of the clearest wins, biggest swings, and costliest outcomes.
-            </p>
-            <div class="angle-grid">
-              {angleLinks.map((angle) => (
-                <a class="angle-card" href={angle.href}>
-                  <strong>{angle.title}</strong>
-                  <span>{angle.subtitle}</span>
-                </a>
-              ))}
-            </div>
-
-          </section>
-
           <section class="side-section">
             <h2>Most-traded NBA players</h2>
             <p class="side-note">
@@ -365,8 +312,33 @@ const launchPolicy = getNbaRoutePolicy({
               ))}
             </div>
           </section>
-
         </aside>
+      </section>
+
+      <section class="home-discovery">
+        <section class="side-section home-discovery-angles">
+            <h2>Browse by angle</h2>
+            <p class="side-note">
+              Curated views of the clearest wins, biggest swings, and costliest outcomes.
+            </p>
+                          <HomepageAnglePreviews rows={anglePreviewRows} league="nba" />
+
+          </section>
+        {draftEnabled("nba") && (<section class="section-block"><div class="section-header"><h2>NBA Draft Grades</h2><a href="/nba/draft/">All draft years →</a></div><a class="featured-card" href="/nba/draft/"><div class="featured-topline"><span>Complete draft history</span><span>Through 2026</span></div><h2>The NBA Draft Database</h2><p class="featured-summary">Every selection, every team class, and the value each club received from its picks.</p><div class="featured-read-more">Explore all 9,886 selections →</div></a></section>)}
+          {draftEnabled("nba") && (<section class="section-block"><div class="section-header"><h2>NBA General Manager Grades</h2><a href="/nba/gms/">All executives &rarr;</a></div><a class="featured-card" href="/nba/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The NBA General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
+        
+      </section>
+
+      <section class="method-strip">
+        <div>
+          <p>How verdicts work</p>
+          <h2>Every trade is graded with hindsight.</h2>
+        </div>
+        <p>
+          TradeVerdicts weighs player value, draft return, roster impact,
+          timing, championships, and long-term outcome. The goal is simple:
+          show who actually won after the dust settled.
+        </p>
       </section>
 
       <footer class="home-footer">

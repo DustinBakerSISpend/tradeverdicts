@@ -1,12 +1,19 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import DraftArticlePickGrid from "../components/DraftArticlePickGrid.astro";
+import {publicDraftEnabled} from "../lib/draft/release-gate.mjs";
 import { getNbaRoutePolicy } from "../lib/nba/launch-controls.mjs";
-const { article } = Astro.props;
+const { article, classPicksByRank={} } = Astro.props;
 const league = article.league || "nfl";
 const leagueLabel = league.toUpperCase();
-const leagueHome = league === "nba" ? "/nba/" : "/";
+const leagueHome = league === "nfl" ? "/" : `/${league}/`;
 const policy = league === "nba" ? getNbaRoutePolicy({path:article.path, routeType:"editorial"}) : null;
-const isIndexEligible = policy ? policy.indexEligible : true;
+const isDraftRanking=article.kind==="draft";
+const isAnalysis=article.kind==="analysis";
+const rankingLabel=isAnalysis?"TRADE ANALYSIS":isDraftRanking?"DRAFT RANKINGS":"TRADE RANKINGS";
+const rankingPrefix=isAnalysis?"analysis":isDraftRanking?"class":"trade";
+const jumpRanks=isDraftRanking?[10,8,6,4,2,1]:[50,40,30,20,10,1];
+const isIndexEligible = isDraftRanking ? publicDraftEnabled(league) : policy ? policy.indexEligible : true;
 const pathFor = (name) => `/articles/${article.slug}/${name}.jpg`;
 const canonical = new URL(article.path, Astro.site).href;
 const heroUrl = new URL(pathFor(article.hero.name), Astro.site).href;
@@ -25,6 +32,8 @@ const schema = {
   inLanguage: "en-US",
   keywords: [article.focusKeyphrase,...article.secondaryKeyphrases].join(", "),
 };
+const breadcrumbItems=[{name:leagueLabel+" Home",item:new URL(leagueHome,Astro.site).href},...(isDraftRanking?[{name:"Draft Grades",item:new URL("/draft/",Astro.site).href}]:[]),{name:article.title,item:canonical}];
+const breadcrumbSchema={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:breadcrumbItems.map((x,i)=>({"@type":"ListItem",position:i+1,...x}))};
 const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
 ---
 <BaseLayout title={article.seoTitle} description={article.description} robots={isIndexEligible ? "index,follow,max-image-preview:large" : (policy?.robots || "noindex,follow")} indexEligible={isIndexEligible} adEligible={false} navigationContext={league}>
@@ -47,12 +56,13 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
     <meta name="twitter:image" content={heroUrl} />
     <meta name="twitter:image:alt" content={article.hero.alt} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </Fragment>
   <main class:list={["editorial-shell", league === "nba" && "nba-editorial"]}>
-    <nav class="breadcrumbs" aria-label="Article breadcrumb"><a href={leagueHome}>{leagueLabel} Home</a><span aria-hidden="true">›</span><span>Trade Rankings</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={leagueHome}>{leagueLabel} Home</a><span aria-hidden="true">›</span>{isDraftRanking&&<><a href="/draft/">Draft Grades</a><span aria-hidden="true">›</span></>}<span>{isAnalysis?"Trade Analysis":isDraftRanking?"Draft Rankings":"Trade Rankings"}</span></nav>
     <article class="editorial-article">
       <header class="article-head">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> {leagueLabel} ANALYSIS <span class="divider">/</span> TRADE RANKINGS</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> {leagueLabel} ANALYSIS <span class="divider">/</span> {rankingLabel}</p>
         <h1>{article.title}</h1>
         <p class="dek">{article.dek}</p>
         <div class="byline">By <span>{article.author}</span><span aria-hidden="true" class="byline-dot">•</span><time datetime={article.date}>{dateLabel}</time></div>
@@ -64,15 +74,17 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
       <div class="article-body">
         {article.intro.map(p=><p>{p}</p>)}
         <h2>{article.subhead}</h2>
-        <nav class="jump-links" aria-label="Jump to a ranking"><span>Jump to:</span>{[50,40,30,20,10,1].map(n=><a href={`#trade-${n}`}>No. {n}</a>)}</nav>
-        {article.entries.map(({rank,heading,segments,photo})=>(
-          <section class="ranking-entry" aria-labelledby={`trade-${rank}`}>
-            <h3 id={`trade-${rank}`}>{rank}. {heading}</h3>
+        {!isAnalysis&&<nav class="jump-links" aria-label="Jump to a ranking"><span>Jump to:</span>{jumpRanks.map(n=><a href={`#${rankingPrefix}-${n}`}>No. {n}</a>)}</nav>}
+        {article.entries.map(({rank,heading,segments,paragraphs,photo,grade,gradeScore},index)=>(
+          <section class="ranking-entry" aria-labelledby={`${rankingPrefix}-${isAnalysis?index+1:rank}`}>
+            <h3 id={`${rankingPrefix}-${isAnalysis?index+1:rank}`}>{isAnalysis?heading:`${rank}. ${heading}`}</h3>
+            {isDraftRanking&&grade&&<div class="editorial-class-grade"><span data-tv-grade={grade}>{grade}</span><span>{Number(gradeScore).toFixed(1)}/100 · TradeVerdicts class grade</span></div>}
             {photo && <figure class="inline-photo"><img src={pathFor(photo.name)} alt={photo.alt} width="1200" height="630" loading="lazy" decoding="async" /><figcaption style="text-align:center">{photo.caption}</figcaption></figure>}
-            <p>{segments.map(s=>s.href?<a href={s.href}>{s.text}</a>:s.text)}</p>
+            {(paragraphs||[segments]).map(parts=><p>{parts.map(s=>s.href?<a href={s.href}>{s.text}</a>:s.text)}</p>)}
+            {isDraftRanking&&<DraftArticlePickGrid picks={classPicksByRank[rank]||[]} classLabel={heading}/>}
           </section>
         ))}
-        <p class="back"><a href={leagueHome}>Explore the {leagueLabel} trade database →</a></p>
+        <p class="back"><a href={isDraftRanking?"/draft/":leagueHome}>Explore the {leagueLabel} {isDraftRanking?"draft":"trade"} database →</a></p>
       </div>
     </article>
   </main>
@@ -97,7 +109,7 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
   .jump-links a{display:inline-flex;padding:5px 10px;background:#192638;border:1px solid #314b67;border-radius:6px;text-decoration:none}
   .ranking-entry{border-top:1px solid #283242;padding:24px 0 23px}
   h3{font-size:clamp(1.38rem,2.6vw,1.82rem);font-weight:700;line-height:1.25;margin-bottom:11px;scroll-margin-top:20px}
-  .inline-photo{margin:16px 0 15px}.ranking-entry p{margin:0;color:#e3eaf4}
+  .inline-photo{margin:16px 0 15px}.ranking-entry p{margin:0;color:#e3eaf4}.ranking-entry p+p{margin-top:1em}.editorial-class-grade{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:600 .9rem var(--font-body);color:var(--muted)}.editorial-class-grade [data-tv-grade]{min-width:40px;padding:6px;font-weight:800;text-align:center}
   .nba-editorial{--accent:#d7aa3e;--border:#493d27}
   .nba-editorial .editorial-article{background:radial-gradient(ellipse at 80% -10%,rgba(215,170,62,.13),transparent 42%),linear-gradient(140deg,#1e1a15 0%,#10161f 65%)}
   .nba-editorial .eyebrow-dot{box-shadow:0 0 15px #d7aa3e}

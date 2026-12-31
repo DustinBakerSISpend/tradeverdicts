@@ -24,3 +24,7 @@ assert.equal(pageTitles.size,trades.length);
 assert.equal(new Set(pageTitles.values()).size,trades.length,'Unique SEO titles');
 const lookupStart=performance.now();for(const trade of trades)assert.ok(pageTitles.get(trade.slug));const lookupMs=performance.now()-lookupStart;
 console.log({records:trades.length,indexMs:Math.round(indexMs),allLookupsMs:Math.round(lookupMs*100)/100,collisionGroups:[...groups.values()].filter(g=>g.length>1).length,estimatedPreviousGroupingMs:Math.round(indexMs*trades.length)});
+
+const examples=[["Atlanta acquired No. 26 in 2025 and selected edge rusher James Pearce Jr. He recorded 10.5 sacks.", "Atlanta acquired No. 26 in 2025 and selected edge rusher James Pearce Jr."],["Baltimore acquired quarterback Y.A. Tittle from Cleveland. He started games.","Baltimore acquired quarterback Y.A. Tittle from Cleveland"],["The New York Giants acquired a player from St. Louis. He played five games.","The New York Giants acquired a player from St. Louis"],["Baltimore acquired Billy Ray Smith Sr. from Pittsburgh. Smith played in Baltimore.","Baltimore acquired Billy Ray Smith Sr. from Pittsburgh"]];
+for(const [summary,expected] of examples)assert.equal(getBasePageTitle({slug:"test",summary,teams:[],assetsReceived:{}},new Map()),expected+" | TradeVerdicts");
+assert.equal(pageTitles.get("2025-1st-round-pick-26th-overall-los-angeles-rams-2025"),"James Pearce Jr. Draft-Day Trade Grades | TradeVerdicts");

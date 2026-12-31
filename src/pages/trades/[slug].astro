@@ -451,7 +451,7 @@ const teamPairPath =
       </div>
       <h1>{heroTitle}</h1>
       {readableTradeParagraphs(heroSummary).map(paragraph => <p>{paragraph}</p>)}
-      {verifiedDraftPicks.length>0 && <section style="margin-top:16px;border:1px solid #324967;border-radius:10px;padding:14px;background:#141e2f"><h2 style="font-size:1.15rem;margin:0 0 8px">Draft pick grades</h2><div style="display:flex;flex-wrap:wrap;gap:8px">{verifiedDraftPicks.map(p=><a href={p.path} style="padding:8px 12px;border:1px solid #5278ad;border-radius:8px;color:#b8d5ff;text-decoration:none;font-weight:700">{p.name} · {p.year} · Pick {p.pick} · {publicGrade(p.grade||"N/A")&&<b data-tv-grade={p.grade||"N/A"}>{p.grade||"N/A"}</b>}</a>)}</div></section>}
+      {verifiedDraftPicks.length>0 && <section class="draft-trade-panel nfl"><h2>Draft pick grades</h2><div class="draft-trade-grid">{verifiedDraftPicks.map(p=><a href={p.path} class="draft-pick-link">{p.name} · {p.year} · Pick {p.pick} · {publicGrade(p.grade||"N/A")&&<b data-tv-grade={p.grade||"N/A"}>{p.grade||"N/A"}</b>}</a>)}</div></section>}
 
       <div class="badges">
         <span>{formatDate(trade.tradeDate)}</span>

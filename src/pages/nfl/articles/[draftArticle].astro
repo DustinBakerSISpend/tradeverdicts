@@ -1,0 +1,17 @@
+---
+import EditorialArticle from "../../../layouts/EditorialArticle.astro";
+import article from "../../../data/editorial/best-nfl-team-draft-classes-since-2000.json";
+import {draftEnabled} from "../../../lib/draft/release-gate.mjs";
+import {draftYears,pickPath} from "../../../lib/draft/nfl.js";
+export function getStaticPaths(){
+ if(!draftEnabled("nfl"))return [];
+ const classPicksByRank=Object.fromEntries(article.entries.map(entry=>{
+  const year=draftYears.find(d=>d.year===entry.year&&d.league==="NFL"&&!d.draftKind);
+  const picks=(year?.picks||[]).filter(p=>p.teamSlug===entry.teamSlug).sort((a,b)=>a.pick-b.pick).map(p=>({name:p.name,round:p.round,pick:p.pick,pickLabel:p.pickLabel,position:p.position,grade:p.grade,gradeScore:p.gradeScore,href:pickPath(year,p)}));
+  if(!picks.length)throw new Error("Draft article class missing: "+entry.heading);
+  return [entry.rank,picks];
+ }));
+ return [{params:{draftArticle:article.slug},props:{article,classPicksByRank}}];
+}
+---
+<EditorialArticle article={Astro.props.article} classPicksByRank={Astro.props.classPicksByRank} />

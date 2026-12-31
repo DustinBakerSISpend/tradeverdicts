@@ -1,4 +1,5 @@
 ---
+import TradeExchange from "../../components/TradeExchange.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
 import TeamLabel from "../../components/TeamLabel.astro";
@@ -168,9 +169,7 @@ const formatTeamName = (slug = "") =>
             <span>{trade.curatedYear}</span>
           </div>
 
-          <div class="teams">
-            {(trade.teams || []).some(teamSlug => hasTradeLogo(trade, teamSlug)) ? (trade.teams || []).map((teamSlug, i) => <>{i > 0 && " vs "}{hasTradeLogo(trade, teamSlug) && <TeamLogo league="nfl" teamSlug={teamSlug} season={trade.season} />}{formatTeamName(teamSlug)}</>) : (trade.teams || []).map(formatTeamName).join(" vs ")}
-          </div>
+                      <TradeExchange trade={trade} label={formatTeamName}/>
 
           <div class="summary">
             {trade.summary}

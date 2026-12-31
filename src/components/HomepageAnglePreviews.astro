@@ -1,0 +1,14 @@
+---
+import TradeExchange from "./TradeExchange.astro";
+const {rows=[],league="nfl"}=Astro.props;
+---
+<div class="tv-angle-previews">
+ {rows.map(({angle,trade,title,href,entries,label,verdict})=><section class="tv-angle-preview">
+  <div class="tv-angle-preview-head"><h3>{angle.title}</h3><a href={angle.href}>View all &rarr;</a></div>
+  {trade&&href?<a class="tv-angle-example" href={href} aria-label={"Read full analysis: "+title}>
+    <h4>{title}</h4>
+    <TradeExchange {trade} {entries} {label} {verdict} {league} limit={2}/>
+    <span class="tv-angle-open">Read full analysis &rarr;</span>
+  </a>:<p><a href={angle.href}>{angle.subtitle}</a></p>}
+ </section>)}
+</div>

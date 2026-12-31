@@ -1,9 +1,14 @@
 ---
+import HomepageAnglePreviews from "../../components/HomepageAnglePreviews.astro";
+import TradeExchange from "../../components/TradeExchange.astro";
+import RecentVerdictLedger from "../../components/RecentVerdictLedger.astro";
 import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
 import {publicGrade} from "../../utils/publicGrade.mjs";
 import {expansionReady,expansionIndex} from "../../lib/draft/expansion.js";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import EditorialFeature from "../../components/EditorialFeature.astro";
+import mlbArticle from "../../data/editorial/biggest-mlb-trades-since-2015.json";
 import { isNhlVisible } from "../../lib/nhl/launch-controls.mjs";
 import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
 import {directTradeRankings} from "../../lib/mlb/most-traded-players.mjs";
@@ -30,6 +35,15 @@ const getWinnerSlug=(trade)=>{if(!trade.complete)return null;const arr=trade.tea
 const getVerdictLabel=(trade)=>cleanReaderCopy(trade?.verdict)||"Trade history";
 const getVisibleGrades=(trade)=>trade.gradeEntries;
 const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollow",publicFacing:false};
+
+const angleUsed=new Set([featuredTrade?.slug]);
+const anglePreviewRows=angleLinks.map(angle=>{
+ const pool=/lopsided/i.test(angle.title)?homepage.lopsidedWins:/blockbuster/i.test(angle.title)?homepage.blockbusters:homepage.disasters;
+ const item=pool?.find(x=>!angleUsed.has(x.slug)&&x.teams?.length===2&&x.gradeEntries?.length===2)||pool?.find(x=>!angleUsed.has(x.slug));
+ if(item)angleUsed.add(item.slug);
+ return {angle,trade:item?trades.find(t=>t.slug===item.slug):null,title:item?.title,href:item?.path,entries:item?.gradeEntries,verdict:item?.verdict,label:k=>formatTeamName(k,item)};
+});
+
 ---
 <BaseLayout
   title="MLB Trade Database | TradeVerdicts"
@@ -66,7 +80,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
         <form class="search-bar" id="siteSearchForm" action="/mlb/search/" method="get">
           <span aria-hidden="true">⌕</span>
           <input
-            id="siteSearch"
+            id="siteSearch" aria-label="Search MLB trades"
             name="q"
             type="text"
             placeholder="Search MLB players, teams, or trades, e.g. Nolan Ryan, Dodgers, 1998..."
@@ -118,7 +132,22 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
         </a>
       </section>
 
-      <section class="content-grid">
+      <section class="content-grid home-primary-grid">
+        <div class="main-col">
+          <section class="section-block">
+            <div class="section-header">
+              <h2>Latest verdicts</h2>
+              <a href="/mlb/trades/">View all →</a>
+            </div>
+
+            <RecentVerdictLedger league="mlb" rows={[...(featuredTrade&&featuredTrade.tradeDate>=(recentVerdicts[0]?.tradeDate||"")&&!recentVerdicts.some(t=>t.slug===featuredTrade.slug)?[featuredTrade]:[]),...recentVerdicts].map(item=>({date:item.tradeDate,dateLabel:formatDate(item.tradeDate),href:"/mlb/trades/"+item.slug+"/",title:item.title,grades:getVisibleGrades(item),teamCount:item.teams.length,provisional:item.provisional,verdict:cleanReaderCopy(item.verdict)}))} />
+          </section>
+        </div>
+        <aside class="side-col">
+          <EditorialFeature article={mlbArticle} />
+        </aside>
+      </section>
+      <section class="content-grid home-secondary-grid">
         <div class="main-col">
           {featuredTrade && (
             <section class="section-block">
@@ -157,21 +186,7 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
                   <p>{featuredTrade.featuredContext || trimSummary(featuredTrade.summary, 220)}</p>
                 </div>
 
-                <div class="grade-row">
-                  {(featuredTrade.teams || []).map((team) => {
-                    const grade = featuredTrade.grades?.[team] || "—";
-
-                    return (
-                      <div class="grade-block">
-                        {publicGrade(grade)&&<strong class={getGradeClass(grade)} data-tv-grade={grade}>{grade}</strong>}
-                        <span><MlbTeamBadge teamSlug={team} teamLabel={formatTeamName(team,featuredTrade)} />{formatTeamName(team,featuredTrade)}</span>
-                      </div>
-                    );
-                  })}
-                  <div class="verdict-pill">
-                    {featuredTrade.featuredVerdictLabel || getVerdictLabel(featuredTrade)}
-                  </div>
-                </div>
+                <TradeExchange provisional={featuredTrade.provisional} trade={trades.find(t=>t.slug===featuredTrade.slug)||featuredTrade} entries={getVisibleGrades(featuredTrade)} verdict={getVerdictLabel(featuredTrade)} label={k=>formatTeamName(k,featuredTrade)} league="mlb" />
 
                 <div class="featured-read-more">
                   Read the full trade analysis <span aria-hidden="true">→</span>
@@ -179,77 +194,8 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
               </a>
             </section>
           )}
-
-          {draftReady&&(<section class="section-block"><div class="section-header"><h2>MLB Draft Grades</h2><a href="/mlb/draft/">All draft years &rarr;</a></div><a class="featured-card" href="/mlb/draft/"><div class="featured-topline"><span>Draft history</span><span>Selections and classes</span></div><h2>The MLB Draft Database</h2><p class="featured-summary">Explore individual draft selections, team classes, and the value each club received from its picks.</p><div class="featured-read-more">Explore {expansionIndex("mlb").report.picks?.toLocaleString()} selections &rarr;</div></a></section>)}
-          {gmReady&&(<section class="section-block"><div class="section-header"><h2>MLB General Manager Grades</h2><a href="/mlb/gms/">All executives &rarr;</a></div><a class="featured-card" href="/mlb/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The MLB General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
-          <section class="section-block">
-            <div class="section-header">
-              <h2>Recent verdicts</h2>
-              <a href="/mlb/trades/">View all →</a>
-            </div>
-
-            <div class="recent-grid">
-              {recentVerdicts.map((item) => {
-                const visibleGrades = getVisibleGrades(item);
-
-                return (
-                  <a class="recent-card" href={`/mlb/trades/${item.slug}/`}>
-                    <div class="recent-topline">
-                      <span>{item.eyebrow}</span>
-                      <b>{cleanReaderCopy(item.verdict)}</b>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{trimSummary(item.summary, 155)}</p>
-                    {item.keyPlayers.length > 0 && (
-                      <p class="recent-players">
-                        <span>Key names</span>
-                        {item.keyPlayers.slice(0, 3).join(", ")}
-                      </p>
-                    )}
-                    <div class="recent-meta">
-                      <time datetime={item.tradeDate}>{formatDate(item.tradeDate)}</time>
-                      <div class="mini-grades">
-                        {visibleGrades.map((grade) => (
-                          <b class={getGradeClass(grade.grade)} title={grade.teamName}>
-                            <MlbTeamBadge teamSlug={grade.team} teamLabel={grade.teamName} />{publicGrade(grade.grade)&&<span data-tv-grade={grade.grade}>{grade.grade}</span>}
-                          </b>
-                        ))}
-                      </div>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-
-          <section class="method-strip">
-            <div>
-              <p>How verdicts work</p>
-              <h2>Trades are graded on transaction value.</h2>
-            </div>
-            <p>
-              TradeVerdicts evaluates the value each team received, including acquired players, prospects and financial consideration.
-            </p>
-          </section>
         </div>
-
         <aside class="side-col">
-          <section class="side-section">
-            <h2>Browse by angle</h2>
-            <p class="side-note">
-              Curated views of the clearest wins, biggest swings, and costliest outcomes.
-            </p>
-            <div class="angle-grid">
-              {angleLinks.map((angle) => (
-                <a class="angle-card" href={angle.href}>
-                  <strong>{angle.title}</strong>
-                  <span>{angle.subtitle}</span>
-                </a>
-              ))}
-            </div>
-
-          </section>
-
           <section class="side-section">
             <h2>Most-traded MLB players</h2>
             <p class="side-note">
@@ -268,8 +214,21 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
             </div>
             <a class="mlb-ranking-link" href="/mlb/most-traded-players/">See the full most-traded player rankings &rarr;</a>
           </section>
+        </aside>
+      </section>
 
-          <section class="side-section">
+      <section class="home-discovery">
+        <section class="side-section home-discovery-angles">
+            <h2>Browse by angle</h2>
+            <p class="side-note">
+              Curated views of the clearest wins, biggest swings, and costliest outcomes.
+            </p>
+                          <HomepageAnglePreviews rows={anglePreviewRows} league="mlb" />
+
+          </section>
+        {draftReady&&(<section class="section-block"><div class="section-header"><h2>MLB Draft Grades</h2><a href="/mlb/draft/">All draft years &rarr;</a></div><a class="featured-card" href="/mlb/draft/"><div class="featured-topline"><span>Draft history</span><span>Selections and classes</span></div><h2>The MLB Draft Database</h2><p class="featured-summary">Explore individual draft selections, team classes, and the value each club received from its picks.</p><div class="featured-read-more">Explore {expansionIndex("mlb").report.picks?.toLocaleString()} selections &rarr;</div></a></section>)}
+          {gmReady&&(<section class="section-block"><div class="section-header"><h2>MLB General Manager Grades</h2><a href="/mlb/gms/">All executives &rarr;</a></div><a class="featured-card" href="/mlb/gms/"><div class="featured-topline"><span>Front-office history</span><span>Trades and drafts</span></div><h2>The MLB General Manager Database</h2><p class="featured-summary">Explore executive tenures, the trades they made and the draft classes they built.</p><div class="featured-read-more">Browse general managers &rarr;</div></a></section>)}
+        <section class="side-section home-discovery-archive">
             <h2>Explore the MLB archive</h2>
             <p class="side-note">Thirty current franchises plus historical and non-MLB partner clubs.</p>
             <div class="angle-grid">
@@ -278,7 +237,16 @@ const launchPolicy={indexEligible:false,adEligible:false,robots:"noindex,nofollo
               <a class="angle-card" href="/mlb/other-clubs/"><strong>Other clubs</strong><span>{homepage.otherClubCount.toLocaleString()} historical and non-MLB club archives</span></a>
             </div>
           </section>
-        </aside>
+      </section>
+
+      <section class="method-strip">
+        <div>
+          <p>How verdicts work</p>
+          <h2>Trades are graded on transaction value.</h2>
+        </div>
+        <p>
+          TradeVerdicts evaluates the value each team received, including acquired players, prospects and financial consideration.
+        </p>
       </section>
 
       <footer class="home-footer">

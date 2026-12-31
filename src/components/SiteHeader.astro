@@ -10,6 +10,7 @@ const navRoot = home === "/" ? "" : home.slice(0,-1);
 const gmReady=draftEnabled(currentLeague)&&currentLeague!=="general"&&(await import("../lib/gm/model.js")).gmIndex(currentLeague).people.length>0;
 const links = [
   { label:"Home", href:home },
+  { label:"Trades", href:navRoot+"/trades/" },
   { label:"Teams", href:navRoot+"/teams/" },
   ...((currentLeague==="nfl" || currentLeague==="nba" || expansionReady(currentLeague)) && draftEnabled(currentLeague) ? [{label:"Drafts",href:navRoot+"/draft/"}] : []),
   ...(gmReady ? [{label:"GMs",href:navRoot+"/gms/"}] : []),
@@ -24,10 +25,16 @@ const sports = [
 ];
 ---
 <header class="tv-site-header">
-  <div class="tv-header-inner">
+  <div class="tv-masthead">
     <a class="tv-brand" href={home} aria-label={currentLeague === "general" ? "TradeVerdicts home" : "TradeVerdicts "+currentLeague.toUpperCase()+" home"}>
       <img src="/logo.png" alt="TradeVerdicts" width="1983" height="793" />
     </a>
+    <form class="tv-mast-search" action="/master-search/" method="get" role="search">
+      <input type="search" name="q" aria-label="Search all sports" placeholder="Find a player, team, trade, draft pick or year..." required />
+      <button type="submit">Search all sports</button>
+    </form>
+  </div>
+  <div class="tv-nav-shell"><div class="tv-header-inner">
     <nav class="tv-league-nav" aria-label="Sport databases">
       {sports.map(s => <a class:list={["tv-league-link","tv-league-"+s.key,{"tv-current-league":s.key===currentLeague}]} href={s.href} aria-current={s.href===Astro.url.pathname ? "page" : undefined}>{s.label}</a>)}
     </nav>
@@ -35,7 +42,7 @@ const sports = [
       {links.map(link => <a href={link.href} aria-current={link.href===Astro.url.pathname ? "page" : undefined}>{link.label}</a>)}
       <a class="tv-master-search" href="/master-search/" aria-current={Astro.url.pathname==="/master-search/" ? "page" : undefined}>Master Search</a>
     </nav>
-  </div>
+  </div></div>
 </header>
 <style>
   .tv-site-header { width:100%; background:#090d12; border-bottom:1px solid var(--border,var(--line,#283242)); }

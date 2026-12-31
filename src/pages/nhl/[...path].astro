@@ -1,5 +1,6 @@
 ---
 import NhlPage from "../../lib/nhl/NhlPage.astro";
+import EditorialArticle from "../../layouts/EditorialArticle.astro";
 import {getNhlRoutes} from "../../lib/nhl/routes.mjs";
 import {draftOnlyProfiles,draftPlayersEnabled} from "../../lib/draft/player-integration.js";
 import {nhlDraftDirectory} from "../../lib/draft/nhl-directory.js";
@@ -16,4 +17,4 @@ export function getStaticPaths(){
  return routes;
 }
 ---
-{Astro.props.kind==="draft-only"?<DraftOnlyPlayerProfile sport="nhl" profile={Astro.props.profile}/>:Astro.props.kind==="random"?<RandomTrade league="nhl"/>:<NhlPage {...Astro.props}/>}
+{Astro.props.kind==="editorial"?<EditorialArticle article={Astro.props.article}/>:Astro.props.kind==="draft-only"?<DraftOnlyPlayerProfile sport="nhl" profile={Astro.props.profile}/>:Astro.props.kind==="random"?<RandomTrade league="nhl"/>:<NhlPage {...Astro.props}/>}

@@ -1,6 +1,7 @@
 ---
 import {publicDraftEnabled} from "../lib/draft/release-gate.mjs";
 import "../styles/surface-design.css";
+import "../styles/almanac.css";
 import {surfaceDesign} from "../utils/surfaceDesign.mjs";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -101,9 +102,9 @@ if (
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap"
     />
-      {(!isMlbNavigation || mlbPolicy?.publicFacing) && (!isNhlNavigation || nhlPolicy?.publicFacing) && (<>
+      {!import.meta.env.DEV && (!isMlbNavigation || mlbPolicy?.publicFacing) && (!isNhlNavigation || nhlPolicy?.publicFacing) && (<>
 <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-67RG80E0VS"></script>
     <script is:inline>
@@ -163,7 +164,7 @@ if (
     {adsAllowed && <slot name="ads-head" />}
   </head>
 
-  <body
+  <body class="tv-almanac"
     data-index-eligible={String(Boolean(indexEligible))}
     data-ad-eligible={String(Boolean(adEligible))}
     data-ads-enabled={String(Boolean(adsAllowed))}

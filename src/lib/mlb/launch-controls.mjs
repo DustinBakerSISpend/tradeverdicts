@@ -13,7 +13,7 @@ export function getMlbRoutePolicy(path="/mlb/") {
   const publicFacing=isMlbPublicFacing();
   const indexEligible=publicFacing&&MLB_LAUNCH_CONTROLS.mlbIndexEnabled&&indexPaths.has(p);
   return Object.freeze({publicFacing,publicationReady:publicFacing,indexEligible,adEligible:false,sitemapEligible:indexEligible,
-    robots:publicFacing?(indexEligible?"index,follow":"noindex,follow"):"noindex,nofollow",path:p});
+    robots:publicFacing?(indexEligible?(p.startsWith("/mlb/articles/")?"index,follow,max-image-preview:large":"index,follow"):"noindex,follow"):"noindex,nofollow",path:p});
 }
 export const isMlbSitemapEligiblePath=path=>getMlbRoutePolicy(path).sitemapEligible;
 export const getMlbLaunchEligibilitySnapshot=()=>ledger;

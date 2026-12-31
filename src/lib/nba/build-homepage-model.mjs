@@ -456,7 +456,7 @@ function stableRandomItem(items) {
   return items[seed % items.length];
 }
 
-export function buildNbaHomepageModel({ trades, players, teams }) {
+export function buildNbaHomepageModel({ trades, players, teams, recentLimit = 6 }) {
   if (!Array.isArray(trades) || !Array.isArray(players) || !Array.isArray(teams)) {
     throw new TypeError("NBA homepage model requires trades, players, and teams arrays.");
   }
@@ -502,7 +502,7 @@ export function buildNbaHomepageModel({ trades, players, teams }) {
       right.tradeDate.localeCompare(left.tradeDate) ||
       left.slug.localeCompare(right.slug),
     )
-    .slice(0, 6);
+    .slice(0, recentLimit);
 
   const relationshipGraph =
     buildPrivateRelationshipGraph({

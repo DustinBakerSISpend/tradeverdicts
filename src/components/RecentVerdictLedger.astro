@@ -1,0 +1,45 @@
+---
+import TeamLogo from "./TeamLogo.astro";
+import MlbTeamBadge from "./MlbTeamBadge.astro";
+import NhlTeamBadge from "./NhlTeamBadge.astro";
+import nbaTeams from "../data/nba/teams.json";
+import nhlTeams from "../data/nhl/teams.json";
+import {mlbTeamBadge} from "../lib/mlb/build-homepage-model.mjs";
+import {publicGrade} from "../utils/publicGrade.mjs";
+const {rows=[],league="nfl"}=Astro.props;
+const nflCodes={"arizona-cardinals":"ARI","atlanta-falcons":"ATL","baltimore-ravens":"BAL","buffalo-bills":"BUF","carolina-panthers":"CAR","chicago-bears":"CHI","cincinnati-bengals":"CIN","cleveland-browns":"CLE","dallas-cowboys":"DAL","denver-broncos":"DEN","detroit-lions":"DET","green-bay-packers":"GB","houston-texans":"HOU","indianapolis-colts":"IND","jacksonville-jaguars":"JAX","kansas-city-chiefs":"KC","las-vegas-raiders":"LV","los-angeles-chargers":"LAC","los-angeles-rams":"LAR","miami-dolphins":"MIA","minnesota-vikings":"MIN","new-england-patriots":"NE","new-orleans-saints":"NO","new-york-giants":"NYG","new-york-jets":"NYJ","philadelphia-eagles":"PHI","pittsburgh-steelers":"PIT","san-francisco-49ers":"SF","seattle-seahawks":"SEA","tampa-bay-buccaneers":"TB","tennessee-titans":"TEN","washington-commanders":"WAS"};
+const code=g=>league==="nfl"?nflCodes[g.team]||g.teamName:league==="mlb"?mlbTeamBadge(g.team)||g.teamName:(league==="nba"?nbaTeams:nhlTeams).find(t=>t.slug===g.team)?.abbreviation||g.teamName;
+const scale="F D- D D+ C- C C+ B- B B+ A- A A+".split(" ");
+const compared=row=>{const r=row.grades.filter(g=>publicGrade(g.grade)).map(g=>({...g,rank:scale.indexOf(g.grade)})).filter(g=>g.rank>=0).sort((a,b)=>b.rank-a.rank);return r.length===(row.teamCount??row.grades.length)&&r.length>=2?r:[];};
+const winner=row=>{const r=compared(row);return r.length>=2&&r[0].rank>r[1].rank&&!/even|tie/i.test(row.verdict)?r[0].team:null};
+const shortDate=row=>row.dateLabel?.replace(/,\s*\d{4}$/,"")||row.date;
+const shortTitle=row=>{const full=String(row.title||"");const short=full.split(":")[0].trim()||full;return (row.reported||/reported/i.test(full))&&!/reported/i.test(short)?short+" (reported)":short;};
+const nickname=name=>String(name||"").match(/(?:Red Sox|White Sox|Blue Jays|Red Wings|Maple Leafs|Blue Jackets|Golden Knights|Black Hawks|Trail Blazers)$/i)?.[0]||String(name||"").split(" ").at(-1);
+const shortVerdict=row=>{
+ const v=String(row.verdict||"");
+ if(/^even(?: trade| grades)?$/i.test(v))return "Even";
+ const r=compared(row),w=row.grades.find(g=>g.team===winner(row));
+ if(league==="mlb"&&/^trade grades$/i.test(v)&&r.length){
+  if(r.every(g=>g.rank===r[0].rank))return "Even";
+  if(w)return nickname(w.teamName)+" "+(r[0].rank-r[1].rank<=1?"edge":"win");
+ }
+ if(w&&/\b(win|edge)\b/i.test(v))return nickname(w.teamName)+" "+(/\bedge\b/i.test(v)?"edge":"win");
+ return v;
+};
+const multi=rows.some(r=>r.grades.length>2);
+---
+<div class="tv-ledger tv-ledger-compact" role="region" aria-label="Latest trade verdicts" tabindex="0">
+<table aria-label="Latest trade verdicts">
+  <thead><tr><th scope="col">Date</th><th scope="col">Trade</th><th scope="col">Team 1</th><th scope="col">{multi?"Other teams":"Team 2"}</th><th scope="col">Verdict</th></tr></thead>
+  <tbody>{rows.map(row=><tr>
+    <td class="tv-ledger-date"><time datetime={row.date} title={row.dateLabel}>{shortDate(row)}</time></td>
+    <td><a class="tv-ledger-title" href={row.href} title={row.title}>{shortTitle(row)}</a></td>
+    {[row.grades.slice(0,1),row.grades.slice(1)].map(group=><td><div class="tv-ledger-grades">{group.map(g=><span class="tv-ledger-club" title={g.teamName} aria-label={g.teamName+(publicGrade(g.grade)?" grade "+g.grade:"")}>
+      {league==="mlb"?<MlbTeamBadge teamSlug={g.team} teamLabel={g.teamName}/>:league==="nhl"?<NhlTeamBadge teamSlug={g.team} teamLabel={g.teamName}/>:<TeamLogo league={league} teamSlug={g.team} season={g.season||Number(row.date?.slice(0,4))}/>}
+      <span class="tv-ledger-code">{code(g)}</span>
+      {publicGrade(g.grade)&&<strong class:list={["tv-ledger-stamp",g.team===winner(row)&&"tv-ledger-winner"]} data-tv-grade={g.grade}>{g.grade}</strong>}
+    </span>)}</div></td>)}
+    <td class="tv-ledger-outcome" title={row.provisional?"Early verdict based on the current team grades: "+shortVerdict(row):row.verdict}>{shortVerdict(row)}</td>
+  </tr>)}</tbody>
+</table>
+</div>

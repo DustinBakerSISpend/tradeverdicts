@@ -1,6 +1,8 @@
 ---
 import {publicDraftEnabled} from "../lib/draft/release-gate.mjs";
 import DraftSourceCredits from "./DraftSourceCredits.astro";
+import EditorialFeature from "./EditorialFeature.astro";
+import nflDraftArticle from "../data/editorial/best-nfl-team-draft-classes-since-2000.json";
 import {publicGrade} from "../utils/publicGrade.mjs";
 import { readableProseParagraphs } from "../utils/tradeAnalysisCards.mjs";
 import DraftSelectionMeta from "./DraftSelectionMeta.astro";
@@ -43,6 +45,7 @@ const gradeClass=g=>g?.startsWith("A")?"a":g?.startsWith("B")?"b":g?.startsWith(
   <h1>{title}</h1>
   {kind==="hub" && <>
     <p class="lead">Every pick, every class. See how much value each team received from its selections, measured against where those players were drafted.</p>
+    <div class="draft-editorial-feature" id="draft-rankings"><EditorialFeature article={nflDraftArticle} compact={true}/></div>
     <section class="intro-card draft-search"><h2>Find a draft pick</h2><label for="draft-q">Search by player, team or year</label><input id="draft-q" type="search" enterkeyhint="search" aria-controls="draft-results" placeholder="e.g. Christian Darrisaw" autocomplete="off"/><p id="draft-status" aria-live="polite">Enter at least two characters.</p><div id="draft-results"></div></section>
     <h2>Drafts by year</h2><div class="year-grid">{draftYears.map(y=><a class="tile" href={`/draft/${yearKey(y)}/`}><strong>{yearTitle(y)}</strong><span>{y.picks.length.toLocaleString()} picks · {y.classes.length} classes</span></a>)}</div>
     {bestClasses.length>0&&<><h2>Highest-graded draft classes</h2><p class="lead">Established classes with the strongest overall returns.</p><div class="class-grid">{bestClasses.map(({d,c})=><a class="tile class-tile" href={classPath(d,c)}><div><strong>{c.teamName}</strong><span>{yearTitle(d)}</span></div><span class="grade-stack">{publicGrade(gradeText(c.grade))&&<b class:list={["grade",gradeClass(c.grade)]} data-tv-grade={gradeText(c.grade)}>{gradeText(c.grade)}</b>}<small class="grade-score">{gradeScoreText(c.gradeScore)}</small></span></a>)}</div><h2>Lowest-graded draft classes</h2><p class="lead">Established classes whose selections delivered the least relative to their draft investment.</p><div class="class-grid">{worstClasses.map(({d,c})=><a class="tile class-tile" href={classPath(d,c)}><div><strong>{c.teamName}</strong><span>{yearTitle(d)}</span></div><span class="grade-stack">{publicGrade(gradeText(c.grade))&&<b class:list={["grade",gradeClass(c.grade)]} data-tv-grade={gradeText(c.grade)}>{gradeText(c.grade)}</b>}<small class="grade-score">{gradeScoreText(c.gradeScore)}</small></span></a>)}</div></>}

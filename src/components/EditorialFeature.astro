@@ -1,16 +1,16 @@
 ---
 import nflArticle from "../data/editorial/biggest-nfl-trades-since-2015.json";
-const { article = nflArticle } = Astro.props;
+const { article = nflArticle, compact=false } = Astro.props;
 const league = (article.league || "nfl").toUpperCase();
 ---
-<section class:list={["editorial-feature",league === "NBA" && "nba-feature"]} aria-label={"Featured " + league + " analysis"}>
+<section class:list={["editorial-feature",league === "NBA" && "nba-feature",compact&&"tv-editorial-compact"]} aria-label={"Featured " + league + " analysis"}>
   <a href={article.path} class="editorial-feature-link">
     <img src={`/articles/${article.slug}/${article.hero.name}.jpg`} alt={article.hero.alt} width="1200" height="630" loading="lazy" decoding="async" />
     <div class="editorial-feature-copy">
-      <p class="label">FEATURED {league} ANALYSIS <span>•</span> TRADE RANKINGS</p>
+      <p class="label">FEATURED {league} ANALYSIS <span>•</span> {article.kind==="analysis"?"TRADE ANALYSIS":article.kind==="draft"?"DRAFT RANKINGS":"TRADE RANKINGS"}</p>
       <h2>{article.title}</h2>
       <p>{article.teaser}</p>
-      <span class="read-link">Read the rankings <span aria-hidden="true">→</span></span>
+      <span class="read-link">{article.kind==="analysis"?"Read the analysis":"Read the rankings"} <span aria-hidden="true">→</span></span>
     </div>
   </a>
 </section>

@@ -3,12 +3,14 @@ import {enhanceNhlRoutes} from "./seo.mjs";
 import {isNhlVisible} from "./launch-controls.mjs";
 import {surnameSortedRows} from "../../utils/archiveDiscovery.mjs";
 import {nhlDeadlineHistory} from "./deadline-history.mjs";
+import nhlArticle from "../../data/editorial/biggest-nhl-trades-since-2000.json" with {type:"json"};
 const PAGE_SIZE=100;
 export function nhlRoutes(data=model){
  const routes=[];
  const add=(path,props)=>routes.push({params:{path:path||undefined},props});
  const list=(path,props,rows)=>{const totalPages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));for(let page=1;page<=totalPages;page++)add(page===1?path:path+"/page/"+page,{...props,rows:rows.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE),total:rows.length,page,totalPages,basePath:"/nhl/"+path+"/"});};
  add("",{kind:"home",title:"NHL Trade Database",description:"Explore NHL trade history, team grades, player histories, and landmark hockey deals."});
+ add("articles/"+nhlArticle.slug,{kind:"editorial",title:nhlArticle.title,description:nhlArticle.description,article:nhlArticle});
  add("teams",{kind:"teams",title:"NHL Teams",description:"Browse all NHL franchises and historical clubs."});add("other-clubs",{kind:"other-clubs",title:"Other Hockey Clubs",description:"Browse documented non-NHL clubs involved in NHL transactions."});
  for(const t of teams)list("teams/"+t.slug,{kind:"team",team:t,title:t.name+" Trade History",description:"Explore "+t.name+" trades and transaction history."},data.byTeam.get(t.slug)||[]);
  const browsePlayers=surnameSortedRows(data.playerRows);

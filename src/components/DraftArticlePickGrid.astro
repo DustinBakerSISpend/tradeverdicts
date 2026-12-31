@@ -1,0 +1,30 @@
+---
+import DraftSelectionMeta from "./DraftSelectionMeta.astro";
+import {publicGrade} from "../utils/publicGrade.mjs";
+const {picks=[],classLabel=""}=Astro.props;
+---
+{picks.length>0&&<div class="draft-article-picks" aria-label={classLabel+" selections"}>
+  <h4>Every selection</h4>
+  <div class="class-grid">
+    {picks.map(p=><a class="tile class-tile draft-pick-card" href={p.href}>
+      <span class="draft-pick-info"><strong>{p.name}</strong><small><DraftSelectionMeta pick={p}/></small></span>
+      <span class="grade-stack">{publicGrade(p.grade)&&<b class="grade" data-tv-grade={p.grade}>{p.grade}</b>}{p.gradeScore!=null&&<small class="grade-score">{Number(p.gradeScore).toFixed(1)}/100</small>}</span>
+    </a>)}
+  </div>
+</div>}
+<style>
+.draft-article-picks{margin:18px 0 4px;font-family:var(--font-body)}
+.draft-article-picks h4{font-size:1rem;font-weight:800;margin:0 0 10px;text-transform:uppercase;letter-spacing:.035em}
+.class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.draft-pick-card{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:12px;min-height:72px;background:#fff;border:1px solid var(--tv-rule);color:var(--tv-ink);line-height:1.25;text-decoration:none}
+.draft-pick-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.draft-pick-info strong{font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}
+.draft-pick-info small{font-size:.68rem;line-height:1.45;color:var(--muted)}
+.grade-stack{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.grade{font-size:.83rem;font-weight:800;min-width:27px;text-align:center;padding:5px}
+.grade-score{font-family:var(--font-mono);font-weight:750;font-size:.62rem;white-space:nowrap}
+:global(body.tv-almanac[data-league] main .editorial-article .article-body .draft-article-picks a.draft-pick-card){color:var(--tv-ink)!important;text-decoration:none!important}
+:global(body.tv-almanac[data-league] main .editorial-article .article-body .draft-article-picks a.draft-pick-card:hover){background:var(--tv-tint)!important;text-decoration:none!important}
+:global(body.tv-almanac[data-league] main .editorial-article .article-body .draft-article-picks a.draft-pick-card:focus-visible){outline:2px solid var(--tv-link);outline-offset:2px}
+:global(body.tv-almanac[data-league] main .draft-article-picks .draft-pick-info strong){color:var(--tv-ink)!important}
+</style>

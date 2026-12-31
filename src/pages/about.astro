@@ -1,4 +1,5 @@
 ---
+import "../styles/almanac.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
 import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
@@ -340,9 +341,10 @@ const description =
         }
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" />
+</head>
 
-  <body>
+  <body class="tv-almanac" data-league="nfl" data-tv-surface="trust">
     <SiteHeader league="general" />
 
     <main>

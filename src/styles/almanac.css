@@ -1,0 +1,381 @@
+/* TradeVerdicts almanac: common editorial design. Layout only, no data changes. */
+body.tv-almanac[data-league] {
+  color-scheme: light; --bg:#fff; --panel:#fff; --panel-2:#f4f3f1;
+  --border:#d1cdca; --line:#d1cdca; --text:#17171a; --muted:#53545a;
+  --accent:#194b80; --gold:#785416; --good:#225c43; --bad:#8b303b;
+  --warm-gold:#785416; --warm-gold-bright:#694816; --warm-gold-glow:transparent;
+  --binding:#45192c; --tv-ink:#17171a; --tv-rule:#d1cdca; --tv-tint:#f4f3f1;
+  --tv-link:#194b80; --tv-focus:#ae7a13; --tv-sport:#245c91;
+  --font-body:"Archivo",Arial,sans-serif; --font-data:"Archivo",Arial,sans-serif;
+  --font-serif:"Source Serif 4",Georgia,serif; --font-mono:"IBM Plex Mono",Consolas,monospace;
+  --tv-title-size:clamp(2rem,4vw,3.1rem); --tv-title-tracking:-.035em; --tv-title-line:1.1;
+  --tv-card-radius:0; --tv-top:28px;
+  background:#fff!important;color:var(--text)!important;font:15px/1.5 var(--font-body)!important;
+  overflow-x:clip;
+}
+body.tv-almanac[data-league=nba]{--tv-sport:#a36b14;--accent:#8a540c}
+body.tv-almanac[data-league=mlb]{--tv-sport:#547b60;--accent:#335d40}
+body.tv-almanac[data-league=nhl]{--tv-sport:#9a4b60;--accent:#7b3045}
+body.tv-almanac :focus-visible{outline:3px solid var(--tv-focus)!important;outline-offset:3px}
+body.tv-almanac ::selection{background:#ead4de;color:#24101a}
+body.tv-almanac .tv-site-header{background:linear-gradient(105deg,#45192c 0%,#290f1b 55%,#111114 100%)!important;color:#fff!important;border:0!important}
+body.tv-almanac .tv-masthead{display:flex;align-items:center;justify-content:space-between;gap:40px;max-width:1220px;margin:auto;padding:8px 20px;min-height:83px}
+body.tv-almanac .tv-brand{flex:0 0 185px;min-width:0;width:185px;height:66px;display:flex;justify-content:center;overflow:hidden}
+body.tv-almanac .tv-brand img{width:264px!important;max-width:none!important;flex:none;transform:translateY(-2px)}
+body.tv-almanac .tv-mast-search{display:flex;width:min(100%,620px);margin:0;background:#fff;align-items:stretch;border:1px solid #e4d5dc}
+body.tv-almanac .tv-mast-search input{width:100%;min-width:0;background:white;color:#17171a;border:0;border-radius:0;padding:12px 14px;font:14px var(--font-body)}
+body.tv-almanac .tv-mast-search button{font:700 13px var(--font-body);white-space:nowrap;background:#ecc34c;color:#24161c;border:0;border-radius:0;padding:0 17px;cursor:pointer}
+body.tv-almanac .tv-nav-shell{background:#fff;border-bottom:1px solid var(--tv-rule)}
+body.tv-almanac .tv-header-inner{max-width:1220px;min-height:49px;padding:0 20px;gap:12px;display:flex;flex-wrap:wrap;align-items:stretch}
+body.tv-almanac .tv-league-nav,body.tv-almanac .tv-primary-nav{gap:0;align-items:stretch;justify-content:flex-start}
+body.tv-almanac .tv-league-nav a,body.tv-almanac .tv-primary-nav a{color:var(--tv-ink)!important;display:inline-flex;align-items:center;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:12px 14px;font:700 13px var(--font-body)!important}
+body.tv-almanac .tv-league-nav a{border-bottom:4px solid var(--sport-accent)!important}
+body.tv-almanac .tv-league-nav a.tv-current-league{background:var(--tv-tint)!important;font-weight:900!important}
+body.tv-almanac .tv-primary-nav a:hover,body.tv-almanac .tv-league-nav a:hover{background:var(--tv-tint)!important;text-decoration:underline}
+body.tv-almanac .tv-primary-nav a[aria-current=page]{box-shadow:inset 0 -3px var(--tv-sport)!important}
+body.tv-almanac .tv-primary-nav .tv-master-search{color:var(--tv-link)!important}
+body.tv-almanac .tv-site-footer{background:#f6f4f3!important;border-top:3px solid var(--binding)!important;color:var(--text)!important}
+body.tv-almanac .tv-footer-copy,body.tv-almanac .tv-footer-sports a,body.tv-almanac .tv-footer-policies a{color:var(--muted)!important}
+body.tv-almanac .tv-site-footer a:hover{color:var(--tv-link)!important}
+body.tv-almanac[data-league] main{color:var(--text)!important;background:transparent!important;font-family:var(--font-body)!important}
+body.tv-almanac[data-league] main :is(h1,h2,h3,h4,h5){color:var(--tv-ink)!important;font-family:var(--font-data)!important;text-shadow:none!important;letter-spacing:-.025em!important;line-height:1.18!important}
+body.tv-almanac[data-league] main h1{font-size:var(--tv-title-size)!important;font-weight:800!important;margin-bottom:12px}
+body.tv-almanac[data-league] main h2{font-weight:750!important}
+body.tv-almanac[data-league] main :is(.eyebrow,.hero-eyebrow,.panel-label,.expanded-label,.feature-badge,.section-label,.asset-type,.label,.trade-date,.crumb,.breadcrumbs,.byline){color:var(--muted)!important;text-shadow:none!important}
+body.tv-almanac[data-league] main :is(section,article,aside,div,nav,header,footer,figure,ul,li,a,p,span,b,strong,small,em,summary)[class]:not([data-tv-grade]):not(.tv-no-reset){background-color:transparent!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important;border-color:var(--tv-rule)!important;border-radius:0!important;color:inherit!important}
+body.tv-almanac[data-league] main :is(p,small,em,.lead,.lede,.note,.description,.dek,.section-note,.side-note,.stat-action small,.grade-score){color:var(--muted)!important}
+body.tv-almanac[data-league] main :is(.analysis,.analysis-section,.analysis-perspective,.expanded-analysis,.team-expanded-analysis,.trade-editorial-sections,.tv-analysis-card,.article-body,.article-copy,.article-content,.prose,.draft-methodology,.methodology) p{font:400 17px/1.65 var(--font-serif)!important;color:var(--text)!important}
+body.tv-almanac[data-league] main :is(.analysis,.editorial-article,.article-body,.methodology,.sources,.draft-methodology) a:not([data-tv-grade]){color:var(--tv-link)!important;text-decoration:underline;text-underline-offset:2px}
+body.tv-almanac[data-league] main a:hover{color:var(--tv-link)!important;text-decoration:underline;text-underline-offset:2px}
+body.tv-almanac[data-league] main :is(input,select,textarea){color:var(--text)!important;background:#fff!important;border:1px solid #a9a3a7!important;border-radius:0!important;font-family:var(--font-body)!important}
+body.tv-almanac[data-league] main input::placeholder{color:#646268!important;opacity:1}
+body.tv-almanac[data-league] main button:not([aria-expanded]):not(.pagination-button){background:var(--binding)!important;color:white!important;border:1px solid var(--binding)!important;border-radius:0!important;box-shadow:none!important;font-family:var(--font-body)!important}
+body.tv-almanac[data-league] main button[aria-expanded]{color:var(--text)!important;background:var(--tv-tint)!important;border:1px solid var(--tv-rule)!important;border-radius:0!important}
+body.tv-almanac[data-league] main :is(a[aria-current=page],a.active,.alphabet .active,.nhl-alphabet .active){background:var(--tv-tint)!important;color:var(--binding)!important;border-color:var(--binding)!important}
+body.tv-almanac[data-league] main :is(.team-panel,.asset-panel,.mlb-card,.panel,.verdict-card,.trade-card,.nhl-trade-card,.tv-ranking-card,.team-card,.team-tile,.player-card,.tile,.stat-card,.nba-team-stat,.nhl-team-stat,.mlb-outcomes>.mlb-statline>div,.metrics>div,.metrics>a,.intro-card,.search-panel,.mlb-player-tile,.archive-year-box,.tv-analysis-card,.featured-card,.recent-card,.angle-card){border:1px solid var(--tv-rule)!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+body.tv-almanac[data-league] main :is(.trade-card,.nhl-trade-card,.tv-ranking-card,.team-card,.team-tile,.player-card,.tile,.mlb-player-tile,.angle-card):hover{background:var(--tv-tint)!important}
+body.tv-almanac[data-league] main :is(.trade-hero,.mlb-hero,.page-heading,.article-head){border:0!important;border-bottom:3px solid var(--tv-ink)!important;background:none!important;padding-bottom:20px!important}
+body.tv-almanac[data-league] main :is(.analysis,.expanded-analysis,.tv-analysis-card-panel,.article-body,.methodology,.draft-methodology){border-radius:0!important;box-shadow:none!important}
+body.tv-almanac[data-league] main .tv-analysis-card-panel{border:0!important;padding:0!important;background:none!important}
+body.tv-almanac[data-league] main .tv-analysis-card-panel .tv-analysis-grid{display:block!important}
+body.tv-almanac[data-league] main .tv-analysis-card-panel .tv-analysis-card{border:0!important;border-bottom:1px solid var(--tv-rule)!important;padding:16px 0!important}
+body.tv-almanac[data-league] main .tv-analysis-card-panel .tv-analysis-card p{max-width:77ch}
+body.tv-almanac[data-league] main :is(.analysis-heading,.tv-analysis-heading,.section-header){border-bottom:3px solid var(--tv-ink)!important;padding-bottom:8px!important}
+body.tv-almanac[data-league] main :is(.trade-assets,.scoreboard,.mlb-score-grid){gap:0!important;border:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main :is(.trade-assets,.scoreboard,.mlb-score-grid)>*{border:0!important;border-right:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main :is(.trade-assets,.scoreboard,.mlb-score-grid)>*:last-child{border-right:0!important}
+body.tv-almanac[data-league] main :is(table,.tablewrap){border-radius:0!important;border-color:var(--tv-rule)!important}
+body.tv-almanac[data-league] main table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+body.tv-almanac[data-league] main :is(th,td){background:#fff!important;color:var(--text)!important;border-bottom:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main th{background:var(--tv-tint)!important;font-size:11px;letter-spacing:.045em;text-transform:uppercase;color:var(--muted)!important}
+body.tv-almanac[data-league] main tr:hover td{background:#f8f7f6!important}
+body.tv-almanac[data-league] main [data-tv-grade]{font-family:var(--font-mono)!important;border-radius:0!important;font-size:1.25rem!important;min-width:34px;min-height:34px;line-height:1;color:white!important}
+body.tv-almanac[data-league] main :is(.scoreboard,.mlb-score-grid,.verdict-card,.gm-verdict) [data-tv-grade],body.tv-almanac[data-league] main [data-tv-grade].large{font-size:2.5rem!important;min-width:60px;min-height:60px}
+body.tv-almanac[data-league] main :is(.grade-score,.score,.stat-action strong,.metrics strong,.stat-card strong,.nba-team-stat strong,.nhl-team-stat strong){font-family:var(--font-mono)!important;font-variant-numeric:tabular-nums}
+body.tv-almanac[data-league] main :is(.winner,.win,.good,.positive,.trade-win,.wins,.tv-analysis-badge){color:#225c43!important}
+body.tv-almanac[data-league] main :is(.loser,.loss,.bad,.negative,.trade-loss,.losses):not([data-tv-grade]){color:#8b303b!important}
+body.tv-almanac[data-league] main .verdict-pill{color:var(--binding)!important;font-weight:800!important;border:1px solid var(--binding)!important;padding:7px!important}
+body.tv-almanac[data-league] main :is(.draft-shell,.gm-shell) .tile strong{font-size:1rem}
+body.tv-almanac[data-league] main :is(.draft-shell,.gm-shell) .verdict-card{border-top:3px solid var(--binding)!important}
+body.tv-almanac[data-league] main :is(.year-grid,.class-grid) .tile{min-height:58px}
+body.tv-almanac[data-league] main .round-label{background:var(--binding)!important;color:white!important;padding:2px 5px}
+body.tv-almanac[data-league] main .editorial-article{max-width:920px;margin-inline:auto}
+body.tv-almanac[data-league] main .editorial-article :is(figcaption,.byline){color:var(--muted)!important;text-align:center}
+body.tv-almanac[data-league] main .tv-league-explorer,body.tv-almanac[data-league] main .league-switch{display:none!important}
+body.tv-almanac[data-league] main.home-shell{width:100%!important;max-width:1220px!important;padding:0 20px 40px!important;margin:0 auto!important}
+body.tv-almanac[data-league] main.home-shell .home-card{border:0!important;border-radius:0!important;background:white!important;overflow:visible!important;box-shadow:none!important}
+body.tv-almanac[data-league] main.home-shell :is(.tv-team-strip,.mlb-team-strip,.nhl-team-strip){width:100%!important;border-bottom:1px solid var(--tv-rule)!important;padding:0!important;background:#fff!important}
+body.tv-almanac[data-league] main.home-shell :is(.tv-team-strip-list,.mlb-team-strip-list,.nhl-team-strip-list){padding:0!important;margin:0!important;scrollbar-color:#b2a2a9 transparent!important}
+body.tv-almanac[data-league] main.home-shell :is(.tv-team-strip-list,.mlb-team-strip-list,.nhl-team-strip-list) a{min-height:44px!important;padding:4px!important}
+body.tv-almanac[data-league] main.home-shell :is(.tv-team-strip-list,.mlb-team-strip-list,.nhl-team-strip-list) img{width:25px!important;height:25px!important;object-fit:contain}
+body.tv-almanac[data-league] main.home-shell .hero-panel{padding:24px 0 14px!important;border:0!important;border-bottom:3px solid var(--tv-ink)!important;text-align:left!important}
+body.tv-almanac[data-league] main.home-shell .hero-eyebrow{display:none}
+body.tv-almanac[data-league] main.home-shell .hero-panel h1{font-size:clamp(1.9rem,4vw,2.6rem)!important;font-weight:800!important;letter-spacing:-.04em!important;margin:0 0 7px!important;text-align:left!important}
+body.tv-almanac[data-league] main.home-shell .hero-copy{margin:0 0 12px!important;font-size:15px!important;line-height:1.5!important;max-width:none!important;text-align:left!important}
+body.tv-almanac[data-league] main.home-shell .search-bar{padding:0!important;border:1px solid var(--tv-rule)!important;display:flex!important;gap:0!important;max-width:730px!important;width:100%!important;min-height:42px!important;margin:12px 0 0!important}
+body.tv-almanac[data-league] main.home-shell .search-bar>span{display:none!important}
+body.tv-almanac[data-league] main.home-shell .search-bar input{min-width:0;width:100%;padding:10px 12px!important;border:0!important}
+body.tv-almanac[data-league] main.home-shell .hero-actions{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px 18px!important;margin:14px 0 0!important}
+body.tv-almanac[data-league] main.home-shell .hero-actions a{min-height:0!important;color:var(--tv-link)!important;border:0!important;padding:4px 0!important;font-size:13px!important;font-weight:700!important}
+body.tv-almanac[data-league] main.home-shell .stat-strip{padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--tv-rule)!important;gap:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;background:white!important}
+body.tv-almanac[data-league] main.home-shell .stat-action{padding:12px 14px!important;border:0!important;border-right:1px solid var(--tv-rule)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+body.tv-almanac[data-league] main.home-shell .stat-action:last-child{border-right:0!important}
+body.tv-almanac[data-league] main.home-shell .stat-action strong{font-size:1.4rem!important;color:var(--binding)!important;font-weight:700!important}
+body.tv-almanac[data-league] main.home-shell .stat-action small{font-size:11px!important;text-transform:uppercase;letter-spacing:.04em}
+body.tv-almanac[data-league] main.home-shell .stat-action em{color:var(--tv-link)!important;font-size:11px!important}
+body.tv-almanac[data-league] main.home-shell .content-grid{display:grid!important;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important;gap:28px!important;padding:24px 0!important;margin:0!important}
+body.tv-almanac[data-league] main.home-shell :is(.main-col,.side-col){min-width:0!important;display:flex!important;flex-direction:column!important;gap:22px!important}
+body.tv-almanac[data-league] main.home-shell .side-col{padding-left:25px!important;border-left:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main.home-shell :is(.section-block,.side-section,.method-strip){padding:0!important;border:0!important;margin:0!important;background:none!important;box-shadow:none!important}
+body.tv-almanac[data-league] main.home-shell :is(.section-header,.side-section>h2){display:flex!important;align-items:center!important;justify-content:space-between!important;border-bottom:3px solid var(--tv-ink)!important;padding:0 0 9px!important;margin:0 0 10px!important}
+body.tv-almanac[data-league] main.home-shell :is(.section-header h2,.side-section>h2){font-size:18px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.015em!important}
+body.tv-almanac[data-league] main.home-shell :is(.section-header a,.featured-read-more,.read-link){color:var(--tv-link)!important;font:700 12px var(--font-body)!important}
+body.tv-almanac[data-league] main.home-shell .editorial-feature{border:0!important;border-top:3px solid var(--tv-ink)!important;border-radius:0!important;padding:10px 0!important;margin:0!important}
+body.tv-almanac[data-league] main.home-shell .editorial-feature-link{display:block!important}
+body.tv-almanac[data-league] main.home-shell .editorial-feature img{width:100%;height:auto;aspect-ratio:1200/630;min-height:0!important;object-fit:cover}
+body.tv-almanac[data-league] main.home-shell .editorial-feature-copy{padding:12px 0!important}
+body.tv-almanac[data-league] main.home-shell .editorial-feature-copy h2{font-size:1.65rem!important}
+body.tv-almanac[data-league] main.home-shell .editorial-feature-copy p:not(.label){font-family:var(--font-serif)!important;color:var(--muted)!important}
+body.tv-almanac[data-league] main.home-shell .featured-card{padding:12px!important;margin:0!important;border:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main.home-shell .featured-card h2{font-size:1.5rem!important}
+body.tv-almanac[data-league] main.home-shell .featured-teams{display:none!important}
+body.tv-almanac[data-league] main.home-shell .featured-home-summary{padding:10px 0!important;border:0!important;border-top:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main.home-shell .grade-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important}
+body.tv-almanac[data-league] main.home-shell .grade-block{display:flex!important;gap:6px!important;align-items:center!important;border:0!important;padding:0!important;min-width:0!important}
+body.tv-almanac[data-league] main.home-shell .grade-block [data-tv-grade]{font-size:1.5rem!important;min-height:38px!important}
+body.tv-almanac[data-league] main.home-shell .grade-block span{font-size:11px!important}
+body.tv-almanac[data-league] main.home-shell .angle-grid{display:block!important}
+body.tv-almanac[data-league] main.home-shell .angle-card{padding:12px 0!important;border:0!important;border-bottom:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main.home-shell .player-list a{border-bottom:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main.home-shell .home-footer{border-top:3px solid var(--tv-ink)!important;padding:12px 0!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger{overflow-x:auto;max-width:100%}
+body.tv-almanac[data-league] main.home-shell .tv-ledger table{min-width:560px}
+body.tv-almanac[data-league] main.home-shell .tv-ledger th,body.tv-almanac[data-league] main.home-shell .tv-ledger td{padding:10px 7px!important;text-align:left!important;vertical-align:top}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-date{font:12px/1.4 var(--font-mono);white-space:nowrap;color:var(--muted)!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-title{font-size:14px!important;font-weight:750!important;color:var(--tv-ink)!important;text-decoration:none}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-summary{font:12px/1.45 var(--font-body)!important;margin:4px 0!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-grades{display:flex;gap:6px;flex-wrap:wrap;max-width:165px}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-club{display:flex;align-items:center;gap:4px;white-space:nowrap}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-club img{height:22px!important;width:22px!important;object-fit:contain}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-club [data-tv-grade]{font-size:14px!important;min-width:30px;min-height:30px}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-outcome{font-size:12px;font-weight:700;min-width:90px}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-names a{font-size:11px;color:var(--tv-link)!important}
+@media(max-width:850px){
+ body.tv-almanac .tv-masthead{flex-direction:column;gap:6px;align-items:flex-start;padding:8px 14px 12px}
+ body.tv-almanac .tv-brand{flex:0 0 auto;width:155px;height:55px}
+ body.tv-almanac .tv-brand img{width:228px!important}
+ body.tv-almanac .tv-header-inner{padding:0 12px;gap:0;justify-content:flex-start}
+ body.tv-almanac .tv-primary-nav{width:100%;overflow:auto;flex-wrap:nowrap}
+ body.tv-almanac .tv-primary-nav a,body.tv-almanac .tv-league-nav a{padding:10px 11px;font-size:12px!important}
+ body.tv-almanac[data-league] main.home-shell{padding:0 12px 30px!important}
+ body.tv-almanac[data-league] main.home-shell .content-grid{grid-template-columns:minmax(0,1fr)!important;gap:25px!important}
+ body.tv-almanac[data-league] main.home-shell .side-col{border:0!important;padding:0!important}
+ body.tv-almanac[data-league] main.home-shell .stat-action{padding:9px 6px!important;display:block!important}
+ body.tv-almanac[data-league] main.home-shell .stat-action strong{font-size:1.1rem!important}
+ body.tv-almanac[data-league] main.home-shell .stat-action em{display:none!important}
+ body.tv-almanac[data-league] main :is(.analysis,.article-body,.methodology,.draft-methodology) p{font-size:16px!important}
+ body.tv-almanac[data-league] main :is(.trade-assets,.scoreboard,.mlb-score-grid)>*{border-right:0!important;border-bottom:1px solid var(--tv-rule)!important}
+}
+@media(max-width:540px){
+ body.tv-almanac .tv-mast-search button{padding:0 9px;white-space:normal;min-width:76px}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger table{min-width:0!important;display:block!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger thead{display:none}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger tbody{display:block}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--tv-rule);padding:10px 0;gap:6px 10px}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger td{display:block;border:0!important;padding:0!important;min-width:0}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger td:nth-child(2){grid-column:1/-1;grid-row:2}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger td:nth-child(3){grid-column:1/-1;grid-row:3}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger td:nth-child(4){grid-column:2;grid-row:1;text-align:right!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-grades{max-width:none}
+}
+/* Remove remnants of former decorative dashboard shell. */
+body.tv-almanac[data-league] main.home-shell :is(.home-card,.hero-panel,.search-bar,.stat-strip,.content-grid,.main-col,.side-col,.section-block,.side-section,.featured-card,.recent-card,.angle-card,.method-strip,.player-list a,.stat-action)::before,
+body.tv-almanac[data-league] main.home-shell :is(.home-card,.hero-panel,.search-bar,.stat-strip,.content-grid,.main-col,.side-col,.section-block,.side-section,.section-header,.featured-card,.recent-card,.angle-card,.method-strip,.player-list a,.stat-action)::after,
+body.tv-almanac[data-league] main.home-shell::before,body.tv-almanac[data-league] main.home-shell::after{content:none!important;display:none!important}
+body.tv-almanac[data-league] main.home-shell .search-bar{background:#fff!important;border:1px solid #a9a3a7!important;border-radius:0!important;box-shadow:none!important}
+body.tv-almanac[data-league] main.home-shell .search-bar:focus-within{box-shadow:none!important}
+body.tv-almanac[data-league] main.home-shell .main-col{padding:0!important;border:0!important}
+body.tv-almanac[data-league] main.home-shell .side-col{padding-top:0!important;padding-right:0!important;padding-bottom:0!important}
+body.tv-almanac[data-league] main.home-shell .section-header{gap:12px!important;justify-content:space-between!important}
+body.tv-almanac[data-league] main.home-shell .hero-actions a{color:var(--tv-link)!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-summary+*,body.tv-almanac[data-league] main.home-shell .tv-ledger-names{margin:4px 0 0!important}
+body.tv-almanac[data-league] main.home-shell .stat-action span{line-height:1.25!important}
+body.tv-almanac[data-league] main.home-shell .stat-action em b{border:0!important}
+body.tv-almanac[data-league] main.home-shell .editorial-feature-copy .label{font-size:11px!important;letter-spacing:.05em!important;color:var(--muted)!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-outcome{overflow-wrap:break-word}
+/* Legibility for older scoped page rules and plain-text children. */
+body.tv-almanac[data-league] main :is(a,span,b,strong,small,label,summary,em,li,p):not([data-tv-grade]):not(.draft-round){color:var(--text)!important}
+body.tv-almanac[data-league] main :is(.note,.lead,.lede,.description,.dek,.label,.crumb,.breadcrumbs,.source-note,.side-note,.tv-ledger-summary,.tv-ledger-date,small,label,em):not([data-tv-grade]),body.tv-almanac[data-league] main :is(.tile,.metrics,.stat-action,.stat-card,.team-win-percentage) span:not([data-tv-grade]){color:var(--muted)!important}
+body.tv-almanac[data-league] main a:not([data-tv-grade]),body.tv-almanac[data-league] main :is(.crumb,.breadcrumbs,.trade-related,.gm-decision-links,.more,.sources,.source) a{color:var(--tv-link)!important}
+body.tv-almanac[data-league] main :is(.trade-card,.recent-card,.tile,.tv-ranking-card,.team-card,.angle-card,.featured-card,.tv-ledger-title,.player-card,.team-tile,.stat-action,.editorial-feature-link){color:var(--tv-ink)!important}
+body.tv-almanac[data-league] main :is(details,.jump-links,.trade-nav,.browse-nav,.archive-nav,.source-dropdown,.sources,.related-trades,.trade-related,.gm-decision-links,.tablewrap,.hero-stats,.stat-grid,.stats-grid,.badge,.stat-card){background:#fff!important;border-color:var(--tv-rule)!important;border-radius:0!important;box-shadow:none!important}
+body.tv-almanac[data-league] main details{padding:14px!important;border:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main details summary{color:var(--text)!important;font-weight:700!important;cursor:pointer}
+body.tv-almanac[data-league] main .draft-round{background:var(--binding)!important;color:#fff!important;padding:1px 4px!important;font-weight:800!important}
+body.tv-almanac[data-league] main .team-win-percentage strong{font-family:var(--font-mono)!important;color:var(--binding)!important}
+body.tv-almanac[data-league] main :is(.wins,.win,.good,.positive,.trade-win) strong{color:#225c43!important}
+body.tv-almanac[data-league] main :is(.losses,.loss,.bad,.negative,.trade-loss) strong{color:#8b303b!important}
+body.tv-almanac[data-league] main :is(.analysis,.article-body,.methodology,.draft-methodology,.tv-analysis-card-panel) p{color:var(--text)!important}
+body.tv-almanac[data-league] main :is(.stat-action strong,.featured-read-more,.tv-ledger-title,.read-link,.tv-ledger-names a){color:var(--binding)!important}
+body.tv-almanac[data-league] main :is(.hero-card,.quick-card,.panel,.card,.trade-card,.nba-team-card,.nhl-team-card,.mlb-team-card,.result-card,.matchup-card,.search-card,.stat-cell,.source-dropdown,.analysis,.analysis-section,.analysis-card,.hero-stats,.statline,.mlb-statline){background:#fff!important;box-shadow:none!important;border-radius:0!important;border-color:var(--tv-rule)!important}
+body.tv-almanac[data-league] main :is(.scoreboard,.verdict-card,.mlb-score-grid) [data-tv-grade]{color:#fff!important}
+body.tv-almanac[data-league] main :is(.analysis,.methodology,.draft-methodology,.article-body) p+a{color:var(--tv-link)!important}
+body.tv-almanac[data-league] main :is(.tv-team-strip,.mlb-team-strip,.nhl-team-strip) a:focus-visible{outline-offset:-3px!important}
+body.tv-almanac[data-league] .site-header{background:linear-gradient(105deg,#45192c,#111114)!important;color:#fff!important}
+body.tv-almanac[data-league] .site-header a{color:#fff!important}
+body.tv-almanac[data-league] :is(.sitewide-footer,.site-footer){background:#f6f4f3!important;color:var(--text)!important;border-color:var(--tv-rule)!important}
+body.tv-almanac[data-league] :is(.sitewide-footer,.site-footer) a{color:var(--tv-link)!important}
+/* Plain links within legacy action bands and list rows. */
+body.tv-almanac[data-league] main a:not([data-tv-grade]){background-image:none!important;background-color:transparent!important;color:var(--tv-link)!important;box-shadow:none!important}
+body.tv-almanac[data-league] main :is(.tile,.trade-card,.nhl-trade-card,.tv-ranking-card,.team-card,.team-tile,.player-card,.mlb-player-tile,.angle-card):hover{background-color:var(--tv-tint)!important}
+body.tv-almanac[data-league] main :is(.tv-ledger-title,.editorial-feature-link,.featured-card,.stat-action){color:var(--tv-ink)!important}
+body.tv-almanac[data-league] main.nba-team-page .team-win-percentage span{color:var(--muted)!important}
+body.tv-almanac[data-league] main.nba-team-page a :is(span,strong,small):not([data-tv-grade]){color:var(--text)!important}
+body.tv-almanac[data-league] main :is(.hero-panel,.trade-hero,.mlb-hero,.page-heading,.article-head,.section-header,.tv-analysis-heading){border-bottom-color:var(--tv-ink)!important}
+body.tv-almanac[data-league] main.home-shell :is(.section-header,.side-section>h2,.hero-panel){border-bottom-color:var(--tv-ink)!important}
+body.tv-almanac[data-league] main.home-shell .editorial-feature{border-top-color:var(--tv-ink)!important}
+body.tv-almanac[data-league] main .trade-assets+.scoreboard{margin-top:0!important;border-top:0!important}
+body.tv-almanac[data-league] main .trade-assets:has(+.scoreboard){margin-bottom:0!important}
+body.tv-almanac[data-league] main :is(.scoreboard,.trade-assets) .team-panel,body.tv-almanac[data-league] main .trade-assets .asset-panel{padding:18px 22px!important}
+body.tv-almanac[data-league] main .scoreboard .team-panel{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px}
+body.tv-almanac[data-league] main .scoreboard .team-panel h2{margin:0!important}
+body.tv-almanac[data-league] main .scoreboard{background:#f8f7f6!important}
+body.tv-almanac[data-league] main :is(.badges,.trade-nav,.mlb-trade-nav) a{border-radius:0!important}
+@media(max-width:540px){body.tv-almanac[data-league] main .scoreboard .team-panel,body.tv-almanac[data-league] main .trade-assets .asset-panel{padding:15px!important}}
+body.tv-almanac[data-league][data-tv-surface] main .team-win-percentage span{color:var(--muted)!important}
+body.tv-almanac[data-league][data-tv-surface] main .team-win-percentage strong{color:var(--binding)!important}
+body.tv-almanac[data-league] main .jump-links a{background:#f4f3f1!important;border-color:var(--tv-rule)!important;color:var(--tv-link)!important}
+body.tv-almanac[data-league][data-tv-surface] main nav a:not([data-tv-grade]){background-color:transparent!important;background-image:none!important;color:var(--tv-link)!important}
+body.tv-almanac[data-league][data-tv-surface] main.nba-team-page a{background-color:transparent!important}
+/* Compact Latest Verdicts ledger, matching the reviewed prototype. */
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact table{min-width:0!important;table-layout:auto!important;border:0!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact th{white-space:nowrap!important;padding:8px 6px!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td{padding:10px 6px!important;vertical-align:middle!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td:nth-child(2){width:43%}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-title{font-size:13px!important;line-height:1.25!important;font-weight:750!important;display:block}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-club{gap:5px;display:flex;align-items:center;white-space:nowrap}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-code{font:11px var(--font-mono)!important;color:var(--muted)!important;white-space:nowrap}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-date{font-size:11px!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-outcome{font-size:11px!important;min-width:65px;white-space:normal}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact [data-tv-grade].tv-ledger-stamp{background:white!important;color:#45192c!important;border:1.5px solid #45192c!important;min-width:30px;min-height:30px;font-size:14px!important;padding:3px!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact [data-tv-grade].tv-ledger-winner{background:#45192c!important;color:#fff!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-club :is(img,.nhl-team-badge,.mlb-mark){width:21px!important;height:21px!important;margin:0!important;filter:none!important}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-grades{max-width:none;display:flex;flex-direction:column;gap:4px}
+@media(max-width:540px){
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px 10px!important;padding:12px 0!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td{padding:0!important;width:auto!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td:nth-child(1){grid-column:1;grid-row:1}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td:nth-child(2){grid-column:1/-1;grid-row:2}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td:nth-child(3){grid-column:1;grid-row:3}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td:nth-child(4){grid-column:2;grid-row:3;text-align:left!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td:nth-child(5){grid-column:2;grid-row:1;text-align:right!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-title{font-size:14px!important}
+}
+/* Exchange boxes: actual team returns, not nested score cards. */
+body.tv-almanac[data-league] main .tv-exchange-wrap{display:block!important;width:100%;min-width:0;margin:8px 0!important}
+body.tv-almanac[data-league] main .tv-exchange{display:grid!important;grid-template-columns:repeat(var(--exchange-columns,2),minmax(0,1fr));border:1px solid #b8b5b1!important;background:#f5f5f3!important;gap:0!important;min-width:0}
+body.tv-almanac[data-league] main .tv-exchange-side{padding:12px!important;border:0!important;border-right:2px solid #17171a!important;min-width:0;background:#f5f5f3!important}
+body.tv-almanac[data-league] main .tv-exchange-side:last-child{border-right:0!important}
+body.tv-almanac[data-league] main .tv-exchange-label{display:block!important;font:700 10px/1.35 var(--font-body)!important;letter-spacing:.055em;text-transform:uppercase;color:#53545a!important;margin-bottom:7px}
+body.tv-almanac[data-league] main .tv-exchange-body{display:flex!important;align-items:flex-start!important;gap:10px!important;justify-content:space-between!important;min-width:0}
+body.tv-almanac[data-league] main .tv-exchange-assets{min-width:0;flex:1;font:700 13px/1.4 var(--font-body)!important;color:#17171a!important;overflow-wrap:anywhere}
+body.tv-almanac[data-league] main .tv-exchange-assets ul{list-style:none!important;padding:0!important;margin:0!important;display:block!important}
+body.tv-almanac[data-league] main .tv-exchange-assets li{margin:0 0 4px!important;padding:0!important;line-height:1.4!important;list-style:none!important;background:none!important;border:0!important}
+body.tv-almanac[data-league] main .tv-exchange-assets small{display:block;font:400 11px/1.3 var(--font-body)!important;color:#53545a!important}
+body.tv-almanac[data-league] main .tv-exchange [data-tv-grade].tv-exchange-stamp{border:1.5px solid #45192c!important;color:#45192c!important;background:#fff!important;min-width:39px;min-height:39px;font:700 19px/1 var(--font-mono)!important;padding:5px!important;align-self:start;flex:none}
+body.tv-almanac[data-league] main .tv-exchange [data-tv-grade].tv-exchange-winner{color:#fff!important;background:#45192c!important}
+body.tv-almanac[data-league] main .tv-exchange-verdict{font:800 12px/1.45 var(--font-body)!important;letter-spacing:.04em!important;text-transform:uppercase;color:#45192c!important;margin:9px 0 0!important}
+body.tv-almanac[data-league] main :is(.tv-ranking-card,.lopsided-card,.trade-card,.nhl-trade-card):has(.tv-exchange) {display:flex!important;flex-direction:column!important;gap:8px!important;min-width:0;border-top:3px solid #45192c!important;background:#fff!important}
+body.tv-almanac[data-league] main :is(.tv-ranking-card,.lopsided-card,.trade-card,.nhl-trade-card):has(.tv-exchange) :is(.tv-rank-read,.read){margin-top:auto!important;color:var(--tv-link)!important}
+body.tv-almanac[data-league] main.home-shell .featured-card .tv-exchange-wrap{margin:12px 0!important}
+body.tv-almanac[data-league] main.home-shell .tv-exchange-side{padding:10px!important}
+@media(max-width:650px){body.tv-almanac[data-league] main .tv-exchange-side{padding:9px!important}body.tv-almanac[data-league] main .tv-exchange-assets{font-size:12px!important}body.tv-almanac[data-league] main .tv-exchange [data-tv-grade].tv-exchange-stamp{min-width:34px;min-height:34px;font-size:17px!important}}
+@media(max-width:390px){body.tv-almanac[data-league] main .tv-exchange-body{gap:5px!important;flex-wrap:wrap!important}body.tv-almanac[data-league] main .tv-exchange-assets{flex:1 0 100%}}
+/* Keep three- and four-club exchanges legible within the curated grid. */
+body.tv-almanac[data-league] main .tv-exchange:has(>.tv-exchange-side:nth-child(3)) .tv-exchange-side{border-bottom:1px solid var(--tv-rule)!important}
+body.tv-almanac[data-league] main .tv-exchange:has(>.tv-exchange-side:nth-child(3)) .tv-exchange-side:nth-child(even){border-right:0!important}
+body.tv-almanac[data-league] main .tv-exchange:has(>.tv-exchange-side:nth-child(3)) .tv-exchange-side:last-child:nth-child(odd){grid-column:1/-1;border-right:0!important}
+body.tv-almanac[data-league] main .tv-exchange-assets li{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+body.tv-almanac[data-league][data-tv-surface=ranking] main :is(.blockbuster-hero,.disaster-hero,.angle-hero){padding:0 0 18px!important;border:0!important;border-bottom:3px solid var(--tv-ink)!important;max-width:none!important}
+body.tv-almanac[data-league][data-tv-surface=ranking] main :is(.blockbuster-hero,.disaster-hero,.angle-hero) h1{font-size:clamp(1.9rem,3.5vw,2.8rem)!important}
+/* Homepage: one real featured exchange from each curated collection. */
+body.tv-almanac[data-league] main.home-shell .tv-angle-previews{display:grid!important;gap:18px!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-preview{border:0!important;border-top:2px solid var(--tv-ink)!important;padding:10px 0 0!important;margin:0!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-preview-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px}
+body.tv-almanac[data-league] main.home-shell .tv-angle-preview-head h3{font-size:15px!important;font-weight:800!important;margin:0!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-preview-head>a{font:700 12px var(--font-body)!important;color:var(--tv-link)!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example{display:block!important;margin-top:8px!important;text-decoration:none!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example h4{font-size:14px!important;font-weight:750!important;margin:0 0 6px!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example:hover h4{text-decoration:underline}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example .tv-exchange-side{padding:9px!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example .tv-exchange-assets{font-size:12px!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example .tv-exchange-label{font-size:9px!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example .tv-exchange-stamp{min-width:30px!important;min-height:30px!important;font-size:15px!important;padding:3px!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-example .tv-exchange-verdict{font-size:11px!important}
+body.tv-almanac[data-league] main.home-shell .tv-angle-open{font:700 11px var(--font-body)!important;color:var(--tv-link)!important;display:block!important}
+/* Methodology belongs after all editorial and archive content. */
+body.tv-almanac[data-league] main.home-shell .home-card>.method-strip{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important;gap:20px!important;border-top:2px solid var(--tv-ink)!important;padding:18px 0!important;margin:10px 0 16px!important;align-items:start!important}
+body.tv-almanac[data-league] main.home-shell .home-card>.method-strip h2{font-size:19px!important;margin:4px 0!important}
+body.tv-almanac[data-league] main.home-shell .home-card>.method-strip p{font-size:14px!important;line-height:1.5!important}
+@media(max-width:650px){body.tv-almanac[data-league] main.home-shell .home-card>.method-strip{grid-template-columns:1fr!important;gap:8px!important}}
+/* Align every logo, abbreviation and grade to stable ledger columns. */
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-club{display:grid!important;grid-template-columns:22px 25px 32px!important;gap:5px!important;align-items:center!important;justify-content:start!important;width:89px!important;max-width:100%;min-width:0}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-club>:is(img,.team-badge,.nhl-team-badge,.expansion-mark){grid-column:1;grid-row:1;width:22px!important;height:22px!important;margin:0!important;justify-self:center}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-club .tv-ledger-code{grid-column:2;grid-row:1;text-align:left;min-width:0;width:25px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.tv-almanac[data-league] main.home-shell .tv-ledger-compact .tv-ledger-club [data-tv-grade].tv-ledger-stamp{grid-column:3;grid-row:1;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important;box-sizing:border-box!important;justify-self:start;padding:0!important}
+@media(min-width:541px){
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact table{table-layout:fixed!important;min-width:0!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact th:nth-child(1){width:66px}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact th:nth-child(2),body.tv-almanac[data-league] main.home-shell .tv-ledger-compact td:nth-child(2){width:auto!important}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact th:nth-child(3),body.tv-almanac[data-league] main.home-shell .tv-ledger-compact th:nth-child(4){width:103px}
+ body.tv-almanac[data-league] main.home-shell .tv-ledger-compact th:nth-child(5){width:96px}
+}
+/* Optically equal current-team marks: hockey SVGs are wider than cap art. */
+body.tv-almanac[data-league="nhl"] main.home-shell .nhl-team-strip-list .nhl-team-badge{width:35px!important;height:35px!important;flex:0 0 35px!important}
+body.tv-almanac[data-league="nhl"] main.home-shell .nhl-team-strip-list .nhl-team-badge img{width:35px!important;height:35px!important;max-width:none!important;object-fit:contain!important}
+body.tv-almanac[data-league="nhl"] main.home-shell .nhl-team-strip-list a{padding:0!important}
+body.tv-almanac[data-league] main .draft-trade-panel{border:1px solid var(--tv-rule)!important;background:#f4f3f1!important;color:var(--tv-ink)!important;padding:14px!important;margin:16px 0!important;border-radius:0!important}
+body.tv-almanac[data-league] main .draft-trade-panel h2{font-size:1.15rem!important;margin:0 0 8px!important;color:var(--tv-ink)!important}
+body.tv-almanac[data-league] main .draft-trade-panel .draft-trade-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+body.tv-almanac[data-league] main .draft-trade-panel .draft-trade-grid a{display:inline-flex!important;align-items:center!important;flex-flow:row wrap!important;gap:6px!important;max-width:100%!important;padding:8px 12px!important;border:1px solid var(--tv-rule)!important;background:#fff!important;color:var(--tv-link)!important;font-size:.9rem!important;font-weight:700!important;border-radius:0!important}
+body.tv-almanac[data-league] main .draft-trade-panel .draft-trade-grid [data-tv-grade]{min-width:29px;min-height:29px;padding:4px!important;font-size:1rem!important}
+body.tv-almanac[data-league] main .draft-trade-panel .draft-trade-grid a:hover{background:#f8f7f6!important;text-decoration:underline}
+/* Legacy team-to-team comparison counters use unclassed child boxes. */
+body.tv-almanac[data-league] main .matchup-record>div{background:#f4f3f1!important;background-image:none!important;border:1px solid var(--tv-rule)!important;border-radius:0!important;box-shadow:none!important;color:var(--tv-ink)!important}
+body.tv-almanac[data-league] main .matchup-record>div>strong{color:var(--tv-ink)!important;font-family:var(--font-mono)!important}
+body.tv-almanac[data-league] main .matchup-record>div>span{color:var(--muted)!important}
+
+/* Balanced editorial homepage rows */
+body.tv-almanac[data-league] main.home-shell .home-primary-grid{padding-bottom:12px!important;align-items:start}
+body.tv-almanac[data-league] main.home-shell .home-secondary-grid{padding-top:12px!important;align-items:start}
+body.tv-almanac[data-league] main.home-shell .home-discovery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding:18px 0 25px;margin:0;min-width:0}
+body.tv-almanac[data-league] main.home-shell .home-discovery-angles,
+body.tv-almanac[data-league] main.home-shell .home-discovery-archive{grid-column:1/-1;min-width:0}
+body.tv-almanac[data-league] main.home-shell .home-discovery .section-block{min-width:0}
+@media(min-width:851px){
+ body.tv-almanac[data-league] main.home-shell .home-secondary-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important}
+ body.tv-almanac[data-league] main.home-shell .home-discovery .tv-angle-previews{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ body.tv-almanac[data-league] main.home-shell .home-discovery .tv-angle-preview{min-width:0}
+ body.tv-almanac[data-league] main.home-shell .home-discovery .angle-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ body.tv-almanac[data-league] main.home-shell .home-no-editorial .player-list :is(a,.player-row){padding:6px 0!important;min-height:0!important}
+ body.tv-almanac[data-league] main.home-shell .home-no-editorial .player-list :is(a,.player-row)>span{display:flex!important;align-items:center;flex-wrap:wrap;gap:3px 6px}
+ body.tv-almanac[data-league] main.home-shell .home-no-editorial .player-list small{display:inline!important;margin:0!important}
+ body.tv-almanac[data-league] main.home-shell .home-no-editorial .player-list{gap:0!important}
+}
+@media(max-width:850px){
+ body.tv-almanac[data-league] main.home-shell .home-discovery{grid-template-columns:minmax(0,1fr);gap:25px}
+ body.tv-almanac[data-league] main.home-shell .home-discovery .tv-angle-previews{display:block!important}
+}
+
+/* Compact draft editorial feature */
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact{background:#fff!important;border:0!important;border-top:3px solid var(--tv-ink)!important;border-bottom:1px solid var(--tv-rule)!important;border-radius:0!important;padding:12px 0!important;margin:0 0 24px!important;box-shadow:none!important}
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-link{display:grid!important;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:center}
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact img{width:100%;height:auto;min-height:0!important;aspect-ratio:1200/630}
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-copy{padding:4px 0!important}
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-copy h2{margin:5px 0!important;font-size:clamp(1.35rem,2.4vw,1.85rem)!important;line-height:1.13}
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .label{color:var(--muted)!important;font-size:11px!important;text-align:left}
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .read-link{color:var(--tv-link)!important}
+body.tv-almanac[data-league] main .draft-editorial-feature{margin:22px 0 0}
+@media(max-width:640px){body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-link{grid-template-columns:minmax(0,1fr)!important;gap:10px}}
+
+/* Both editorial stories belong beside the latest verdicts. */
+body.tv-almanac[data-league] main.home-shell .home-secondary-editorial{margin:0!important;min-width:0}
+body.tv-almanac[data-league] main.home-shell .home-secondary-editorial .editorial-feature.tv-editorial-compact{margin:0!important;padding:14px 0!important;border-top:1px solid var(--tv-rule)!important;border-bottom:0!important}
+body.tv-almanac[data-league] main.home-shell .home-secondary-editorial .editorial-feature-link{grid-template-columns:minmax(0,36%) minmax(0,1fr)!important;gap:12px;align-items:start}
+body.tv-almanac[data-league] main.home-shell .home-secondary-editorial .editorial-feature-copy h2{font-size:clamp(1.05rem,1.6vw,1.35rem)!important;margin:4px 0!important;line-height:1.16!important}
+body.tv-almanac[data-league] main.home-shell .home-secondary-editorial .editorial-feature-copy p:not(.label){display:none}
+body.tv-almanac[data-league] main.home-shell .home-secondary-editorial .editorial-feature-copy{padding:0!important}
+body.tv-almanac[data-league] main.home-shell .home-secondary-editorial .editorial-feature-copy .read-link{margin-top:7px}
+
+/* Final editorial hierarchy and mobile placement. */
+body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col{gap:7px!important}
+body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col:has(.home-secondary-editorial)>.editorial-feature .editorial-feature-copy p:not(.label){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:850px){
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col{grid-row:1;gap:6px!important}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .main-col{grid-row:2}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col>.editorial-feature .editorial-feature-link{display:grid!important;grid-template-columns:minmax(0,36%) minmax(0,1fr)!important;gap:12px;align-items:start}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col>.editorial-feature .editorial-feature-copy{padding:0!important}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col>.editorial-feature .editorial-feature-copy h2{font-size:clamp(1.12rem,3.2vw,1.6rem)!important;line-height:1.15!important}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col>.editorial-feature .editorial-feature-copy p:not(.label){display:none!important}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col .editorial-feature .read-link{margin-top:7px}
+}

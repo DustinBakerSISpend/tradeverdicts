@@ -4,7 +4,7 @@ const graded=stats.wins+stats.losses+stats.even;
 const percentage=graded?((stats.wins+stats.even/2)/graded*100).toFixed(1)+"%":"—";
 ---
 <div class="team-win-percentage" data-win-percentage={percentage} title="Wins plus half of even trades, divided by wins, losses and even trades. Ungraded trades are excluded.">
- <span>Trade win percentage</span><strong>{percentage}</strong>
+ <span style="color:#53545a!important">Trade win percentage</span><strong style="color:#45192c!important;font-family:var(--font-mono)!important">{percentage}</strong>
 </div>
 <style>
  .team-win-percentage{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 3px 0;color:var(--muted);font-size:.77rem;font-weight:700}
