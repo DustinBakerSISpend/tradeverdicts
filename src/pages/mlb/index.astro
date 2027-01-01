@@ -4,7 +4,7 @@ import TradeExchange from "../../components/TradeExchange.astro";
 import RecentVerdictLedger from "../../components/RecentVerdictLedger.astro";
 import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import {expansionReady,expansionIndex} from "../../lib/draft/expansion.js";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EditorialFeature from "../../components/EditorialFeature.astro";
@@ -172,7 +172,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
                     return (
                       <span class={!featuredTrade.complete ? "team-chip" : isWinner ? "team-chip winner" : "team-chip loser"}>
                         <MlbTeamBadge teamSlug={team} teamLabel={formatTeamName(team,featuredTrade)} />{formatTeamName(team,featuredTrade)}
-                        {publicGrade(grade)&&<b data-tv-grade={grade}>{grade}</b>}
+                        <b data-tv-grade={tradeGradeLabel(grade)}>{tradeGradeLabel(grade)}</b>
                       </span>
                     );
                   })}

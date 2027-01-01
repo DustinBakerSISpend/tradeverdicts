@@ -1,5 +1,5 @@
 ---
-import {publicGrade} from "../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../utils/publicGrade.mjs";
 const {
   date,
   title,
@@ -21,8 +21,8 @@ const {
     <span class="verdict">{verdict}</span>
 
     <div class="grades">
-      {publicGrade(gradeA)&&<span data-tv-grade={gradeA}>{gradeA}</span>}
-      {publicGrade(gradeB)&&<span data-tv-grade={gradeB}>{gradeB}</span>}
+      <span data-tv-grade={tradeGradeLabel(gradeA)}>{tradeGradeLabel(gradeA)}</span>
+      <span data-tv-grade={tradeGradeLabel(gradeB)}>{tradeGradeLabel(gradeB)}</span>
     </div>
   </div>
 </article>

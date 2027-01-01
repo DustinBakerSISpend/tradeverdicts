@@ -1,6 +1,6 @@
 ---
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
 import TeamLabel from "../../components/TeamLabel.astro";
@@ -646,7 +646,7 @@ const tradeCards = [...relatedTrades].sort(
                       <a href={getTeamHref(entry.team)}>
                         {hasTradeLogo(card.trade, entry.team) && <TeamLogo league="nfl" teamSlug={entry.team} season={card.trade.season} />}{historicalTeamName(card.trade,entry.team)}
                       </a>
-                      {publicGrade(entry.grade)&&<strong data-tv-grade={entry.grade}>{entry.grade}</strong>}
+                      <strong data-tv-grade={tradeGradeLabel(entry.grade)}>{tradeGradeLabel(entry.grade)}</strong>
                     </div>
                   ))}
                 </div>

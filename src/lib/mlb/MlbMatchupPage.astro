@@ -1,5 +1,5 @@
 ---
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MlbTeamBadge from "../../components/MlbTeamBadge.astro";
@@ -56,7 +56,7 @@ const assetType=t=>({"ptbnl":"Player to be named","cash":"Cash","player":"Player
    <h3>{t.teams.filter(k=>keys.includes(rawArchiveKey(t,k))&&eraMark(t,k)).map(k=><MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>)} {t.headline}</h3>
    <div class="matchup-breakdown">
     {t.teams.length>2&&<p class="multi-team-note">Multi-team trade: all participating teams are shown.</p>}
-    <div class="matchup-grades" aria-label="Trade grades">{t.teams.map(k=><div class="matchup-grade" data-grade-team={k}><div>{eraMark(t,k)&&<MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>} {label(t,k)}</div>{publicGrade(displayGrade(t.grades[k]))&&<strong data-tv-grade={displayGrade(t.grades[k])}>{displayGrade(t.grades[k])}</strong>}</div>)}</div>
+    <div class="matchup-grades" aria-label="Trade grades">{t.teams.map(k=><div class="matchup-grade" data-grade-team={k}><div>{eraMark(t,k)&&<MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>} {label(t,k)}</div><strong data-tv-grade={tradeGradeLabel(displayGrade(t.grades[k]))}>{tradeGradeLabel(displayGrade(t.grades[k]))}</strong></div>)}</div>
     <div class="matchup-assets" aria-label="Assets received by team">{t.teams.map(k=><section class="matchup-asset-panel" data-receiving-team={k}><h4>{eraMark(t,k)&&<MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>} {label(t,k)} received</h4>{t.assets.some(a=>a.toTeam===k)?<ul>{t.assets.filter(a=>a.toTeam===k).map(a=><li><span class="asset-kind">{assetType(a.type)}</span>{a.asset}{a.selectedPlayer&&" (later selected "+a.selectedPlayer+")"}</li>)}</ul>:<p>No itemized return is established in the available record.</p>}</section>)}</div>
    </div>
    <a class="trade-detail-link" href={tradePath(t)}>Read the full trade verdict &rarr;</a>

@@ -5,7 +5,7 @@ import RecentVerdictLedger from "../../components/RecentVerdictLedger.astro";
 import {mergeDraftDirectoryRows} from "../../lib/draft/player-integration.js";
 import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import { isMlbPublicFacing } from "../../lib/mlb/launch-controls.mjs";
 import { isNhlVisible } from "../../lib/nhl/launch-controls.mjs";
 import { isActiveNbaTrade } from "../../lib/nba/archive-suppression.mjs";
@@ -271,7 +271,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
                     return (
                       <span class={isWinner ? "team-chip winner" : "team-chip loser"}>
                         {launchPolicy.publicFacing && hasFeaturedLogo(featuredTrade, team) && <TeamLogo league="nba" teamSlug={team} season={logoTradeSeason(featuredTrade, team)} />}{formatTeamName(team)}
-                        {publicGrade(grade)&&<b data-tv-grade={grade}>{grade}</b>}
+                        <b data-tv-grade={tradeGradeLabel(grade)}>{tradeGradeLabel(grade)}</b>
                       </span>
                     );
                   })}

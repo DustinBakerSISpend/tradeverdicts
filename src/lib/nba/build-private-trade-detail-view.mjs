@@ -978,7 +978,6 @@ export function buildPrivateTradeDetailView({ trade, model }) {
   );
 
   const explicitGradePanels = teamCards
-    .filter((team) => Boolean(team.grade))
     .map((team) => ({
       type: "team",
       name: team.name,

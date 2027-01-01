@@ -249,8 +249,8 @@ const teamOptions = CURRENT_NFL_TEAMS.map(
             .map((team) => teamLogoPrefix(trade, team) + escapeHtml(teamNameBySlug.get(team) || team))
             .join(" · ");
 
-          const gradeA = trade.grades?.[teamA] || "—";
-          const gradeB = trade.grades?.[teamB] || "—";
+          const gradeA = /^[A-F](?:[+-])?$/.test(trade.grades?.[teamA]||"")?trade.grades[teamA]:"N/A";
+          const gradeB = /^[A-F](?:[+-])?$/.test(trade.grades?.[teamB]||"")?trade.grades[teamB]:"N/A";
 
           return `
             <article class="trade-result">
@@ -267,11 +267,11 @@ const teamOptions = CURRENT_NFL_TEAMS.map(
               <div class="grade-grid">
                 <div>
                   <span>${teamLogoPrefix(trade, teamA)}${escapeHtml(teamAName)}</span>
-                  ${/^[A-F](?:[+-])?$/.test(gradeA)? `<strong data-tv-grade="${escapeHtml(gradeA)}">${escapeHtml(gradeA)}</strong>` : ""}
+                  <strong data-tv-grade="${escapeHtml(gradeA)}">${escapeHtml(gradeA)}</strong>
                 </div>
                 <div>
                   <span>${teamLogoPrefix(trade, teamB)}${escapeHtml(teamBName)}</span>
-                  ${/^[A-F](?:[+-])?$/.test(gradeB)? `<strong data-tv-grade="${escapeHtml(gradeB)}">${escapeHtml(gradeB)}</strong>` : ""}
+                  <strong data-tv-grade="${escapeHtml(gradeB)}">${escapeHtml(gradeB)}</strong>
                 </div>
               </div>
 

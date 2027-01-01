@@ -21,7 +21,7 @@ for(const [league,pre,teamCount] of leagues){
  const primary=h.slice(primaryStart,primaryEnd);
  const editorialRoutes={nfl:["/nfl/articles/biggest-nfl-trades-since-2015/","/nfl/articles/best-nfl-team-draft-classes-since-2000/"],nba:["/nba/articles/anthony-davis-trade-early-grades/","/nba/articles/biggest-nba-trades-since-2000/"],mlb:["/mlb/articles/biggest-mlb-trades-since-2015/"],nhl:["/nhl/articles/biggest-nhl-trades-since-2000/"]}[league];
  for(const route of editorialRoutes){assert(primary.includes('href="'+route+'"'),name+" editorial missing from top "+route);const articleHtml=read(route);assert(articleHtml.includes('max-image-preview:large'),route+" large image preview missing");assert(/<article\b/i.test(articleHtml),route+" article content missing");}
- if(league==="nba"){assert((primary.match(/\(reported\)/gi)||[]).length>=1,"NBA reported deals need visible labels");assert(h.includes("Reported agreement"),"Featured NBA agreement is not yet official");}
+ if(league==="nba"){const davis=JSON.parse(fs.readFileSync(path.join(root,"src/data/nba/trades.json"),"utf8")).find(t=>t.slug==="anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29");assert.equal(davis.auditMetadata.transactionStatus,"completed");assert.equal(davis.tradeDate,"2026-12-31");assert(!primary.includes("Reported agreement"),"Completed Davis trade shown as reported");assert(primary.includes("Warriors Win"),"NBA featured verdict must agree with trade grades");}
  const side=h.lastIndexOf("</aside>"),method=h.indexOf('class="method-strip'),footer=h.indexOf('class="home-footer');
  assert(side>=0&&method>side&&footer>method,name+" methodology placement");
  const strip=h.match(/<ul\b[^>]*\bclass=["'][^"']*team-strip-list[^"']*["'][^>]*>[\s\S]*?<\/ul>/i)?.[0];

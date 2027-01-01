@@ -693,6 +693,7 @@ function resolveTradeOutcome({
     trade,
     tradeTeams,
   );
+  if (gradeOutcome === "unknown") return { outcome: "unknown", method: "canonical-ungraded", explicit: false, sourceOwnerInference };
   const explicitTradeOwner =
     context.resolveRecordOwner(trade, tradeTeams) ??
     sourceOwnerInference.ownerSlug;

@@ -6,6 +6,7 @@ import trades from "../../../data/nba/trades.json";
 import players from "../../../data/nba/players.json";
 import teams from "../../../data/nba/teams.json";
 import PublicNbaPage from "../../../lib/nba/PublicNbaPage.astro";
+import { NBA_LAUNCH_CONTROLS } from "../../../lib/nba/launch-controls.mjs";
 import { buildPrivateRouteModels } from "../../../lib/nba/build-private-route-models.mjs";
 import { buildPrivatePageRenderContext } from "../../../lib/nba/build-private-page-render-context.mjs";
 
@@ -40,4 +41,4 @@ const ambiguous=ambiguousDraftPlayer("nba",Astro.params.slug);
 const profile=model&&draftPlayerProfile("nba",Astro.params.slug);
 const enhanced=profile&&!model.nonPlayerAsset?{...model,title:profile.name+" NBA Draft Grades and Trade History | TradeVerdicts",description:profile.name+" NBA draft grades, team classes and related trade verdicts."}:model;
 ---
-{ambiguous?<AmbiguousDraftPlayer sport="nba" group={ambiguous}/>:draftOnlyProfile?<DraftOnlyPlayerProfile sport="nba" profile={draftOnlyProfile}/>:<PublicNbaPage model={enhanced} {renderedLinks} />}
+{ambiguous?<AmbiguousDraftPlayer sport="nba" group={ambiguous} robots={NBA_LAUNCH_CONTROLS.nbaPublicEnabled?"noindex,follow":"noindex,nofollow"}/>:draftOnlyProfile?<DraftOnlyPlayerProfile sport="nba" profile={draftOnlyProfile}/>:<PublicNbaPage model={enhanced} {renderedLinks} />}

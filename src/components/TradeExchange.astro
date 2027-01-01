@@ -1,5 +1,5 @@
 ---
-import {publicGrade} from "../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../utils/publicGrade.mjs";
 import {cleanReaderCopy} from "../utils/readerCopy.mjs";
 const {trade, entries, label, verdict, league="nfl", limit=3, provisional=false}=Astro.props;
 const keys=entries?.some(e=>e.synthetic)?entries.map(e=>e.team):[...new Set([...(trade?.teams||[]),...(entries||[]).map(e=>e.team)])];
@@ -11,7 +11,7 @@ const sides=keys.map(k=>{
  const grade=supplied?e?.grade:trade?.grades?.[k];
  const assets=Array.isArray(trade?.assetsReceived?.[k])?trade.assetsReceived[k]:Array.isArray(trade?.assets)?trade.assets.filter(a=>a.toTeam===k):[];
  const names=assets.map(a=>typeof a==="string"?a:typeof a.displayText==="string"?a.displayText:typeof a.asset==="string"?a.asset:typeof a.label==="string"?a.label:typeof a.playerName==="string"?a.playerName:"").map(cleanReaderCopy).filter(Boolean);
- return {key:k,name,grade:publicGrade(grade)?grade:null,names:[...new Set(names)]};
+ return {key:k,name,grade:tradeGradeLabel(grade),names:[...new Set(names)]};
 });
 const scale="F D- D D+ C- C C+ B- B B+ A- A A+".split(" ");
 const grades=sides.map(s=>({...s,rank:scale.indexOf(s.grade)}));
@@ -22,7 +22,9 @@ const rawVerdict=String(verdict||trade?.verdict||"").trim();
 const officialShort=rawVerdict.length<=100&&/\b(?:win|wins|edge|even|tie|draw)\b/i.test(rawVerdict)?rawVerdict:"";
 const even=/^(?:even|tie|draw)\b/i.test(officialShort);
 const clearWinner=winners.length===1&&!even?winners[0]:null;
-const reported=trade?.recentProvisional===true||/reported.agreement/i.test(trade?.importReviewStatus||trade?.reviewStatus||"");
+const transactionStatus=String(trade?.auditMetadata?.transactionStatus||"");
+const reported=/^(?:reported-agreement|reported-only|rumored|agreed-not-final|proposed)$/i.test(transactionStatus)||(!transactionStatus&&/reported.agreement/i.test(trade?.importReviewStatus||trade?.reviewStatus||""));
+const early=provisional||trade?.recentProvisional===true;
 const displayVerdict=complete?(officialShort|| (clearWinner?clearWinner.name+" win":winners.length===grades.length?"Even trade":"Top grade shared by "+winners.map(s=>s.name).join(" and "))):"";
 ---
 {sides.length>0&&<div class="tv-exchange-wrap">
@@ -36,9 +38,9 @@ const displayVerdict=complete?(officialShort|| (clearWinner?clearWinner.name+" w
       {s.names.length>limit&&<small>+ {s.names.length-limit} more in full analysis</small>}
       </>:<span>See full trade details</span>}
     </div>
-    {s.grade&&<b class:list={["tv-exchange-stamp",clearWinner?.key===s.key&&"tv-exchange-winner"]} data-tv-grade={s.grade}>{s.grade}</b>}
+    <b class:list={["tv-exchange-stamp",clearWinner?.key===s.key&&"tv-exchange-winner"]} data-tv-grade={s.grade}>{s.grade}</b>
   </div>
  </div>)}
  </div>
- {displayVerdict&&<p class="tv-exchange-verdict">{reported?"Reported deal | Early verdict:":provisional?"Early verdict:":"Verdict:"} {displayVerdict}</p>}
+ {displayVerdict&&<p class="tv-exchange-verdict">{reported?"Reported deal | Early verdict:":early?"Early verdict:":"Verdict:"} {displayVerdict}</p>}
 </div>}

@@ -5,7 +5,7 @@ import NhlTeamBadge from "./NhlTeamBadge.astro";
 import nbaTeams from "../data/nba/teams.json";
 import nhlTeams from "../data/nhl/teams.json";
 import {mlbTeamBadge} from "../lib/mlb/build-homepage-model.mjs";
-import {publicGrade} from "../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../utils/publicGrade.mjs";
 const {rows=[],league="nfl"}=Astro.props;
 const nflCodes={"arizona-cardinals":"ARI","atlanta-falcons":"ATL","baltimore-ravens":"BAL","buffalo-bills":"BUF","carolina-panthers":"CAR","chicago-bears":"CHI","cincinnati-bengals":"CIN","cleveland-browns":"CLE","dallas-cowboys":"DAL","denver-broncos":"DEN","detroit-lions":"DET","green-bay-packers":"GB","houston-texans":"HOU","indianapolis-colts":"IND","jacksonville-jaguars":"JAX","kansas-city-chiefs":"KC","las-vegas-raiders":"LV","los-angeles-chargers":"LAC","los-angeles-rams":"LAR","miami-dolphins":"MIA","minnesota-vikings":"MIN","new-england-patriots":"NE","new-orleans-saints":"NO","new-york-giants":"NYG","new-york-jets":"NYJ","philadelphia-eagles":"PHI","pittsburgh-steelers":"PIT","san-francisco-49ers":"SF","seattle-seahawks":"SEA","tampa-bay-buccaneers":"TB","tennessee-titans":"TEN","washington-commanders":"WAS"};
 const code=g=>league==="nfl"?nflCodes[g.team]||g.teamName:league==="mlb"?mlbTeamBadge(g.team)||g.teamName:(league==="nba"?nbaTeams:nhlTeams).find(t=>t.slug===g.team)?.abbreviation||g.teamName;
@@ -34,10 +34,10 @@ const multi=rows.some(r=>r.grades.length>2);
   <tbody>{rows.map(row=><tr>
     <td class="tv-ledger-date"><time datetime={row.date} title={row.dateLabel}>{shortDate(row)}</time></td>
     <td><a class="tv-ledger-title" href={row.href} title={row.title}>{shortTitle(row)}</a></td>
-    {[row.grades.slice(0,1),row.grades.slice(1)].map(group=><td><div class="tv-ledger-grades">{group.map(g=><span class="tv-ledger-club" title={g.teamName} aria-label={g.teamName+(publicGrade(g.grade)?" grade "+g.grade:"")}>
+    {[row.grades.slice(0,1),row.grades.slice(1)].map(group=><td><div class="tv-ledger-grades">{group.map(g=><span class="tv-ledger-club" title={g.teamName} aria-label={g.teamName+" grade "+tradeGradeLabel(g.grade)}>
       {league==="mlb"?<MlbTeamBadge teamSlug={g.team} teamLabel={g.teamName}/>:league==="nhl"?<NhlTeamBadge teamSlug={g.team} teamLabel={g.teamName}/>:<TeamLogo league={league} teamSlug={g.team} season={g.season||Number(row.date?.slice(0,4))}/>}
       <span class="tv-ledger-code">{code(g)}</span>
-      {publicGrade(g.grade)&&<strong class:list={["tv-ledger-stamp",g.team===winner(row)&&"tv-ledger-winner"]} data-tv-grade={g.grade}>{g.grade}</strong>}
+      <strong class:list={["tv-ledger-stamp",g.team===winner(row)&&"tv-ledger-winner"]} data-tv-grade={tradeGradeLabel(g.grade)}>{tradeGradeLabel(g.grade)}</strong>
     </span>)}</div></td>)}
     <td class="tv-ledger-outcome" title={row.provisional?"Early verdict based on the current team grades: "+shortVerdict(row):row.verdict}>{shortVerdict(row)}</td>
   </tr>)}</tbody>

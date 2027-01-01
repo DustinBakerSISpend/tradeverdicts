@@ -1,6 +1,6 @@
 ---
 import TradeExchange from "../../components/TradeExchange.astro";
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
 import {displayTeam,formatDate,gradeClass,teamMap} from "./model.mjs";
 import {sameEraName} from "../../utils/archiveDiscovery.mjs";
@@ -13,7 +13,7 @@ const excerpt=fullCopy.length<=limit?fullCopy:fullCopy.slice(0,limit).replace(/\
 ---
 <a class:list={["nhl-trade-card",featured&&"featured"]} href={"/nhl/trades/"+trade.slug+"/"}>
  <div class="top"><time datetime={trade.date}>{formatDate(trade.date)}</time>{trade.blockbuster&&<span>Blockbuster</span>}</div>
- {!ranked&&<div class="trade-clubs">{trade.teams.map(k=><span class="club">{sameEraName(teamMap.get(k)?.name,displayTeam(k,trade))&&<NhlTeamBadge teamSlug={k} teamLabel={teamMap.get(k)?.name}/>}<span>{displayTeam(k,trade)}</span>{publicGrade(trade.grades[k])&&<b class:list={["grade",gradeClass(trade.grades[k])]} aria-label={displayTeam(k,trade)+" grade "+trade.grades[k]} data-tv-grade={trade.grades[k]}>{trade.grades[k]}</b>}</span>)}</div>}
+ {!ranked&&<div class="trade-clubs">{trade.teams.map(k=><span class="club">{sameEraName(teamMap.get(k)?.name,displayTeam(k,trade))&&<NhlTeamBadge teamSlug={k} teamLabel={teamMap.get(k)?.name}/>}<span>{displayTeam(k,trade)}</span><b class:list={["grade",gradeClass(tradeGradeLabel(trade.grades?.[k]))]} aria-label={displayTeam(k,trade)+" grade "+tradeGradeLabel(trade.grades?.[k])} data-tv-grade={tradeGradeLabel(trade.grades?.[k])}>{tradeGradeLabel(trade.grades?.[k])}</b></span>)}</div>}
  <h3>{cleanReaderHeading(trade.headline)}</h3>
  {ranked&&<TradeExchange {trade} league="nhl" label={k=>displayTeam(k,trade)}/>}
  {!compact&&<p>{excerpt}</p>}

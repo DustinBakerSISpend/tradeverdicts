@@ -1,5 +1,5 @@
 ---
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
 import ExpansionTradeDraftLinks from "../../components/ExpansionTradeDraftLinks.astro";
 import {tradeSourceLinks} from "../../utils/tradeSources.mjs";
@@ -54,7 +54,7 @@ const relatedReason=t=>{
   <section class="scoreboard" aria-label="Trade grades" style={"--team-columns:"+trade.teams.length}>
     {trade.teams.map(team=><div class="team-panel" data-grade-team={team}>
       <h2><a href={teamHref(team)}><NhlTeamBadge teamSlug={team} teamLabel={teamName(team)}/>{teamName(team)}</a></h2>
-      {publicGrade(trade.grades[team])&&<div class:list={["grade",["D","F"].includes(trade.grades[team]?.[0])&&"bad",trade.grades[team]==="N/A"&&"neutral"]} data-grade data-tv-grade={trade.grades[team]}>{trade.grades[team]}</div>}
+      <div class:list={["grade",["D","F"].includes(trade.grades?.[team]?.[0])&&"bad",tradeGradeLabel(trade.grades?.[team])==="N/A"&&"neutral"]} data-grade data-tv-grade={tradeGradeLabel(trade.grades?.[team])}>{tradeGradeLabel(trade.grades?.[team])}</div>
     </div>)}
   </section>
   <section class="analysis tv-analysis-card-panel" data-tv-analysis-layout="cards">

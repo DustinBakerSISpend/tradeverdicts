@@ -7,7 +7,7 @@ import TradeExchange from "../../components/TradeExchange.astro";
 import RecentVerdictLedger from "../../components/RecentVerdictLedger.astro";
 import {nhlDraftDirectory} from "../draft/nhl-directory.js";
 import {draftEnabled,hasDraftFeature} from "../draft/release-gate.mjs";
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import {expansionReady,expansionIndex} from "../draft/expansion.js";
 import NhlTeamBadge from "../../components/NhlTeamBadge.astro";
 import {teams,model,playerMap,displayTeam,formatDate,gradeOrder,isGrade,gradeClass} from "./model.mjs";
@@ -169,7 +169,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
                     return (
                       <span class={!featuredTrade.complete || !getWinnerSlug(featuredTrade) ? "team-chip" : isWinner ? "team-chip winner" : "team-chip loser"}>
                         <NhlTeamBadge teamSlug={team} teamLabel={formatTeamName(team,featuredTrade)} />{formatTeamName(team,featuredTrade)}
-                        {publicGrade(grade)&&<b data-tv-grade={grade}>{grade}</b>}
+                        <b data-tv-grade={tradeGradeLabel(grade)}>{tradeGradeLabel(grade)}</b>
                       </span>
                     );
                   })}

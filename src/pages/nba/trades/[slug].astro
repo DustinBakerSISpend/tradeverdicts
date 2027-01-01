@@ -36,7 +36,7 @@ const slug = model.path.split("/").filter(Boolean).at(-1);
 const enhance = model?.privacy?.publishStatus === "public" && model?.privacy?.indexEligible === true && model?.privacy?.publicationReady === true && Object.hasOwn(logoLaunchLedger.tradeRoutes, slug);
 ---
 {row?.archiveWithdrawn === true ? (
-  <BaseLayout title="NBA trade record withdrawn | TradeVerdicts" description="A previous transaction listing was withdrawn after review." navigationContext="nba" indexEligible={false} adEligible={false} robots="noindex,follow">
+  <BaseLayout title="NBA trade record withdrawn | TradeVerdicts" description="A previous transaction listing was withdrawn after review." navigationContext="nba" indexEligible={false} adEligible={false} robots={model.privacy.publicFacing?"noindex,follow":"noindex,nofollow"}>
     <main><section class="trade-hero"><h1>NBA trade record withdrawn</h1><p>{row.withdrawalReason || "The evidence does not establish this as a separate NBA trade."}</p><p><a href="/nba/trades/">Browse NBA trade history</a></p></section></main>
   </BaseLayout>
 ) : enhance ? <PublicNbaPage {model} {renderedLinks} /> : <PrivateNbaPage {model} {renderedLinks} />}

@@ -1,5 +1,5 @@
 ---
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import "../../styles/surface-design.css";
 import "../../styles/almanac.css";
 import SiteHeader from "../../components/SiteHeader.astro";
@@ -377,9 +377,9 @@ const showFilter = renderedLinks.length > 16;
                   {panel.subtitle && (
                     <p class="grade-scope">{panel.subtitle}</p>
                   )}
-                  {publicGrade(panel.grade)&&<div class={`grade grade-${panel.gradeTone}`} data-tv-grade={panel.grade}>
-                    {panel.grade}
-                  </div>}
+                  <div class={`grade grade-${panel.gradeTone}`} data-tv-grade={tradeGradeLabel(panel.grade)}>
+                    {tradeGradeLabel(panel.grade)}
+                  </div>
                 </div>
               ))}
             </section>

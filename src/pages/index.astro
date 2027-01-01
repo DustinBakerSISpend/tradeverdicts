@@ -5,7 +5,7 @@ import RecentVerdictLedger from "../components/RecentVerdictLedger.astro";
 import {mergeDraftDirectoryRows} from "../lib/draft/player-integration.js";
 import {draftEnabled,hasDraftFeature} from "../lib/draft/release-gate.mjs";
 import {cleanReaderCopy} from "../utils/readerCopy.mjs";
-import {publicGrade} from "../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../utils/publicGrade.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { isMlbPublicFacing } from "../lib/mlb/launch-controls.mjs";
 import { isNhlVisible } from "../lib/nhl/launch-controls.mjs";
@@ -397,7 +397,7 @@ const anglePreviewRows=angleLinks.map((angle,i)=>{
                     return (
                       <span class={isWinner ? "team-chip winner" : "team-chip loser"}>
                         {hasFeaturedLogo(featuredTrade, team) && <TeamLogo league="nfl" teamSlug={team} season={featuredTrade.season} />}{formatTeamName(team)}
-                        {publicGrade(grade)&&<b data-tv-grade={grade}>{grade}</b>}
+                        <b data-tv-grade={tradeGradeLabel(grade)}>{tradeGradeLabel(grade)}</b>
                       </span>
                     );
                   })}

@@ -1,6 +1,6 @@
 ---
 import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
-import {publicGrade} from "../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
 import { cleanReaderHeading, cleanReaderCopy, readerSourceLabel, cleanReaderAsset } from "../../utils/readerCopy.mjs";
 import { tradeSourceLinks } from "../../utils/tradeSources.mjs";
@@ -506,7 +506,7 @@ const teamPairPath =
           <h2>
             <a href={getTeamHref(team)}>{hasTeamLogo(team) && <TeamLogo league="nfl" teamSlug={team} season={trade.season} />}{formatTeamName(team)}</a>
           </h2>
-          {publicGrade(trade.grades[team])&&<div class={`grade ${trade.grades[team] === "D" || trade.grades[team] === "F" ? "bad" : ""}`} data-tv-grade={trade.grades[team]}>{trade.grades[team]}</div>}
+          <div class={`grade ${trade.grades[team] === "D" || trade.grades[team] === "F" ? "bad" : ""}`} data-tv-grade={tradeGradeLabel(trade.grades?.[team])}>{tradeGradeLabel(trade.grades?.[team])}</div>
         </div>
       ))}
     </section>

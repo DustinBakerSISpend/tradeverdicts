@@ -1,5 +1,5 @@
 ---
-import {publicGrade} from "../../../../utils/publicGrade.mjs";
+import {publicGrade,tradeGradeLabel} from "../../../../utils/publicGrade.mjs";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import TeamLogo from "../../../../components/TeamLogo.astro";
 import TeamLabel from "../../../../components/TeamLabel.astro";
@@ -259,11 +259,11 @@ const getAssets = (trade, team) =>
               <div class="grade-grid">
                 <div>
                   <span>{hasPairTradeLogo(trade, teamA) && <TeamLogo league="nfl" teamSlug={teamA} season={trade.season} />}{teamAName}</span>
-                  {publicGrade(trade.grades?.[teamA] || "—")&&<strong data-tv-grade={trade.grades?.[teamA] || "—"}>{trade.grades?.[teamA] || "—"}</strong>}
+                  <strong data-tv-grade={tradeGradeLabel(trade.grades?.[teamA])}>{tradeGradeLabel(trade.grades?.[teamA])}</strong>
                 </div>
                 <div>
                   <span>{hasPairTradeLogo(trade, teamB) && <TeamLogo league="nfl" teamSlug={teamB} season={trade.season} />}{teamBName}</span>
-                  {publicGrade(trade.grades?.[teamB] || "—")&&<strong data-tv-grade={trade.grades?.[teamB] || "—"}>{trade.grades?.[teamB] || "—"}</strong>}
+                  <strong data-tv-grade={tradeGradeLabel(trade.grades?.[teamB])}>{tradeGradeLabel(trade.grades?.[teamB])}</strong>
                 </div>
               </div>
 

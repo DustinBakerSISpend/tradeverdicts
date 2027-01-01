@@ -440,8 +440,8 @@ function chooseFeaturedTrade(items) {
 
   selected.title = "Anthony Davis for Draymond Green: Warriors-Wizards Trade Grades";
   selected.featuredEyebrow = "Latest \u00b7 2026";
-  selected.featuredContext = "ESPN reports a blockbuster agreement sending Davis to Golden State for Green, Porzingis, Moody and an unprotected 2032 first.";
-  selected.featuredVerdictLabel = "Even";
+  selected.featuredContext = "Golden State acquired Davis on December 31 for Green, Porzingis, Moody and an unprotected 2032 first.";
+  selected.featuredVerdictLabel = "Warriors Win";
   selected.sourceRecognized = true;
 
   return selected;

@@ -122,3 +122,43 @@ main .tv-analysis-card-panel > p + p,
 main .trade-editorial-sections article > p + p {
   margin-block-start: 1em;
 }
+
+/* Trade analysis reads as one article, with real headings rather than
+   boxed sections. Keep the exchange ledger and source controls separate. */
+body[data-league] main :is(section.analysis.tv-analysis-card-panel,section.analysis.featured-trade-deep-dive,section.analysis.trade-editorial-featured-deep-dive,section.expanded-analysis),
+body[data-league] main .analysis.tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card,
+body[data-league] main .analysis.featured-trade-deep-dive .featured-analysis-sections > .analysis-perspective,
+body[data-league] main .analysis.featured-trade-deep-dive .featured-deep-dive-verdict,
+body[data-league] main .analysis.trade-editorial-featured-deep-dive .trade-editorial-sections > article,
+body[data-league] main .expanded-analysis > article {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body[data-league] main .analysis.tv-analysis-card-panel .tv-analysis-grid,
+body[data-league] main .analysis.featured-trade-deep-dive .featured-analysis-sections,
+body[data-league] main .analysis.trade-editorial-featured-deep-dive .trade-editorial-sections {
+  display: block !important;
+}
+body[data-league] main .analysis.tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card + .tv-analysis-card,
+body[data-league] main .analysis.featured-trade-deep-dive .featured-analysis-sections > .analysis-perspective + .analysis-perspective,
+body[data-league] main .analysis.trade-editorial-featured-deep-dive .trade-editorial-sections > article + article,
+body[data-league] main .expanded-analysis > article + article {
+  margin-block-start: 1.4em !important;
+}
+body[data-league] main .analysis.tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card:not(:has(:is(h3,h4):not(:empty))) + .tv-analysis-card:not(:has(:is(h3,h4):not(:empty))) {
+  margin-block-start: 1em !important;
+}
+body[data-league] main .analysis.tv-analysis-card-panel .tv-analysis-grid > .tv-analysis-card p,
+body[data-league] main .analysis.tv-analysis-card-panel > p,
+body[data-league] main .analysis.featured-trade-deep-dive p,
+body[data-league] main .analysis.trade-editorial-featured-deep-dive p,
+body[data-league] main .expanded-analysis p {
+  max-width: 77ch;
+}
+body[data-league] main .analysis.tv-analysis-card-panel .tv-analysis-heading {
+  border: 0 !important;
+  padding-bottom: 0 !important;
+}
