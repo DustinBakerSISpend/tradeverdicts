@@ -1,4 +1,5 @@
 import { cleanReaderAsset, cleanReaderCopy } from '../../utils/readerCopy.mjs';
+import marqueeIndexReview from '../../data/nba/marquee-index-review.json' with {type:'json'};
 
 const landmarkNames = Object.freeze({
   'atlanta-hawks-1968-10-12-82b2218490e6':'Lenny Wilkens and Walt Hazzard Trade: Hawks and SuperSonics',
@@ -36,7 +37,7 @@ export function nbaTradeSummary(trade, fallback='') {
 
 export function nbaTradeHeadline(trade, label=humanize) {
   const year=normalize(trade?.tradeDate||trade?.date).slice(0,4);
-  const curated=landmarkNames[trade?.slug];
+  const curated=marqueeIndexReview[trade?.slug]?.headline||landmarkNames[trade?.slug];
   if(curated) return curated+(year?' ('+year+')':'');
   const authored=cleanReaderAsset(normalize(trade?.seoTitle)).replace(/(\p{L})\?(?=\p{Lu})/gu,'$1 - ');
   if(authored && !/[\uFFFD]|\u2026$|\.{3}$/.test(authored))return authored;

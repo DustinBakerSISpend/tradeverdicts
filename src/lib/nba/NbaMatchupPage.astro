@@ -7,13 +7,14 @@ import TeamLabel from "../../components/TeamLabel.astro";
 import {resolveTeamLogo} from "../../utils/teamLogos.mjs";
 import {isNbaPublicFacing,getNbaRoutePolicy} from "./launch-controls.mjs";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
-import {activeTeams,pairs,nbaPairPath,nbaPairSlug} from "./nba-matchup-data.mjs";
+import {activeTeams,pairs,nbaPairPath,nbaPairSlug,getNbaPairInsights} from "./nba-matchup-data.mjs";
 const {pair=null}=Astro.props;
 const logoYear=new Date().getUTCFullYear();
 const hasCurrentLogo=teamSlug=>isNbaPublicFacing()&&Boolean(resolveTeamLogo({league:"nba",teamSlug,season:logoYear}));
 const launchPolicy=getNbaRoutePolicy({path:Astro.url.pathname,routeType:pair?"team_pair_detail":"team_to_team_tool"});
 const heading=pair?pair.firstName+" vs. "+pair.secondName+" Trade History":"Team-to-Team Trade History";
-const description=pair?"Browse "+pair.trades.length+" recorded NBA trades between "+pair.firstName+" and "+pair.secondName+".":"Select two current NBA franchises and browse every recorded trade between them.";
+const insight=pair?getNbaPairInsights(pair):null;
+const description=pair?pair.trades.length+" documented NBA trades between "+pair.firstName+" and "+pair.secondName+", with assets received, team grades and notable deals.":"Select two current NBA franchises and browse documented trades between them.";
 ---
 
 <BaseLayout
@@ -115,6 +116,15 @@ const description=pair?"Browse "+pair.trades.length+" recorded NBA trades betwee
             </div>
 
             <nav class="related-teams" aria-label="Team archives"><a href={"/nba/teams/"+pair.first+"/"}>{pair.firstName} trade history</a><a href={"/nba/teams/"+pair.second+"/"}>{pair.secondName} trade history</a></nav>
+            {insight && (
+              <section class="pair-insights" aria-label="Head-to-head trade grade comparison">
+                <h3>How the two teams have graded</h3>
+                <p><strong>{pair.firstName}: {insight.a}</strong> higher grades · <strong>{pair.secondName}: {insight.b}</strong> higher grades · <strong>{insight.even}</strong> equal grades.</p>
+                <p>{insight.compared} of {pair.trades.length} transactions have comparable grades for both selected franchises. {insight.ungraded} lack a comparable grade. This comparison is between these two teams, not a claim about the overall winner of a multi-team deal.</p>
+                {insight.strongestA && <p><strong>Largest grade advantage for {pair.firstName}:</strong> <a href={"/nba/trades/"+insight.strongestA.trade.slug+"/"}>{insight.strongestA.trade.date.slice(0,4)} trade ({insight.strongestA.trade.grades[pair.first]} vs. {insight.strongestA.trade.grades[pair.second]})</a>. {cleanReaderCopy(insight.strongestA.trade.summary)}</p>}
+                {insight.strongestB && <p><strong>Largest grade advantage for {pair.secondName}:</strong> <a href={"/nba/trades/"+insight.strongestB.trade.slug+"/"}>{insight.strongestB.trade.date.slice(0,4)} trade ({insight.strongestB.trade.grades[pair.second]} vs. {insight.strongestB.trade.grades[pair.first]})</a>. {cleanReaderCopy(insight.strongestB.trade.summary)}</p>}
+              </section>
+            )}
             <ol class="trade-list">
               {pair.trades.map((trade) => (
                 <li class="matchup-trade-card" data-trade-slug={trade.slug}>
@@ -230,6 +240,8 @@ const description=pair?"Browse "+pair.trades.length+" recorded NBA trades betwee
 <style>
   .pair-directory{margin-top:24px;border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--panel)}
   .pair-directory summary{cursor:pointer;font-weight:800;color:var(--accent)}
+  .pair-insights{margin:18px 0 24px;padding:0 0 12px;border-bottom:1px solid var(--border);line-height:1.55}
+  .pair-insights h3{margin:0 0 10px}.pair-insights p{margin:8px 0}.pair-insights a{color:var(--accent)}
   .pair-directory-links,.related-teams{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
   .pair-directory-links a,.related-teams a{border:1px solid var(--border);border-radius:8px;padding:10px;text-decoration:none;color:var(--text)}
   .pair-directory-links a:hover,.related-teams a:hover{border-color:var(--accent)}

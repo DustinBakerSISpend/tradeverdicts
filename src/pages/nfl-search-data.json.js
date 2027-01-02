@@ -339,6 +339,7 @@ function compactSearchText(trade) {
 const publicTrades = rows.filter(isPublicTrade);
 
 const searchIndex = publicTrades.map((trade) => ({
+  teams: getTeamList(trade),
   teamLogos: (Array.isArray(trade.teams) ? trade.teams : []).flatMap(teamSlug => {
     const src = resolveTeamLogo({ league: "nfl", teamSlug, season: trade.season });
     return src ? [{ teamSlug, src, name: formatTeamName(teamSlug) }] : [];

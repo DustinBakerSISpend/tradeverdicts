@@ -1,0 +1,16 @@
+---
+import EditorialArticle from "../../../layouts/EditorialArticle.astro";
+import article from "../../../data/editorial/best-nba-trades-2026.json";
+import nbaTrades from "../../../data/nba/trades.json";
+import { publicGrade } from "../../../utils/publicGrade.mjs";
+const readableTeam=(key)=>key.split("-").map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(" ");
+const tradeGradesByRank=Object.fromEntries(article.entries.map(entry=>{
+  const path=entry.paragraphs.flat().find(part=>part.href?.startsWith("/nba/trades/"))?.href;
+  const trade=nbaTrades.find(t=>t.slug===path?.split("/").filter(Boolean).at(-1));
+  if(!trade)throw new Error("Missing canonical NBA trade at rank "+entry.rank);
+  const teams=trade.teams.map(key=>({key,label:trade.teamLabels?.[key]||trade.labels?.[key]||readableTeam(key),grade:publicGrade(trade.grades?.[key])?trade.grades[key]:"N/A"}));
+  if(teams.length!==2)throw new Error("Missing team at rank "+entry.rank);
+  return [entry.rank,{path,league:"nba",teams}];
+}));
+---
+<EditorialArticle article={article} tradeGradesByRank={tradeGradesByRank} />

@@ -11,6 +11,7 @@ import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
 import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
 import { draftPreviewEnabled as nbaDraftEnabled, allTeamSlugs as nbaDraftTeams, draftPicksForTrade as nbaDraftPicks } from "../draft/nba.js";
 import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
+import {tradeSourceLinks} from "../../utils/tradeSources.mjs";
 import trades from "../../data/nba/trades.json";
 import teamEditorialCoverage from "../../data/nba/team-editorial-coverage.json";
 import tradeEditorialCoverage from "../../data/nba/trade-editorial-coverage.json";
@@ -160,24 +161,7 @@ const useCanonicalSourceLedAnalysis =
     String(canonicalTrade?.reviewStatus ?? ""),
   ) &&
   tradeView.analysisSections.length > 0;
-const canonicalTradeSources = canonicalTrade
-  ? [
-      ...new Map(
-        (Array.isArray(canonicalTrade.sources) ? canonicalTrade.sources : [])
-          .filter((source) => source?.url)
-          .map((source) => [
-            source.url,
-            {
-              url: source.url,
-              label:
-                String(source.label ?? "").trim() ||
-                String(source.sourceType ?? "").trim() ||
-                "Research source",
-            },
-          ]),
-      ).values(),
-    ]
-  : [];
+const canonicalTradeSources = canonicalTrade ? tradeSourceLinks([...(canonicalTrade.sources||[]), ...(tradeEditorial?.sources||[])]) : [];
 const teamCoverage =
   model.routeType === "team_detail"
     ? teamEditorialCoverage.find(
@@ -387,7 +371,7 @@ const showFilter = renderedLinks.length > 16;
 
           
 
-          {Astro.url.pathname.includes("/nba/trades/boston-celtics-2026-07-06-80b6858fc2d0") ? (
+          {Astro.url.pathname.includes("/nba/trades/boston-celtics-2026-07-06-80b6858fc2d0") && tradeEditorial ? (
             <section
               class="analysis featured-trade-deep-dive"
               data-featured-trade-deep-dive="boston-celtics-2026-07-06-80b6858fc2d0"
@@ -397,90 +381,21 @@ const showFilter = renderedLinks.length > 16;
                   <span>Homepage Featured Trade</span>
                   <h2>Trade Analysis</h2>
                 </div>
-                <strong>76ers Win</strong>
+                {tradeView.heroTitle && <strong>{tradeView.heroTitle}</strong>}
               </div>
-
-              <p class="featured-deep-dive-intro">
-                Philadelphia acquired the younger championship star. Boston accepted
-                more age and short-term risk in Paul George, but also collected four
-                future draft assets that keep the long-term value of this blockbuster
-                unsettled.
-              </p>
-
               <div class="analysis-sections featured-analysis-sections">
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">The Deal</h3>
-                  <p>
-                    Philadelphia acquired Jaylen Brown. Boston received Paul George,
-                    first-round picks in 2028 and 2031, plus conditional second-round
-                    picks in 2028 and 2030. The unusual part is the structure: this is
-                    a star-for-star exchange in which the future draft control is
-                    nearly as important as the headline names.
-                  </p>
-                </article>
-
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">Boston's Bet</h3>
-                  <p>
-                    Boston chose a broader package instead of simply keeping Brown.
-                    George preserves high-end veteran talent in the immediate lineup,
-                    while two first-rounders and two conditional seconds give the
-                    Celtics additional paths to replenish, trade or reshape the roster
-                    later. That flexibility keeps the return strong, but moving Brown
-                    creates enough long-term risk to hold Boston at a B.
-                  </p>
-                </article>
-
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">Philadelphia's Bet</h3>
-                  <p>
-                    Philadelphia paid the premium to consolidate George and four draft
-                    assets into Brown, a championship-proven centerpiece who was
-                    already central to Boston's 2024 title. The 76ers surrendered
-                    meaningful future control, but they came away with the most
-                    valuable long-term player in the transaction. That clearer
-                    top-end outcome earns Philadelphia the B+.
-                  </p>
-                </article>
-
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">The Swing Factor</h3>
-                  <p>
-                    The 2028 and 2031 first-round picks prevent this from becoming an
-                    easy Philadelphia win. Their eventual position and what Boston
-                    does with them could materially change the retrospective grade.
-                    For now, Brown's value outweighs the uncertainty attached to those
-                    future assets.
-                  </p>
-                </article>
+                {tradeEditorial.tradeAnalysis.sections.map(section => (
+                  <article class="analysis-perspective">
+                    <h3 class="analysis-perspective-title">{section.heading}</h3>
+                    {readableTradeParagraphs(section.body).map(paragraph => <p>{paragraph}</p>)}
+                  </article>
+                ))}
               </div>
-
               <div class="featured-deep-dive-verdict">
-                <span>Final Verdict</span>
-                <strong>76ers Win — Slight Philadelphia Edge</strong>
-                <p>
-                  Philadelphia gets the B+ and the early win because Brown is the
-                  younger, championship-proven centerpiece. Boston earns a B because
-                  George plus four draft assets provides real present and future
-                  value, but the Celtics assume more age risk and need the picks to
-                  develop well for the deal to swing back in their direction.
-                </p>
+                <h3>{tradeEditorial.tradeAnalysis.finalVerdict.heading}</h3>
+                {readableTradeParagraphs(tradeEditorial.tradeAnalysis.finalVerdict.body).map(paragraph => <p>{paragraph}</p>)}
               </div>
 
-              {tradeEditorial?.sources?.length > 0 && (
-                <details class="analysis trade-editorial-sources">
-                  <summary>Research sources ({tradeEditorial.sources.length})</summary>
-                  <ul>
-                    {tradeEditorial.sources.map((source) => (
-                      <li>
-                        <a href={source.url} target="_blank" rel="noreferrer">
-                          {source.publisher}: {source.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
             </section>
           ) : useCanonicalSourceLedAnalysis && !tradeEditorial ? (
             <section
@@ -512,26 +427,6 @@ const showFilter = renderedLinks.length > 16;
                 </div>
               </section>
 
-              {canonicalTradeSources.length > 0 && (
-                <details class="analysis trade-editorial-sources tv-analysis-sources">
-                  <summary>
-                    Research sources ({canonicalTradeSources.length})
-                  </summary>
-                  <ul>
-                    {canonicalTradeSources.map((source) => (
-                      <li>
-                        <a
-                          href={source.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {source.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
             </section>
           ) : tradeEditorial ? (
             <section
@@ -581,24 +476,6 @@ const showFilter = renderedLinks.length > 16;
                 </section>
               )}
 
-              <details class="analysis trade-editorial-sources tv-analysis-sources">
-                <summary>
-                  Research sources ({tradeEditorial.sources.length})
-                </summary>
-                <ul>
-                  {tradeEditorial.sources.map((source) => (
-                    <li>
-                      <a
-                        href={source.url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {source.publisher}: {source.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
             </section>
           ) : (
             tradeView.analysisSections.length > 0 && (
@@ -629,6 +506,7 @@ const showFilter = renderedLinks.length > 16;
             )
           )}
 
+          {canonicalTradeSources.length>0&&<details class="analysis trade-editorial-sources tv-analysis-sources"><summary>Research sources ({canonicalTradeSources.length})</summary><ul>{canonicalTradeSources.map(source=><li><a href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul></details>}
           {tradeView.unmatchedPlayers.length > 0 && (
             <section class="related-players">
               <h2>Related Player Records</h2>

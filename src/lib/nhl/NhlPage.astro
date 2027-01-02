@@ -1,6 +1,7 @@
 ---
 import TeamWinPercentage from "../../components/TeamWinPercentage.astro";
 import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
+import TeamEditorial from "../../components/TeamEditorial.astro";
 import PlayerDraftPanel from "../../components/PlayerDraftPanel.astro";
 import {draftPlayerProfile} from "../draft/player-integration.js";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -81,12 +82,14 @@ const schema=trade?{"@context":"https://schema.org","@type":"Article",headline:s
     </section>
     <div class="team-archive-percentage"><TeamWinPercentage stats={teamStats}/></div>
   </>}
-  {kind==="team"&&page===1&&<TeamDraftPanel sport="nhl" teamSlug={team.slug} teamName={team.name}/>}{kind==="player"&&page===1&&<PlayerDraftPanel sport="nhl" profile={draftPlayerProfile("nhl",player.slug)}/>}
+  {kind==="team"&&page===1&&<TeamDraftPanel sport="nhl" teamSlug={team.slug} teamName={team.name}/>}
+{kind==="team"&&page===1&&<TeamEditorial sport="nhl" teamSlug={team.slug}/>}{kind==="player"&&page===1&&<PlayerDraftPanel sport="nhl" profile={draftPlayerProfile("nhl",player.slug)}/>}
   {kind==="players"&&<NhlPlayerDirectory playerRows={playerRows} page={page} totalPages={totalPages}/>}
   {kind==="other-clubs"&&<section class="panel"><h2>Other Hockey Clubs</h2>{otherClubs.length?<div class="team-grid">{otherClubs.map(t=><a class="team-tile" href={"/nhl/teams/"+t.slug+"/"}><NhlTeamBadge teamSlug={t.slug}/><div><strong>{t.name}</strong><small>{count(t.slug)} trades</small></div></a>)}</div>:<p class="empty">No other clubs with verified transactions yet.</p>}</section>}
   {comparison&&<section class="panel matchup-overview"><h2>Matchup at a Glance</h2>
  <p class="lede">{total.toLocaleString()} recorded {total===1?"trade":"trades"}{comparison.first&&<>{comparison.first===comparison.last?" in "+comparison.first:" from "+comparison.first+" through "+comparison.last}</>}.{comparison.peak&&<> The busiest decade was the {comparison.peak[0]}s, with {comparison.peak[1]} {comparison.peak[1]===1?"trade":"trades"}.</>}</p>
- {comparison.comparable>0&&<><div class="matchup-record"><div><b>{comparison.wins[0]}</b><span>{displayTeam(pair.first)} higher grade</span></div><div><b>{comparison.ties}</b><span>Equal grades</span></div><div><b>{comparison.wins[1]}</b><span>{displayTeam(pair.second)} higher grade</span></div></div><p class="lede">Comparison uses trades graded for both clubs ({comparison.comparable} of {total}).</p></>}
+ {comparison.comparable>0&&<><div class="matchup-record"><div><b>{comparison.wins[0]}</b><span>{displayTeam(pair.first)} higher grade</span></div><div><b>{comparison.ties}</b><span>Equal grades</span></div><div><b>{comparison.wins[1]}</b><span>{displayTeam(pair.second)} higher grade</span></div></div></>}
+ <p class="lede">Comparison uses trades graded for these two clubs ({comparison.comparable} of {total}); {comparison.uncompared} cannot be compared. A higher grade against the other selected team does not necessarily identify the overall winner of a multi-team trade.</p>
  {comparison.largest.some(Boolean)&&<div class="year-grid">{comparison.largest.map((t,i)=>t&&<a class="team-tile" href={"/nhl/trades/"+t.slug+"/"}><div><strong>Largest grade gap favoring {displayTeam([pair.first,pair.second][i])}</strong><small>{t.headline} ({formatDate(t.date)})</small></div></a>)}</div>}
  </section>}
   {kind==="team"&&page===1&&<section class="panel"><h2>{team.name} Trade Partners</h2><div class="team-grid">{model.pairRows.filter(p=>p.first===team.slug||p.second===team.slug).map(p=>{const partner=p.first===team.slug?p.second:p.first;return <a class="team-tile" href={"/nhl/team-to-team-trade-history/"+p.key+"/"}><NhlTeamBadge teamSlug={partner}/><div><strong>{displayTeam(partner)}</strong><small>{p.count} {p.count===1?"trade":"trades"}</small></div></a>})}</div></section>}

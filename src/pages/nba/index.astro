@@ -13,6 +13,7 @@ import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import EditorialFeature from "../../components/EditorialFeature.astro";
 import yearEndArticle from "../../data/editorial/biggest-sports-trades-2026.json";
+import bestNBAArticle from "../../data/editorial/best-nba-trades-2026.json";
 import nbaArticle from "../../data/editorial/biggest-nba-trades-since-2000.json";
 import adArticle from "../../data/editorial/anthony-davis-trade-early-grades.json";
 import { createNbaPlayerDirectoryRows } from "../../lib/nba/player-directory.mjs";
@@ -140,8 +141,8 @@ const anglePreviewRows=angleLinks.map(angle=>{
 ---
 
 <BaseLayout
-  title="NBA Trade Database | Trade Verdicts"
-  description="Explore thousands of NBA trades with team grades, verdicts, player histories, and searchable records from across league history."
+  title="NBA Trade History, Team Grades and Trade Database | TradeVerdicts"
+  description={`Explore ${activeTrades.length.toLocaleString()} documented NBA trades, franchise histories, draft grades and player moves. Browse by year, team or matchup.`}
   indexEligible={launchPolicy.indexEligible}
   adEligible={launchPolicy.adEligible}
   robots={launchPolicy.robots}
@@ -206,7 +207,10 @@ const anglePreviewRows=angleLinks.map(angle=>{
         </div>
       </section>
 
-      <section class="stat-strip" aria-label="Explore the NBA trade database">
+              <div class="nba-research-shortcuts" aria-label="Start with NBA history">
+          <strong>Explore the archive:</strong> <a href="/nba/browse-by-year/2026/">2026 trades</a> · <a href="/nba/teams/los-angeles-lakers/">Lakers trades</a> · <a href="/nba/teams/boston-celtics/">Celtics trades</a> · <a href="/nba/players/luka-doncic/">Luka Doncic</a> · <a href="/nba/players/lebron-james/">LeBron James</a>
+        </div>
+        <section class="stat-strip" aria-label="Explore the NBA trade database">
         <a class="stat-action" href="/nba/trades/">
           <span>
             <strong>{homepage.canonicalTradeCount.toLocaleString()}</strong>
@@ -231,7 +235,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
       </section>
 
 
-      <div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div>
+      <div class="home-year-end-features"><div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div><div id="2026-best-nba-trades"><EditorialFeature article={bestNBAArticle} compact={true}/></div></div>
       <section class="content-grid home-primary-grid">
         <div class="main-col">
           <section class="section-block">
@@ -366,6 +370,7 @@ const anglePreviewRows=angleLinks.map(angle=>{
 </script>
 
 <style>
+  .nba-research-shortcuts{padding:10px 0;line-height:1.65;font-size:.9rem;display:flex;flex-wrap:wrap;gap:5px 9px}.nba-research-shortcuts a{text-decoration:underline;text-underline-offset:3px}
   .home-shell {
     max-width: 1240px;
     padding: 28px 20px 54px;

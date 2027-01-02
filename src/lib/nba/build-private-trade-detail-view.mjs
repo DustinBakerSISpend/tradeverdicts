@@ -1,3 +1,4 @@
+import { historicalNbaTeamName } from "./historical-nba-team-name.mjs";
 import { cleanReaderAsset } from "../../utils/readerCopy.mjs";
 const clean = (value = "") => String(value ?? "").trim();
 
@@ -964,11 +965,7 @@ export function buildPrivateTradeDetailView({ trade, model }) {
 
       return {
         ...team,
-        name: team.slug === "oklahoma-city-thunder" && trade.tradeDate < "2008-07-02"
-          ? "Seattle SuperSonics"
-          : team.slug === "utah-jazz" && trade.tradeDate < "1979-06-01"
-            ? "New Orleans Jazz"
-            : team.name,
+        name: historicalNbaTeamName(team.slug, trade.tradeDate, team.name),
         grade,
         gradeTone: gradeTone(grade),
         assets,

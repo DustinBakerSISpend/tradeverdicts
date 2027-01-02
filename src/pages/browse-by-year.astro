@@ -33,7 +33,8 @@ const yearButtons = Array.from(
 
 <BaseLayout
   title="Browse NFL Trades by Year | TradeVerdicts"
-  indexEligible={false}
+  description={`Browse ${publicTrades.length.toLocaleString()} documented NFL trades by transaction year, ${firstYear}–${latestYear}, with player returns and team grades.`}
+  indexEligible={true}
   adEligible={false}
 >
   <main class="year-shell">
@@ -41,7 +42,7 @@ const yearButtons = Array.from(
       <p class="eyebrow">NFL Trade Database</p>
       <h1>Browse Trades by Year</h1>
       <p>
-        Choose any season from {firstYear} through {latestYear} to explore every
+        Choose a transaction year from {firstYear} through {latestYear} to explore every
         public NFL trade recorded in the TradeVerdicts archive.
       </p>
     </section>
@@ -52,7 +53,7 @@ const yearButtons = Array.from(
           <p class="panel-label">Complete Year Archive</p>
           <h2 id="year-browser-title">{firstYear}-{latestYear}</h2>
         </div>
-        <p>Select a year to view its complete trade history.</p>
+        <p>Select a year to view its recorded trade history.</p>
       </div>
 
       <div class="year-buttons" role="group" aria-label="NFL trade years">

@@ -14,7 +14,7 @@ const isDraftRanking=article.kind==="draft";
 const isAnalysis=article.kind==="analysis";
 const rankingLabel=isAnalysis?"TRADE ANALYSIS":isDraftRanking?"DRAFT RANKINGS":"TRADE RANKINGS";
 const rankingPrefix=isAnalysis?"analysis":isDraftRanking?"class":"trade";
-const jumpRanks=isDraftRanking||isCrossSport?[10,8,6,4,2,1]:[50,40,30,20,10,1];
+const jumpRanks=article.entries.length<=5?article.entries.map(entry=>entry.rank):isDraftRanking||isCrossSport?[10,8,6,4,2,1]:[50,40,30,20,10,1];
 const isIndexEligible = isDraftRanking ? publicDraftEnabled(league) : policy ? policy.indexEligible : true;
 const pathFor = (name) => `/articles/${article.slug}/${name}.jpg`;
 const canonical = new URL(article.path, Astro.site).href;
@@ -27,7 +27,7 @@ const schema = {
   image: [heroUrl],
   datePublished: article.date,
   dateModified: article.date,
-  author: {"@type": "Organization", name: article.author},
+  author: {"@type": "Organization", name: article.author, url: new URL("/about/#editorial-standards",Astro.site).href},
   publisher: {"@type": "Organization", name: "TradeVerdicts", logo: {"@type":"ImageObject",url:new URL("/logo.png",Astro.site).href}},
   mainEntityOfPage: {"@type":"WebPage","@id":canonical},
   articleSection: article.category,
@@ -67,7 +67,7 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
         <p class="eyebrow"><span class="eyebrow-dot"></span> {leagueLabel} ANALYSIS <span class="divider">/</span> {rankingLabel}</p>
         <h1>{article.title}</h1>
         <p class="dek">{article.dek}</p>
-        <div class="byline">By <span>{article.author}</span><span aria-hidden="true" class="byline-dot">•</span><time datetime={article.date}>{dateLabel}</time></div>
+        <div class="byline">By <a class="editorial-author" href="/about/#editorial-standards">{article.author}</a><span aria-hidden="true" class="byline-dot">•</span><time datetime={article.date}>{dateLabel}</time></div>
       </header>
       <figure class="hero-photo">
         <img src={pathFor(article.hero.name)} alt={article.hero.alt} width="1200" height="630" fetchpriority="high" loading="eager" decoding="async" />
@@ -77,12 +77,18 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
         {article.intro.map(p=><p>{p}</p>)}
         <h2>{article.subhead}</h2>
         {!isAnalysis&&<nav class="jump-links" aria-label="Jump to a ranking"><span>Jump to:</span>{jumpRanks.map(n=><a href={`#${rankingPrefix}-${n}`}>No. {n}</a>)}</nav>}
-        {article.entries.map(({rank,heading,segments,paragraphs,photo,grade,gradeScore},index)=>(
+        {article.entries.map(({rank,heading,segments,paragraphs,photo,grade,gradeScore,researchTable,summaryTable},index)=>(
           <section class="ranking-entry" aria-labelledby={`${rankingPrefix}-${isAnalysis?index+1:rank}`}>
             <h3 id={`${rankingPrefix}-${isAnalysis?index+1:rank}`}>{isAnalysis?heading:`${rank}. ${heading}`}</h3>
             {isDraftRanking&&grade&&<div class="editorial-class-grade"><span data-tv-grade={grade}>{grade}</span><span>{Number(gradeScore).toFixed(1)}/100 · TradeVerdicts class grade</span></div>}
             {photo && <figure class="inline-photo"><img src={pathFor(photo.name)} alt={photo.alt} width="1200" height="630" loading="lazy" decoding="async" /><figcaption style="text-align:center">{photo.caption}</figcaption></figure>}
             {(paragraphs||[segments]).map(parts=><p>{parts.map(s=>s.href?<a href={s.href}>{s.text}</a>:s.text)}</p>)}
+            {researchTable&&<div class="study-table-wrap" tabindex="0" role="region" aria-label={researchTable.caption}>
+              <table class="study-table"><caption>{researchTable.caption}</caption><thead><tr><th scope="col">Year</th><th scope="col">Buyer</th><th scope="col">Quarterback</th><th scope="col">Pick move</th><th scope="col">Buyer grade</th><th scope="col">Seller grade</th></tr></thead><tbody>{researchTable.rows.map(row=><tr><td>{row.year}</td><td>{row.buyer.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ")}</td><th scope="row"><a href={row.href}>{row.name}</a></th><td>{row.from} → {row.pick}</td><td><span data-tv-grade={row.buyerGrade}>{row.buyerGrade}</span></td><td><span data-tv-grade={row.sellerGrade}>{row.sellerGrade}</span></td></tr>)}</tbody></table>
+            </div>}
+            {summaryTable&&<div class="study-table-wrap" tabindex="0" role="region" aria-label={summaryTable.caption}>
+              <table class="study-table"><caption>{summaryTable.caption}</caption><thead><tr>{summaryTable.headers.map(column=><th scope="col">{column}</th>)}</tr></thead><tbody>{summaryTable.rows.map(row=><tr><th scope="row">{row[0]}</th>{row.slice(1).map(cell=><td>{cell}</td>)}</tr>)}</tbody></table>
+            </div>}
             {tradeGradesByRank[rank]?.teams.length>0&&<div class="editorial-trade-grades">
               <div class="editorial-grade-heading"><strong>TRADE GRADES</strong><a href={tradeGradesByRank[rank].path}>Full verdict →</a></div>
               <div class="editorial-trade-grade-grid">{tradeGradesByRank[rank].teams.map(team=><div class="editorial-trade-team-grade">
@@ -93,12 +99,16 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
             {isDraftRanking&&<DraftArticlePickGrid picks={classPicksByRank[rank]||[]} classLabel={heading}/>}
           </section>
         ))}
+        {article.relatedArticle&&<aside class="related-study"><strong>Related research: </strong><a href={article.relatedArticle.href}>{article.relatedArticle.text}</a></aside>}
         <p class="back"><a href={isDraftRanking?"/draft/":leagueHome}>Explore the {isCrossSport?"four-sport":leagueLabel} {isDraftRanking?"draft":"trade"} database →</a></p>
       </div>
     </article>
   </main>
 </BaseLayout>
 <style>
+  .related-study{border-top:1px solid var(--border);padding:16px 0;margin-top:18px;}
+  .study-table-wrap{overflow-x:auto;margin:22px 0;max-width:100%}.study-table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.4;text-align:left;min-width:590px;font-variant-numeric:tabular-nums}.study-table caption{text-align:left;font-weight:700;margin-bottom:9px}.study-table td,.study-table th{border-bottom:1px solid var(--border);padding:9px 8px;vertical-align:middle}.study-table thead th{background:var(--panel-2)}.study-table [data-tv-grade]{display:inline-flex;padding:3px 7px;min-width:30px;justify-content:center;font-weight:bold}
+
   .editorial-shell{width:min(100%,1080px);padding:30px 20px 64px;margin:0 auto;}
   .breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;font-size:.95rem;color:var(--muted)}
   .breadcrumbs a{color:var(--muted);text-decoration:none}.breadcrumbs a:hover{color:var(--text)}
@@ -108,7 +118,7 @@ const dateLabel = new Date(article.date+"T12:00:00Z").toLocaleDateString("en-US"
   .eyebrow-dot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 15px #4ea1ff}.divider{color:var(--muted)}
   h1{line-height:1.02;letter-spacing:-.025em;font-size:clamp(2.45rem,5vw,4.3rem);font-weight:800;margin:15px 0 18px;max-width:940px}
   .dek{font-size:clamp(1.08rem,2.4vw,1.35rem);line-height:1.5;color:#c4d3e4;max-width:790px}
-  .byline{font-size:.98rem;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:20px;color:var(--muted)}.byline span:not(.byline-dot){font-weight:700;color:var(--text)}.byline-dot{color:var(--accent)}
+  .byline{font-size:.98rem;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:20px;color:var(--muted)}.byline span:not(.byline-dot),.byline .editorial-author{font-weight:700;color:var(--text)}.byline .editorial-author{text-decoration:underline;text-underline-offset:3px}.byline-dot{color:var(--accent)}
   figure{margin:0}.hero-photo{margin-inline:clamp(18px,4vw,44px)}figure img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:9px;object-fit:cover;background:#0b0f14}
   figcaption{font-size:.91rem;color:var(--muted);line-height:1.45;padding:9px 2px 0}
   .article-body{max-width:820px;padding:32px 30px 44px;margin:auto;font-size:1.16rem;line-height:1.65}

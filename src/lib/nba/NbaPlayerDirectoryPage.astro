@@ -11,6 +11,8 @@ const {
   currentPage = 1,
   totalPages = 1,
   totalPlayers = 0,
+  coverage = null,
+  featured = [],
 } = Astro.props;
 
 const pageTitle =
@@ -20,7 +22,7 @@ const pageTitle =
 
 const description =
   currentPage === 1
-    ? `Browse ${totalPlayers.toLocaleString("en-US")} NBA players and see every trade connected to each player on TradeVerdicts.`
+    ? coverage ? "Browse "+totalPlayers.toLocaleString("en-US")+" NBA draft and trade profiles, including "+coverage.trade.toLocaleString("en-US")+" with linked trades. Find players by name." : "Browse "+totalPlayers.toLocaleString("en-US")+" NBA player profiles on TradeVerdicts."
     : `Browse page ${currentPage} of the TradeVerdicts NBA player trade directory.`;
 
 const pageStart =
@@ -71,6 +73,9 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
         profile to see {draftPlayersEnabled?"draft grades and trade history.":"every trade connected to that player."}
       </p>
 
+      {coverage && currentPage === 1 && (
+        <p class="lede">The directory includes {coverage.trade.toLocaleString("en-US")} profiles linked to trade records and {coverage.draft.toLocaleString("en-US")} linked to draft selections; {coverage.both.toLocaleString("en-US")} have both. A draft-only entry is not evidence that a player was traded. Linked trade records can include draft rights and downstream pick history.</p>
+      )}
       <div class="search-panel">
         <label for="playerSearch">Find a player</label>
         <input
@@ -102,6 +107,15 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
       </div>
     </section>
 
+    {coverage && currentPage === 1 && featured.length > 0 && (
+      <section class="directory-section featured-directory" aria-labelledby="featured-histories" id="featuredHistories">
+        <div class="section-heading"><div><p class="eyebrow">Explore the archive</p><h2 id="featured-histories">Selected player histories</h2></div></div>
+        <p class="lede">Start with these reviewed draft and trade profiles, then trace the original transactions and draft selections. For other angles, explore <a href="/nba/trades/">NBA trades</a>, <a href="/nba/teams/">franchise histories</a> or <a href="/nba/browse-by-year/">trades by year</a>.</p>
+        <ul class="featured-player-list">
+          {featured.map(player=><li><a href={'/nba/players/'+player.slug+'/'}>{player.name}</a><span>{player.tradeCount} linked trade {player.tradeCount===1?'record':'records'}</span></li>)}
+        </ul>
+      </section>
+    )}
     <section id="liveResults" class="directory-section" hidden>
       <div class="section-heading">
         <div>
@@ -208,6 +222,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   const searchInput = document.getElementById("playerSearch");
   const liveResults = document.getElementById("liveResults");
   const browseResults = document.getElementById("browseResults");
+  const featuredHistories=document.getElementById("featuredHistories");
   const liveResultGrid = document.getElementById("liveResultGrid");
   const liveResultCount = document.getElementById("liveResultCount");
   const liveResultNote = document.getElementById("liveResultNote");
@@ -256,6 +271,7 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     const query = normalize(searchInput?.value);
     const hasFilter = Boolean(query || activeLetter);
 
+    if(featuredHistories)featuredHistories.hidden=hasFilter;
     if (!hasFilter) {
       if (liveResults) liveResults.hidden = true;
       if (browseResults) browseResults.hidden = false;
@@ -340,6 +356,10 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 </script>
 
 <style>
+  .featured-directory { margin-bottom:24px; }
+  .featured-player-list { list-style:none; padding:0; margin:18px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:0 22px; }
+  .featured-player-list li { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:baseline; gap:4px 12px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .featured-player-list span { font-size:0.82rem; color:var(--muted); }
   .directory-shell {
     width: min(1120px, 100%);
     margin: 0 auto;

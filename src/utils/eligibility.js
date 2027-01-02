@@ -57,6 +57,10 @@ const getPerspectiveCount = (value) => {
 
 export const STATIC_INDEXABLE_PATHS = Object.freeze([
   "/articles/biggest-sports-trades-2026/",
+  "/nfl/articles/worst-nfl-trades-2026/",
+  "/nfl/articles/nfl-first-round-qb-trade-up-study/",
+  "/nfl/articles/nfl-draft-trade-down-study/",
+  "/nba/articles/best-nba-trades-2026/",
   "/nfl/articles/biggest-nfl-trades-since-2015/",
   "/nfl/articles/best-nfl-team-draft-classes-since-2000/",
   "/",
@@ -71,6 +75,7 @@ export const STATIC_INDEXABLE_PATHS = Object.freeze([
   "/trades/",
   "/players/",
   "/teams/",
+  "/browse-by-year/",
 ]);
 
 export function createEligibilityContext(trades = []) {

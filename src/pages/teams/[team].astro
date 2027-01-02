@@ -2,6 +2,7 @@
 import {draftEnabled,hasDraftFeature} from "../../lib/draft/release-gate.mjs";
 import TeamWinPercentage from "../../components/TeamWinPercentage.astro";
 import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
+import TeamEditorial from "../../components/TeamEditorial.astro";
 import {cleanReaderCopy} from "../../utils/readerCopy.mjs";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TeamLogo from "../../components/TeamLogo.astro";
@@ -68,7 +69,7 @@ const pageTitle = isCurrentFranchise
     : `${teamDisplayName} Record Review | TradeVerdicts`;
 
 const pageDescription = isCurrentFranchise
-  ? `Trade grades, verdicts, asset movement, and historical context for ${teamDisplayName} franchise trades.`
+  ? `Explore ${teamTrades.length} recorded ${teamDisplayName} trades, franchise trade grades, win-loss history, draft-pick returns and head-to-head trade partners.`
   : isDefunctArchive
     ? `Historical trade records for the defunct ${teamDisplayName} football franchise.`
     : `A noindex research archive for a legacy team value that still requires participant cleanup.`;
@@ -186,9 +187,15 @@ const eraGroups = eraDefinitions.map((era) => ({
         <strong>{even}</strong>
       </div>
     </section>
-    <div class="team-archive-percentage"><TeamWinPercentage stats={{wins,losses,even}}/></div>
+    <div class="team-archive-percentage"><TeamWinPercentage stats={{total:teamTrades.length,wins,losses,even}}/></div>
       {draftHistoryLink && <TeamDraftPanel sport="nfl" teamSlug={team} teamName={teamDisplayName}/>}
+      <TeamEditorial sport="nfl" teamSlug={team}/>
 
+    {isCurrentFranchise && pairPartners.length > 0 && <section class="pair-browser" aria-label="Franchise trade history at a glance">
+      <div class="era-heading"><div><div class="eyebrow">Franchise archive</div><h2>Trade record at a glance</h2></div></div>
+      <p>Across {teamTrades.length} recorded trades, {teamDisplayName} earned {wins} wins, {losses} losses and {even} even outcomes in our retrospective grading system. {unknown>0?`${unknown} transactions lack a comparable grade.`:"All recorded trades have a comparable grade."}</p>
+      <p>Most frequent trading partners among these archived transactions: {pairPartners.slice(0,3).map((p,i)=><>{i>0?", ":""}<a href={p.path}>{getTeamDisplayName(p.partner)} ({p.trades.length})</a></>)}. Counts include multi-team participation and reflect our archive, not an independent official census.</p>
+    </section>}
     {isCurrentFranchise && pairPartners.length > 0 && (
       <section class="pair-browser" aria-labelledby="pair-browser-title">
         <div class="era-heading">

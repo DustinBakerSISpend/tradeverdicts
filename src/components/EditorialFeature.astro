@@ -4,24 +4,16 @@ const { article = nflArticle, compact=false } = Astro.props;
 const league = article.league === "all" ? "ALL SPORTS" : (article.league || "nfl").toUpperCase();
 ---
 <section class:list={["editorial-feature",league === "NBA" && "nba-feature",compact&&"tv-editorial-compact"]} aria-label={"Featured " + league + " analysis"}>
-  {article.league==="all" ? <div class="editorial-feature-link cross-sport-feature">
+  <div class="editorial-feature-link cross-sport-feature">
     <a class="editorial-photo-link" href={article.path} aria-label={article.title}>
       <img src={`/articles/${article.slug}/${article.hero.name}.jpg`} alt={article.hero.alt} width="1200" height="630" loading="lazy" decoding="async" />
     </a>
     <div class="editorial-feature-copy">
-      <p class="label">TRADE RANKINGS</p>
+      <p class="label">{article.kind==="analysis"?"ORIGINAL TRADE RESEARCH":article.kind==="draft"?"DRAFT RANKINGS":"TRADE RANKINGS"}</p>
       <h2><a class="editorial-title-link" href={article.path}>{article.title}</a></h2>
       <p>{article.teaser}</p>
     </div>
-  </div> : <a href={article.path} class="editorial-feature-link">
-    <img src={`/articles/${article.slug}/${article.hero.name}.jpg`} alt={article.hero.alt} width="1200" height="630" loading="lazy" decoding="async" />
-    <div class="editorial-feature-copy">
-      <p class="label">FEATURED {league} ANALYSIS <span>•</span> {article.kind==="analysis"?"TRADE ANALYSIS":article.kind==="draft"?"DRAFT RANKINGS":"TRADE RANKINGS"}</p>
-      <h2>{article.title}</h2>
-      <p>{article.teaser}</p>
-      <span class="read-link">{article.kind==="analysis"?"Read the analysis":"Read the rankings"} <span aria-hidden="true">→</span></span>
-    </div>
-  </a>}
+  </div>
 </section>
 <style>
   .editorial-feature{width:100%;margin:0 0 24px;border:1px solid #345168;background:radial-gradient(ellipse at 80% 0%,rgba(78,161,255,.12),transparent 65%),#101923;border-radius:13px;overflow:hidden}

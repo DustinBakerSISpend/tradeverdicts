@@ -28,8 +28,8 @@ const formatTeamName = (slug = "") =>
 
 <BaseLayout
   title={(year?year+" NFL Trades":"NFL Trades"+(pageNumber>1?" - Page "+pageNumber:""))+" | TradeVerdicts"}
-  description={year?"Browse "+paged.total+" recorded NFL trades in "+year+", including team returns and grades.":"Browse NFL trade history"+(pageNumber>1?", page "+pageNumber:"")+", including team returns, grades and verdicts."}
-  indexEligible={true}
+  description={year?"Browse "+paged.total+" recorded NFL trades in "+year+", including team returns and grades.":"Explore "+paged.total.toLocaleString()+" documented NFL trades"+(pageNumber>1?", page "+pageNumber:"")+", with compensation, team grades and verdicts. Search by player, team or year."}
+  indexEligible={Boolean(year)||pageNumber===1}
   adEligible={false}
 >
   <main>
@@ -42,7 +42,9 @@ const formatTeamName = (slug = "") =>
       <nav class="archive-tools" aria-label="Trade archive tools">
         <a href="/search/">Search all NFL trades</a>
         <a href="/browse-by-year/">Browse by year</a>
-        <a href="/teams/">Browse teams</a>
+                  <a href="/teams/">Browse teams</a>
+          <a href="/team-to-team-trade-history/">Head-to-head trade histories</a>
+          {!year&&pageNumber===1&&<><a href="/nfl/articles/nfl-first-round-qb-trade-up-study/">Original QB trade-up study</a><a href="/nfl/articles/nfl-draft-trade-down-study/">Original 319-trade study</a></>}
         {year&&<a href="/trades/">All trades</a>}
       </nav>
     </section>

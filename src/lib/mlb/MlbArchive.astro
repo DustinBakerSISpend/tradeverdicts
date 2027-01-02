@@ -2,6 +2,7 @@
 import {publicGrade,tradeGradeLabel} from "../../utils/publicGrade.mjs";
 import PlayerDraftPanel from "../../components/PlayerDraftPanel.astro";
 import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
+import TeamEditorial from "../../components/TeamEditorial.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MlbOutcomeStats from './MlbOutcomeStats.astro';
 import MlbTeamBadge from '../../components/MlbTeamBadge.astro';
@@ -29,6 +30,7 @@ const cats={'mlb-to-mlb':'MLB to MLB','historical-major':'Historic major league'
 {stats&&<MlbOutcomeStats stats={stats} showWinPercentage={Boolean(teamSlug)}/>}
 <nav class="mlb-actions"><a class="mlb-button" href="/mlb/">MLB Home</a><a class="mlb-button" href="/mlb/teams/">Teams</a><a class="mlb-button" href="/mlb/other-clubs/">Other Clubs</a><a class="mlb-button" href="/mlb/search/">Search Trades</a><a class="mlb-button" href="/mlb/players/">Players</a><a class="mlb-button" href="/mlb/browse-by-year/">Browse by Year</a></nav></section>
 {draftProfile&&<PlayerDraftPanel sport="mlb" profile={draftProfile}/>}{teamSlug&&<TeamDraftPanel sport="mlb" {teamSlug} teamName={teamLabel(teamSlug)}/>}
+{teamSlug&&<TeamEditorial sport="mlb" {teamSlug}/>}
 {related.length>0&&<section class="mlb-card mlb-trade-partners"><h2>Browse by Trade Partner</h2><div class="mlb-actions mlb-partner-links">{related.slice(0,12).map(r=><a class="mlb-button" href={r.href}>{r.key&&<MlbTeamBadge teamSlug={r.key} allowCurrentFranchiseMark={true}/>} {r.label||teamLabel(r.key)} ({r.count})</a>)}</div>{related.length>12&&<details class="mlb-partner-details"><summary>All {related.length} trade partners</summary><div class="mlb-actions">{related.slice(12).map(r=><a class="mlb-button" href={r.href}>{r.key&&<MlbTeamBadge teamSlug={r.key} allowCurrentFranchiseMark={true}/>} {r.label||teamLabel(r.key)} ({r.count})</a>)}</div></details>}</section>}
 {yearGroups&&grouped.length>1&&<section class="mlb-card mlb-trade-years"><h2>Browse Trades by Year</h2><nav class="mlb-actions mlb-year-jump" aria-label="Jump to trades by year">{grouped.map(([y,v])=><a href={'#year-'+y} class="mlb-button">{y||'Undated'} ({v.length})</a>)}</nav></section>}
 {grouped.map(([y,v])=><section id={'year-'+y} class="mlb-card" data-year={y}><h2>{yearGroups?(y||'Undated')+' Trades':'Trade Records'} ({v.length})</h2>{v.map(t=><div class="mlb-row" data-trade-id={t.id}><time class="mlb-date">{getDate(t)}</time><a class="mlb-row-heading" href={tradePath(t)}><span>{t.headline}</span></a><div class="mlb-row-status"><span class="mlb-pill">{cats[t.privateCoverageCategory]||'Trade'}</span>{t.teams.map(k=><span class:list={['mlb-row-grade','mlb-grade-'+displayGrade(t.grades[k]).charAt(0).toLowerCase()]} title={label(t,k)} aria-label={label(t,k)}>{sameEraName(currentBySlug.get(rawArchiveKey(t,k)),label(t,k))&&<MlbTeamBadge teamSlug={rawArchiveKey(t,k)} teamLabel={label(t,k)}/>}<span class="mlb-grade-team-name">{label(t,k)}</span><b data-tv-grade={tradeGradeLabel(displayGrade(t.grades[k]))}>{tradeGradeLabel(displayGrade(t.grades[k]))}</b></span>)}</div></div>)}</section>)}

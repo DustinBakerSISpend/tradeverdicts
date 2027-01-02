@@ -1,1 +1,1 @@
-export const expansionRevision = "a4eefb91cf60652da7cf57e6065670dbc6b60104cb2950722e490d197e44f262";
+export const expansionRevision = "de34aeb6ac815a1ac8ed208f064cd190e852cc7b4c3de6d24cc931bcab1a9e24";

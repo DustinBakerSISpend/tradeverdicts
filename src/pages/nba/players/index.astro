@@ -4,6 +4,7 @@ import trades from "../../../data/nba/trades.json";
 import players from "../../../data/nba/players.json";
 import teams from "../../../data/nba/teams.json";
 import NbaPlayerDirectoryPage from "../../../lib/nba/NbaPlayerDirectoryPage.astro";
+import {getNbaRoutePolicy} from "../../../lib/nba/launch-controls.mjs";
 import {
   createNbaPlayerDirectoryRows,
   getNbaPlayerDirectoryPage,
@@ -18,6 +19,10 @@ const directoryRows = mergeDraftDirectoryRows("nba",createNbaPlayerDirectoryRows
 const totalPages =
   getNbaPlayerDirectoryTotalPages(directoryRows);
 const rows = getNbaPlayerDirectoryPage(directoryRows, 1);
+const eligible = directoryRows.filter(p=>getNbaRoutePolicy({path:'/nba/players/'+p.slug+'/'}).indexEligible);
+const featuredSlugs = ['anthony-davis','charles-barkley','chris-paul','deandre-hunter','domantas-sabonis','james-harden-938d41c8da','jimmy-butler','karl-anthony-towns','kawhi-leonard','kevin-love','lebron-james','luka-doncic','shaquille-oneal'];
+const featured = featuredSlugs.map(slug=>eligible.find(p=>p.slug===slug)).filter(Boolean);
+const coverage = {trade: directoryRows.filter(p=>p.tradeCount>0).length, draft:directoryRows.filter(p=>p.draftCount>0).length, both:directoryRows.filter(p=>p.tradeCount>0&&p.draftCount>0).length, eligible:eligible.length};
 ---
 
 <NbaPlayerDirectoryPage
@@ -25,4 +30,6 @@ const rows = getNbaPlayerDirectoryPage(directoryRows, 1);
   currentPage={1}
   totalPages={totalPages}
   totalPlayers={directoryRows.length}
+  {coverage}
+  {featured}
 />

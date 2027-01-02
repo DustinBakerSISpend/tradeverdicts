@@ -3,10 +3,10 @@
   "qualificationSnapshot": "NBA-LIVE-TRADE-CATCHUP-2026-09-22",
   "tradeCounts": {
     "total": 2864,
-    "editorialFlagshipCandidate": 26,
+    "editorialFlagshipCandidate": 32,
     "monetizableStandardCandidate": 1069,
-    "archiveBasic": 1769,
-    "indexCandidateTotal": 1095
+    "archiveBasic": 1763,
+    "indexCandidateTotal": 1101
   },
   "staticRoutes": {
     "/nba/": {
@@ -16,21 +16,21 @@
       "adEligible": false
     },
     "/nba/trades/": {
-      "contentClass": "supporting-directory",
+      "contentClass": "trade-history-directory",
       "publicationReady": true,
-      "indexEligible": false,
+      "indexEligible": true,
       "adEligible": false
     },
     "/nba/players/": {
-      "contentClass": "supporting-directory",
+      "contentClass": "player-draft-trade-history-directory",
       "publicationReady": true,
-      "indexEligible": false,
+      "indexEligible": true,
       "adEligible": false
     },
     "/nba/teams/": {
-      "contentClass": "supporting-directory",
+      "contentClass": "current-franchise-directory",
       "publicationReady": true,
-      "indexEligible": false,
+      "indexEligible": true,
       "adEligible": false
     },
     "/nba/search/": {
@@ -40,9 +40,9 @@
       "adEligible": false
     },
     "/nba/browse-by-year/": {
-      "contentClass": "supporting-tool",
+      "contentClass": "year-history-directory",
       "publicationReady": true,
-      "indexEligible": false,
+      "indexEligible": true,
       "adEligible": false
     },
     "/nba/on-this-day/": {
@@ -1475,6 +1475,1188 @@
     },
     "/nba/articles/biggest-nba-trades-since-2000/": {
       "contentClass": "editorial-feature",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/articles/best-nba-trades-2026/": {
+      "contentClass": "editorial-feature",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/atlanta-hawks/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/boston-celtics/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/brooklyn-nets/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/charlotte-hornets/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/chicago-bulls/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/cleveland-cavaliers/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/dallas-mavericks/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/denver-nuggets/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/detroit-pistons/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/golden-state-warriors/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/houston-rockets/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/indiana-pacers/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/los-angeles-clippers/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/los-angeles-lakers/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/memphis-grizzlies/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/miami-heat/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/milwaukee-bucks/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/minnesota-timberwolves/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/new-orleans-pelicans/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/new-york-knicks/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/oklahoma-city-thunder/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/orlando-magic/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/philadelphia-76ers/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/phoenix-suns/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/portland-trail-blazers/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/sacramento-kings/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/san-antonio-spurs/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/toronto-raptors/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/utah-jazz/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/teams/washington-wizards/": {
+      "contentClass": "current-franchise-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2026/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2025/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2024/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2023/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2022/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2021/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2020/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2019/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2018/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2017/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2016/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2015/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2014/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2013/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2012/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2011/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2010/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2009/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2008/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2007/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2006/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2005/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2004/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2003/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2002/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2001/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/browse-by-year/2000/": {
+      "contentClass": "substantive-year-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/allen-iverson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/anthony-davis/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/carmelo-anthony/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/charles-barkley/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/chris-paul/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/damian-lillard/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/demar-derozan/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/derrick-rose/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/dirk-nowitzki/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/donovan-mitchell/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/dwight-howard/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/jimmy-butler/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kobe-bryant/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/lebron-james/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/luka-doncic/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/rudy-gobert/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/scottie-pippen/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/shai-gilgeous-alexander/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/shaquille-oneal/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/steve-nash/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/tracy-mcgrady/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/trevor-ariza-802f8aed1a/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/victor-oladipo-bb97d010c4/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/chris-gatling-de4b209375/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/dale-ellis/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/dan-dickau/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/mark-jackson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/buddy-hield/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/marcus-camby/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/otis-thorpe/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/caron-butler/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/dennis-schroder-278d134424/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/quentin-richardson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/sam-cassell-078b67a9e3/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/shabazz-napier-2f91aad828/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/theo-ratliff/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/adrian-dantley/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/doug-mcdermott/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/john-salmons/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/stephen-jackson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/jerami-grant/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/p-j-tucker/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/jae-crowder-01ed611229/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/austin-rivers-9c9bb51db4/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/billy-owens/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/eric-bledsoe/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/tyrone-corbin/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/brian-skinner/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kyle-korver/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/mike-muscala/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/danny-green/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/delon-wright/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/drew-gooden/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/james-johnson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/josh-richardson-737ccfd96d/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kurt-thomas/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/marcus-morris-359964902a/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/maurice-harkless/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/ricky-rubio/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/steve-blake-f4ad85252d/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/tyson-chandler/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/wayne-ellington-8a6ca0e1d1/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/al-harrington/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/antonio-davis/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/brandon-knight/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/brevin-knight/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/ersan-ilyasova/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/glen-rice/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/greivis-vasquez/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/james-harden-938d41c8da/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/shawne-williams-38e12fd179/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/tobias-harris/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/andre-iguodala/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/anthony-randolph/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/arron-afflalo/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/beno-udrih/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/eddie-jones/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/gene-shue/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/grayson-allen/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/jalen-rose/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kyle-anderson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/moses-malone/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/nick-van-exel/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/ryan-anderson-cd0b392378/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/wayne-cooper/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/zach-randolph/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/karl-anthony-towns/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kawhi-leonard/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/team-to-team-trade-history/atlanta-hawks--boston-celtics/": {
+      "contentClass": "substantive-team-pair-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/team-to-team-trade-history/cleveland-cavaliers--utah-jazz/": {
+      "contentClass": "substantive-team-pair-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/gordan-giricek/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/josh-hart/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kelvin-cato/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kevin-porter-jr/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/anthony-cook/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/chris-webber/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/darko-milicic/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/jerome-williams/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kenny-carr/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/malik-beasley/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/martin-muursepp/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/wilson-chandler/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/aaron-mckie/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/alvin-robertson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/andrew-wiggins/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/brandon-ingram/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/brian-cardinal/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/cameron-payne/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/cory-joseph/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/craig-hodges/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/dale-davis/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/danny-granger/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/earl-clark/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/ed-davis/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/eric-maynor/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/felton-spencer/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/j-j-redick/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/j-r-smith/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/jermaine-oneal/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/junior-bridgeman/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kevin-martin/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kosta-koufos/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kwame-brown/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/luc-mbah-a-moute/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/michael-carter-williams/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/otto-porter-jr/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/samuel-dalembert/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/steven-hunter/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/tariq-abdul-wahad/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/thomas-robinson/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/travis-outlaw/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/world-b-free/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/stephon-marbury-acd4ec0163/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/jamal-mashburn/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kevin-garnett-1d7ebfb7e2/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/shaun-livingston/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/domantas-sabonis/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/kevin-love/": {
+      "contentClass": "verified-player-draft-and-trade-history",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "/nba/players/deandre-hunter/": {
+      "contentClass": "verified-player-draft-and-trade-history",
       "publicationReady": true,
       "indexEligible": true,
       "adEligible": false
@@ -8046,6 +9228,42 @@
       "adEligible": false
     },
     "anthony-davis-draymond-green-warriors-wizards-trade-2026-12-29": {
+      "contentClass": "editorial-flagship-candidate",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "los-angeles-lakers-trade-1997-01-10-0138": {
+      "contentClass": "editorial-flagship-candidate",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "boston-celtics-2007-06-28-0e85e8b69d4d": {
+      "contentClass": "editorial-flagship-candidate",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "boston-celtics-2017-08-22-8b43983999b9": {
+      "contentClass": "editorial-flagship-candidate",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "boston-celtics-2004-02-19-3bea906e25bd": {
+      "contentClass": "editorial-flagship-candidate",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "cleveland-cavaliers-trade-2022-09-03-0196": {
+      "contentClass": "editorial-flagship-candidate",
+      "publicationReady": true,
+      "indexEligible": true,
+      "adEligible": false
+    },
+    "boston-celtics-2023-10-01-8fd56a119377": {
       "contentClass": "editorial-flagship-candidate",
       "publicationReady": true,
       "indexEligible": true,

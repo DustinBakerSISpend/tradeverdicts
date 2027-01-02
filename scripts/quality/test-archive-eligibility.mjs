@@ -28,3 +28,30 @@ if(isNbaPublicFacing()&&NBA_LAUNCH_CONTROLS.nbaIndexEnabled){
  console.log("Verified "+pairs.length+" matchup pages; "+keys.size+" indexable, "+(eligible.size-keys.size)+" newly qualified for review.");
 }
 console.log("Verified "+years.length+" NFL year archive sitemap URLs.");
+// The main directories remain discoverable; repetitive list pages remain
+// self-canonical, crawlable and excluded from the XML sitemap.
+function assertArchiveRootAndPages(base){
+ const dir=path.join(dist,...base.split("/").filter(Boolean));
+ const readPage=file=>fs.readFileSync(file,"utf8");
+ const robots=(html)=>[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).find(x=>/\bname=["']robots["']/i.test(x));
+ const canonical=(html)=>[...html.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]).find(x=>/\brel=["']canonical["']/i.test(x));
+ const rootHtml=readPage(path.join(dir,"index.html"));
+ assert(robots(rootHtml)&&!(/noindex/i.test(robots(rootHtml))),"Directory root must be indexable "+base);
+ assert(urls.has(site+base),"Root missing sitemap "+base);
+ assert(canonical(rootHtml)?.includes('href="'+site+base+'"'),"Root canonical mismatch "+base);
+ const pages=fs.readdirSync(path.join(dir,"page"),{withFileTypes:true}).filter(e=>e.isDirectory()&&/^\d+$/.test(e.name));
+ assert(pages.length>0,"Expected archive pagination "+base);
+ for(const page of pages){
+  const route=base+"page/"+page.name+"/",html=readPage(path.join(dir,"page",page.name,"index.html"));
+  const robot=robots(html);
+  assert(robot&&/noindex/i.test(robot)&&/\bfollow\b/i.test(robot)&&!/\bnofollow\b/i.test(robot),"Pagination robots mismatch "+route);
+  assert(!urls.has(site+route),"Pagination sitemap leak "+route);
+  assert(canonical(html)?.includes('href="'+site+route+'"'),"Pagination canonical mismatch "+route);
+ }
+ console.log("Verified "+pages.length+" deliberate pagination exclusions under "+base);
+}
+assertArchiveRootAndPages("/trades/");
+if(isNbaPublicFacing()&&NBA_LAUNCH_CONTROLS.nbaIndexEnabled){
+ assertArchiveRootAndPages("/nba/trades/");
+ assertArchiveRootAndPages("/nba/players/");
+}

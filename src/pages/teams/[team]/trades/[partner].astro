@@ -1,6 +1,8 @@
 ---
 import {publicGrade,tradeGradeLabel} from "../../../../utils/publicGrade.mjs";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { getPairGradeInsights } from "../../../../utils/teamPairInsights.mjs";
+import { cleanReaderCopy } from "../../../../utils/readerCopy.mjs";
 import TeamLogo from "../../../../components/TeamLogo.astro";
 import TeamLabel from "../../../../components/TeamLabel.astro";
 import { resolveTeamLogo } from "../../../../utils/teamLogos.mjs";
@@ -83,9 +85,9 @@ const distinctDecades = new Set(
 const title =
   `${teamAName}–${teamBName} Trade History | TradeVerdicts`;
 
-const description =
-  `Explore ${pairTrades.length} recorded NFL trade${pairTrades.length === 1 ? "" : "s"} between ${teamAName} and ${teamBName} from ${yearSpan}, with dates, assets, grades, verdicts, and links to the full TradeVerdicts analysis.`;
+const description = `See ${pairTrades.length} recorded NFL trade${pairTrades.length === 1 ? "" : "s"} between ${teamAName} and ${teamBName} (${yearSpan}): assets, grades and historical verdicts.`;
 
+const insights = getPairGradeInsights(pairTrades, teamA, teamB);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 const collectionSchema = {
@@ -205,6 +207,23 @@ const getAssets = (trade, team) =>
       </div>
     </section>
 
+    <section class="pair-overview" aria-label="Head-to-head grade comparison">
+      <div><p class="eyebrow">The grade ledger</p><h2>Who earned the stronger grade?</h2></div>
+      <div class="overview-copy">
+        <p>Of the {pairTrades.length} recorded transactions, {insights.compared} have letter grades for both franchises. {insights.ungraded>0?`${insights.ungraded} cannot be compared because one or both grades are unavailable.`:"Every recorded transaction here can be compared."}</p>
+        {insights.compared>0&&<dl class="pair-grade-ledger">
+          <div><dt>{teamAName} higher grade</dt><dd>{insights.a}</dd></div>
+          <div><dt>{teamBName} higher grade</dt><dd>{insights.b}</dd></div>
+          <div><dt>Equal grades</dt><dd>{insights.even}</dd></div>
+        </dl>}
+        <p class="grade-caveat">This compares the two clubs' grades within the same transaction, even when another franchise was involved. It is not a claim about the overall winner of a multi-team deal.</p>
+        {[insights.strongestA,insights.strongestB].filter(Boolean).map(({trade,gap})=><div class="pair-highlight">
+          <h3>Largest recorded grade advantage for {gap>0?teamAName:teamBName}</h3>
+          <p><a href={`/trades/${trade.slug}/`}>{formatDate(trade.tradeDate)} · {tradeGradeLabel(trade.grades?.[teamA])} / {tradeGradeLabel(trade.grades?.[teamB])}</a></p>
+          <p>{cleanReaderCopy(trade.summary)}</p>
+        </div>)}
+      </div>
+    </section>
     <section class="pair-overview">
       <div>
         <p class="eyebrow">How This Archive Works</p>
@@ -322,6 +341,13 @@ const getAssets = (trade, team) =>
 </BaseLayout>
 
 <style>
+  .pair-grade-ledger{margin:16px 0;max-width:520px}
+  .pair-grade-ledger div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+  .pair-grade-ledger dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+  .pair-highlight{border-top:1px solid var(--border);padding:12px 0 0;margin-top:15px}
+  .pair-highlight h3{font-size:1.05rem;margin:0 0 6px}
+  .grade-caveat{color:var(--muted);font-size:.9rem}
+
   .pair-page {
     display: grid;
     gap: 24px;

@@ -7,6 +7,7 @@ import PlayerDraftPanel from "../../components/PlayerDraftPanel.astro";
 import {draftPlayerProfile} from "../draft/player-integration.js";
 import TeamWinPercentage from "../../components/TeamWinPercentage.astro";
 import TeamDraftPanel from "../../components/TeamDraftPanel.astro";
+import TeamEditorial from "../../components/TeamEditorial.astro";
 import GmDecisionLinks from "../../components/GmDecisionLinks.astro";
 import { draftPreviewEnabled as nbaDraftEnabled, allTeamSlugs as nbaDraftTeams, draftPicksForTrade as nbaDraftPicks } from "../draft/nba.js";
 import ArchivePagination from "../../components/ArchivePagination.astro";
@@ -16,6 +17,7 @@ import {cleanReaderCopy,readerSourceLabel,cleanReaderHeading } from "../../utils
 import { tradeSourceLinks } from "../../utils/tradeSources.mjs";
 import { readableTradeParagraphs } from "../../utils/tradeAnalysisCards.mjs";
 import logoLaunchLedger from "../../data/nba/launch-eligibility.json";
+import marqueeIndexReview from "../../data/nba/marquee-index-review.json";
 import trades from "../../data/nba/trades.json";
 import teamEditorialCoverage from "../../data/nba/team-editorial-coverage.json";
 import tradeEditorialCoverage from "../../data/nba/trade-editorial-coverage.json";
@@ -30,6 +32,7 @@ const {
   model,
   renderedLinks: suppliedRenderedLinks = [],
   archivePagination = null,
+  archiveOverview = null,
 } = Astro.props;
 const publicFacing =
   model?.privacy?.publishStatus === "public";
@@ -168,8 +171,9 @@ const useCanonicalSourceLedAnalysis =
     String(canonicalTrade?.reviewStatus ?? ""),
   ) &&
   tradeView.analysisSections.length > 0;
+const marqueeReview=canonicalTrade?marqueeIndexReview[canonicalTrade.slug]:null;
 const canonicalTradeSources = canonicalTrade
-  ? tradeSourceLinks([...(canonicalTrade.sources||[]), ...(tradeEditorial?.sources||[])])
+  ? tradeSourceLinks([...(marqueeReview?.sources||[]), ...(canonicalTrade.sources||[]), ...(tradeEditorial?.sources||[])])
   : [];
 const teamCoverage =
   model.routeType === "team_detail"
@@ -189,12 +193,9 @@ const hasCareerTradeHistory = !model.nonPlayerAsset && careerTradeHistory.length
 const details = [];
 
 if (model.routeType === "player_detail") {
-  if (
-    Number.isFinite(model.careerTradeCount) &&
-    model.careerTradeCount > 0
-  ) {
-    details.push(["Career trades", String(model.careerTradeCount)]);
-  }
+  const linkedTradeRecords=new Set(renderedLinks.filter(link=>link.relation==="trade_detail").map(link=>link.path)).size;
+  if(linkedTradeRecords) details.push(["Linked trade records",String(linkedTradeRecords)]);
+  if(hasCareerTradeHistory) details.push(["Documented career events",String(careerTradeHistory.length)]);
 } else if (model.routeType === "team_detail") {
   details.push(["Team", model.team.name]);
   details.push(["Abbreviation", model.team.abbreviation]);
@@ -311,6 +312,7 @@ const showFilter = renderedLinks.length > 16;
     <main class:list={{ "nba-team-page": teamPage }}>
 
 {nbaDraftEnabled && model.routeType==="team_detail" && !teamPage && <TeamDraftPanel sport="nba" teamSlug={model.team?.slug||model.entityId} teamName={model.team?.name||model.title}/>}
+{model.routeType==="team_detail" && !teamPage && <TeamEditorial sport="nba" teamSlug={model.team?.slug||model.entityId}/>}
 
  {nbaDraftEnabled && model.routeType==="trade_detail" && canonicalTrade && nbaDraftPicks(canonicalTrade.slug).length>0 && <section class="trade-related"><h2>Draft selections connected to this trade</h2><ul>{nbaDraftPicks(canonicalTrade.slug).map(p=><li><a href={p.path}>{p.name} ({p.year}) — {publicGrade(p.grade||"N/A")&&<b data-tv-grade={p.grade||"N/A"}>{p.grade || "N/A"}</b>}</a></li>)}</ul></section>}
 
@@ -321,6 +323,7 @@ const showFilter = renderedLinks.length > 16;
             <h1>{model.title}</h1>
             <p class="trade-verdict-label">{publicTradeArtwork ? <TeamLabel league="nba" text={tradeView.heroTitle} teamSlugs={canonicalTrade?.teams || []} season={tradeLogoSeason} /> : tradeView.heroTitle}</p>
             {readableTradeParagraphs(tradeView.summary).map(paragraph => <p>{paragraph}</p>)}
+            {marqueeReview?.note&&<p class="marquee-scope-note">{marqueeReview.note}</p>}
 
             <div class="badges">
               <span>{tradeView.formattedTradeDate}</span>
@@ -385,7 +388,7 @@ const showFilter = renderedLinks.length > 16;
 
           
 
-          {Astro.url.pathname.includes("/nba/trades/boston-celtics-2026-07-06-80b6858fc2d0") ? (
+          {Astro.url.pathname.includes("/nba/trades/boston-celtics-2026-07-06-80b6858fc2d0") && tradeEditorial ? (
             <section
               class="analysis featured-trade-deep-dive"
               data-featured-trade-deep-dive="boston-celtics-2026-07-06-80b6858fc2d0"
@@ -395,76 +398,20 @@ const showFilter = renderedLinks.length > 16;
                   <span>Homepage Featured Trade</span>
                   <h2>Trade Analysis</h2>
                 </div>
-                <strong>76ers Win</strong>
+                {tradeView.heroTitle && <strong>{tradeView.heroTitle}</strong>}
               </div>
-
-              <p class="featured-deep-dive-intro">
-                Philadelphia acquired the younger championship star. Boston accepted
-                more age and short-term risk in Paul George, but also collected four
-                future draft assets that keep the long-term value of this blockbuster
-                unsettled.
-              </p>
-
               <div class="analysis-sections featured-analysis-sections">
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">The Deal</h3>
-                  <p>
-                    Philadelphia acquired Jaylen Brown. Boston received Paul George,
-                    first-round picks in 2028 and 2031, plus conditional second-round
-                    picks in 2028 and 2030. The unusual part is the structure: this is
-                    a star-for-star exchange in which the future draft control is
-                    nearly as important as the headline names.
-                  </p>
-                </article>
-
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">Boston's Bet</h3>
-                  <p>
-                    Boston chose a broader package instead of simply keeping Brown.
-                    George preserves high-end veteran talent in the immediate lineup,
-                    while two first-rounders and two conditional seconds give the
-                    Celtics additional paths to replenish, trade or reshape the roster
-                    later. That flexibility keeps the return strong, but moving Brown
-                    creates enough long-term risk to hold Boston at a B.
-                  </p>
-                </article>
-
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">Philadelphia's Bet</h3>
-                  <p>
-                    Philadelphia paid the premium to consolidate George and four draft
-                    assets into Brown, a championship-proven centerpiece who was
-                    already central to Boston's 2024 title. The 76ers surrendered
-                    meaningful future control, but they came away with the most
-                    valuable long-term player in the transaction. That clearer
-                    top-end outcome earns Philadelphia the B+.
-                  </p>
-                </article>
-
-                <article class="analysis-perspective">
-                  <h3 class="analysis-perspective-title">The Swing Factor</h3>
-                  <p>
-                    The 2028 and 2031 first-round picks prevent this from becoming an
-                    easy Philadelphia win. Their eventual position and what Boston
-                    does with them could materially change the retrospective grade.
-                    For now, Brown's value outweighs the uncertainty attached to those
-                    future assets.
-                  </p>
-                </article>
+                {tradeEditorial.tradeAnalysis.sections.map(section => (
+                  <article class="analysis-perspective">
+                    <h3 class="analysis-perspective-title">{section.heading}</h3>
+                    {readableTradeParagraphs(section.body).map(paragraph => <p>{paragraph}</p>)}
+                  </article>
+                ))}
               </div>
-
               <div class="featured-deep-dive-verdict">
-                <span>Final Verdict</span>
-                <strong>76ers Win — Slight Philadelphia Edge</strong>
-                <p>
-                  Philadelphia gets the B+ and the early win because Brown is the
-                  younger, championship-proven centerpiece. Boston earns a B because
-                  George plus four draft assets provides real present and future
-                  value, but the Celtics assume more age risk and need the picks to
-                  develop well for the deal to swing back in their direction.
-                </p>
+                <h3>{tradeEditorial.tradeAnalysis.finalVerdict.heading}</h3>
+                {readableTradeParagraphs(tradeEditorial.tradeAnalysis.finalVerdict.body).map(paragraph => <p>{paragraph}</p>)}
               </div>
-
 
             </section>
           ) : useCanonicalSourceLedAnalysis && !tradeEditorial ? (
@@ -620,7 +567,8 @@ const showFilter = renderedLinks.length > 16;
               </section>
               <div class="team-archive-percentage"><TeamWinPercentage stats={teamSummary}/></div>
               {nbaDraftEnabled && <TeamDraftPanel sport="nba" teamSlug={model.team.slug} teamName={model.team.name}/>}
-              {teamSummary.unknown > 0 && <p class="nba-team-unresolved">{teamSummary.unknown} trade{teamSummary.unknown === 1 ? "" : "s"} with unresolved outcomes included in total.</p>}
+              <TeamEditorial sport="nba" teamSlug={model.team.slug}/>
+
 
               {teamPartners.length > 0 && (
                 <section class="nba-team-partners" aria-labelledby="nba-team-partner-title">
@@ -650,8 +598,16 @@ const showFilter = renderedLinks.length > 16;
           ) : (
             <>
               <p class="route-label">{model.nonPlayerAsset?"Trade consideration":model.routeType==="player_detail"?"Player trade history":model.routeType==="trade_index"?"Trade database":model.routeType==="team_detail"?"Team trade history":"Browse NBA"}</p>
-              <h1>{model.routeType === "team_detail" && hasCurrentNbaLogo(model.team?.slug) && <TeamLogo league="nba" teamSlug={model.team.slug} season={logoYear} />}{model.title}</h1>
+              <h1>{model.routeType === "team_detail" && hasCurrentNbaLogo(model.team?.slug) && <TeamLogo league="nba" teamSlug={model.team.slug} season={logoYear} />}{model.heading||model.title}</h1>
               <p class="description">{model.description}</p>
+              {model.routeType==="trade_index" && archiveOverview && (
+                <section class="nba-archive-guide" aria-labelledby="nba-archive-guide-title">
+                  <h2 id="nba-archive-guide-title">Explore NBA trade history</h2>
+                  <p>A trade record shows the assets exchanged, the teams involved, and our retrospective evaluation where the evidence supports a grade. Some archives retain ungraded or provisional records; an unresolved pick is not a completed outcome.</p>
+                  <p>Compare teams in the <a href="/nba/teams/">franchise directory</a>, explore <a href="/nba/browse-by-year/">trades by calendar year</a>, locate <a href="/nba/players/">player histories</a> or <a href="/nba/search/">search the entire trade archive</a>.</p>
+                  {archiveOverview.featured.length>0&&<><h3>Six landmark NBA deals</h3><ul>{archiveOverview.featured.map(([path,label])=><li><a href={path}>{label}</a></li>)}</ul></>}
+                </section>
+              )}
           {model.routeType==="player_detail" && !model.nonPlayerAsset && <PlayerDraftPanel sport="nba" profile={draftPlayerProfile("nba",String(model.path).split("/").filter(Boolean).at(-1))}/>}
             </>
           )}
@@ -667,6 +623,15 @@ const showFilter = renderedLinks.length > 16;
             </dl>
           )}
 
+          {model.archiveEvidence && !hasCareerTradeHistory && (model.archiveEvidence.direct.length>0||model.archiveEvidence.draftRelated.length>0) && (
+            <section class="player-transfer-chronology" aria-labelledby="player-transfer-heading">
+              <h2 id="player-transfer-heading">Player transfers and draft-linked trades</h2>
+              <p>The exchange records below distinguish a player's actual transfer from the movement of draft rights or a pick. They describe this archive, not every team change or free-agent signing.</p>
+              {model.archiveEvidence.direct.length>0&&<><h3>Recorded player transfers ({model.archiveEvidence.direct.length})</h3><ol>{model.archiveEvidence.direct.map(event=><li><time datetime={event.date}>{event.date}</time><a href={event.path}>{event.from} → {event.to}</a>{event.source&&<a class="source-reference" href={event.source} target="_blank" rel="noopener">Official source</a>}</li>)}</ol></>}
+              {model.archiveEvidence.draftRelated.length>0&&<><h3>Draft-related records ({model.archiveEvidence.draftRelated.length})</h3><ol>{model.archiveEvidence.draftRelated.map(event=><li><time datetime={event.date}>{event.date}</time><a href={event.path}>{event.from&&event.to?event.from+" → "+event.to+" (draft rights)":event.kind}</a>{event.source&&<a class="source-reference" href={event.source} target="_blank" rel="noopener">Official source</a>}</li>)}</ol></>}
+              {model.archiveEvidence.other.length>0&&<p>{model.archiveEvidence.other.length} other linked record{model.archiveEvidence.other.length===1?" is":"s are"} shown below without being classified as a direct player transfer.</p>}
+            </section>
+          )}
           {hasCareerTradeHistory && (
             <section class="career-trade-history">
               <div class="career-history-heading">
@@ -1002,6 +967,10 @@ const showFilter = renderedLinks.length > 16;
 
 
 <style>
+  .player-transfer-chronology{max-width:920px;margin:22px auto;padding:0 0 12px;border-bottom:1px solid var(--border);line-height:1.6}
+  .player-transfer-chronology h2{margin:0 0 10px}.player-transfer-chronology h3{margin:18px 0 6px;font-size:1.05rem}.player-transfer-chronology p{margin:8px 0}
+  .player-transfer-chronology ol{list-style:none;padding:0;margin:0}.player-transfer-chronology li{display:flex;flex-wrap:wrap;gap:6px 14px;padding:7px 0}.player-transfer-chronology time{font-variant-numeric:tabular-nums;color:var(--muted)}.player-transfer-chronology a{text-decoration:underline;text-underline-offset:3px}.player-transfer-chronology .source-reference{font-size:.85rem}
+
   :global(:root) {
     color-scheme: dark;
     --font-body: "Barlow", Arial, sans-serif;
@@ -1140,6 +1109,9 @@ const showFilter = renderedLinks.length > 16;
   }
 
   .trade-hero p,
+  .nba-archive-guide { margin:24px 0; max-width:900px; }
+  .nba-archive-guide p { line-height:1.65; color:var(--muted); }
+  .nba-archive-guide ul { padding-left:1.4em; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:8px 20px; }
   .analysis p,
   .asset-panel li,
   .description {

@@ -349,7 +349,7 @@ body.tv-almanac[data-league] main.home-shell .home-discovery .section-block{min-
 
 /* Compact draft editorial feature */
 body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact{background:#fff!important;border:0!important;border-top:3px solid var(--tv-ink)!important;border-bottom:1px solid var(--tv-rule)!important;border-radius:0!important;padding:12px 0!important;margin:0 0 24px!important;box-shadow:none!important}
-body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-link{display:grid!important;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:center}
+body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-link{display:grid!important;grid-template-columns:minmax(0,min(36%,260px)) minmax(0,1fr);gap:22px;align-items:center}
 body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact img{width:100%;height:auto;min-height:0!important;aspect-ratio:1200/630}
 body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-copy{padding:4px 0!important}
 body.tv-almanac[data-league] main .editorial-feature.tv-editorial-compact .editorial-feature-copy h2{margin:5px 0!important;font-size:clamp(1.35rem,2.4vw,1.85rem)!important;line-height:1.13}
@@ -388,3 +388,23 @@ body.tv-almanac[data-league] main .editorial-trade-grade-grid{display:grid!impor
 body.tv-almanac[data-league] main .editorial-trade-team-grade{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:10px 12px!important;border:1px solid var(--tv-rule)!important;min-width:0}
 body.tv-almanac[data-league] main .editorial-trade-team-name{display:flex!important;align-items:center!important;gap:3px!important;min-width:0;font-size:14px!important;font-weight:700!important;line-height:1.25!important}
 body.tv-almanac[data-league] main .editorial-trade-grade[data-tv-grade]{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;width:40px!important;height:40px!important;padding:4px!important;box-sizing:border-box!important;font:700 17px/1 var(--font-mono)!important;color:#45192c!important;background:#fff!important;border:1.5px solid #45192c!important}
+
+/* Year-end editorial pair: same prominence, compact on desktop, stacked on mobile. */
+.home-year-end-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+body.tv-almanac[data-league] main.home-shell .home-year-end-features .editorial-feature.tv-editorial-compact .editorial-feature-link{grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:14px}
+body.tv-almanac[data-league] main.home-shell .home-year-end-features .editorial-feature.tv-editorial-compact .editorial-feature-copy h2{font-size:clamp(1.25rem,1.65vw,1.6rem)!important}
+@media(max-width:900px){.home-year-end-features{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:640px){body.tv-almanac[data-league] main.home-shell .home-year-end-features .editorial-feature.tv-editorial-compact .editorial-feature-link{grid-template-columns:minmax(0,1fr)!important;gap:10px}}
+
+
+/* Editorial cards respond to their allocated rail width, not just the viewport. */
+body.tv-almanac[data-league] main.home-shell .editorial-feature{container:tv-home-editorial/inline-size;min-width:0}
+body.tv-almanac[data-league] main.home-shell .editorial-feature-copy{min-width:0}
+body.tv-almanac[data-league] main.home-shell .editorial-feature-copy :is(h2,.editorial-title-link,p){overflow-wrap:anywhere;word-break:normal}
+/* A narrow right rail should be a vertical editorial card, never a squeezed text sliver. */
+@container tv-home-editorial (max-width:440px){
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col .editorial-feature .editorial-feature-link{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;align-items:start}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col .editorial-feature .editorial-feature-copy{padding:0!important}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col .editorial-feature .editorial-photo-link{width:100%;min-width:0}
+ body.tv-almanac[data-league] main.home-shell .home-primary-grid .side-col>.editorial-feature.tv-editorial-compact .editorial-feature-copy p:not(.label){display:block!important;-webkit-line-clamp:unset!important;overflow:visible}
+}

@@ -13,7 +13,8 @@ const currentBySlug=new Map(currentTeams.map(t=>[t.slug,t.name]));
 const eraMark=(t,k)=>sameEraName(currentBySlug.get(rawArchiveKey(t,k)),label(t,k));
 const options=[...currentTeams,...keys.filter(k=>!currentTeams.some(t=>t.slug===k)).map(k=>({slug:k,name:teamLabel(k)}))].sort((a,b)=>a.name.localeCompare(b.name));
 const rows=pair?[...pair.rows].sort(compare):[];
-const comparison=pair?pairSummary(rows,keys,gradeOrder,(t,k)=>assessmentClass(t)==="review"?null:t.grades?.[t.teams.find(x=>rawArchiveKey(t,x)===k)],getYear):null;
+const pairGrade=(t,k)=>{const matches=t.teams.filter(x=>rawArchiveKey(t,x)===k);return assessmentClass(t)==="review"||matches.length!==1?null:t.grades?.[matches[0]];};
+const comparison=pair?pairSummary(rows,keys,gradeOrder,pairGrade,getYear):null;
 const yearCounts=new Map();for(const t of rows){const y=getYear(t);if(y)yearCounts.set(y,(yearCounts.get(y)||0)+1);}
 const yearSeen=new Set();
 const firstYear=t=>{const y=getYear(t);if(!y||yearSeen.has(y))return undefined;yearSeen.add(y);return "year-"+y;};
@@ -46,7 +47,8 @@ const assetType=t=>({"ptbnl":"Player to be named","cash":"Cash","player":"Player
   <nav class="related-teams" aria-label="Team archives">{keys.map(k=><a href={teamPath(k)}><MlbTeamBadge teamSlug={k} allowCurrentFranchiseMark={true}/>{teamLabel(k)} trade history</a>)}</nav>
   {comparison&&<section class="matchup-overview"><h3>Matchup at a Glance</h3>
    <p>{rows.length.toLocaleString()} recorded {rows.length===1?"trade":"trades"}{comparison.first&&<>{comparison.first===comparison.last?" in "+comparison.first:" from "+comparison.first+" through "+comparison.last}</>}.{comparison.peak&&<> The busiest decade was the {comparison.peak[0]}s, with {comparison.peak[1]} {comparison.peak[1]===1?"trade":"trades"}.</>}</p>
-   {comparison.comparable>0&&<><div class="matchup-record"><div><strong>{comparison.wins[0]}</strong><span>{names[0]} higher grade</span></div><div><strong>{comparison.ties}</strong><span>Equal grades</span></div><div><strong>{comparison.wins[1]}</strong><span>{names[1]} higher grade</span></div></div><p>Comparison uses trades graded for both clubs ({comparison.comparable} of {rows.length}).</p></>}
+   {comparison.comparable>0&&<><div class="matchup-record"><div><strong>{comparison.wins[0]}</strong><span>{names[0]} higher grade</span></div><div><strong>{comparison.ties}</strong><span>Equal grades</span></div><div><strong>{comparison.wins[1]}</strong><span>{names[1]} higher grade</span></div></div></>}
+   <p>Comparison uses trades graded for these two clubs ({comparison.comparable} of {rows.length}); {comparison.uncompared} cannot be compared. Assigned provisional letter grades are included. A higher grade against the other selected team does not necessarily identify the overall winner of a multi-team trade.</p>
    {comparison.largest.some(Boolean)&&<ul class="matchup-notable">{comparison.largest.map((t,i)=>t&&<li><b>Largest grade gap favoring {names[i]}:</b> <a href={tradePath(t)}>{t.headline}</a></li>)}</ul>}
   </section>}
   {yearCounts.size>1&&<section class="matchup-year-navigation"><h3>Browse Trades by Year</h3><nav aria-label="Jump to matchup trades by year">{[...yearCounts].map(([y,n])=><a href={"#year-"+y}>{y} ({n})</a>)}</nav></section>}

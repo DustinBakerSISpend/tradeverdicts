@@ -14,7 +14,11 @@ assert.ok(fs.readFileSync('src/pages/trades/blockbusters.astro','utf8').includes
 const article=read('editorial/biggest-nfl-trades-since-2015');
 const byId=new Map(nfl.map(t=>[t.id,t]));
 assert.equal(article.entries.length,50);
-assert.equal(article.author,'The Trade Verdicts Machine');
+assert.equal(article.author,'TradeVerdicts Editorial');
+const adams=nfl.find(t=>t.slug==='jamal-adams-new-york-jets-2020');
+assert.ok(adams);
+assert.ok(!/GSC priority page/i.test([adams.summary,...(adams.perspectives||[]).flatMap(p=>[p.primarySummary,p.partnerSummary])].join(' ')));
+assert.ok(fs.readFileSync('src/layouts/EditorialArticle.astro','utf8').includes('/about/#editorial-standards'));
 for(const entry of article.entries) assert.equal(entry.tradeHref,'/trades/'+byId.get(entry.id)?.slug+'/');
 assert.ok(!JSON.stringify(article).includes('vikesnow.com'));
 const nba=read('nba/trades'), teams=read('nba/teams');

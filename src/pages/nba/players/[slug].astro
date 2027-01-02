@@ -6,6 +6,8 @@ import trades from "../../../data/nba/trades.json";
 import players from "../../../data/nba/players.json";
 import teams from "../../../data/nba/teams.json";
 import PublicNbaPage from "../../../lib/nba/PublicNbaPage.astro";
+import {buildNbaPlayerArchiveEvidence} from "../../../lib/nba/player-archive-evidence.mjs";
+import launchLedger from "../../../data/nba/launch-eligibility.json";
 import { NBA_LAUNCH_CONTROLS } from "../../../lib/nba/launch-controls.mjs";
 import { buildPrivateRouteModels } from "../../../lib/nba/build-private-route-models.mjs";
 import { buildPrivatePageRenderContext } from "../../../lib/nba/build-private-page-render-context.mjs";
@@ -39,6 +41,9 @@ const { model, renderedLinks, draftOnlyProfile, mergedPlayerTarget } = Astro.pro
 if(mergedPlayerTarget)return Astro.redirect("/nba/players/"+encodeURIComponent(mergedPlayerTarget)+"/",302);
 const ambiguous=ambiguousDraftPlayer("nba",Astro.params.slug);
 const profile=model&&draftPlayerProfile("nba",Astro.params.slug);
-const enhanced=profile&&!model.nonPlayerAsset?{...model,title:profile.name+" NBA Draft Grades and Trade History | TradeVerdicts",description:profile.name+" NBA draft grades, team classes and related trade verdicts."}:model;
+const archiveLinkCount=Array.isArray(renderedLinks)?renderedLinks.filter(link=>String(link.path||"").startsWith("/nba/trades/")).length:0;
+const enhanced=profile&&!model.nonPlayerAsset?{...model,title:profile.name+" NBA Draft Grades and Trade History | TradeVerdicts",heading:profile.name+" NBA Draft Grades and Trade History",description:profile.name+" NBA draft grades"+(profile.firstDraftYear?" from "+profile.firstDraftYear:"")+", team context and "+archiveLinkCount+" related trade record"+(archiveLinkCount===1?"":"s")+" in the TradeVerdicts archive."}:model;
+const archiveEvidence=profile&&model?.privacy?.indexEligible&&!model.nonPlayerAsset?buildNbaPlayerArchiveEvidence({model,player:players.find(p=>p.id===model.entityId),profile,trades,teams,ledger:launchLedger}):null;
+const evidenceModel=archiveEvidence?{...enhanced,archiveEvidence}:enhanced;
 ---
-{ambiguous?<AmbiguousDraftPlayer sport="nba" group={ambiguous} robots={NBA_LAUNCH_CONTROLS.nbaPublicEnabled?"noindex,follow":"noindex,nofollow"}/>:draftOnlyProfile?<DraftOnlyPlayerProfile sport="nba" profile={draftOnlyProfile}/>:<PublicNbaPage model={enhanced} {renderedLinks} />}
+{ambiguous?<AmbiguousDraftPlayer sport="nba" group={ambiguous} robots={NBA_LAUNCH_CONTROLS.nbaPublicEnabled?"noindex,follow":"noindex,nofollow"}/>:draftOnlyProfile?<DraftOnlyPlayerProfile sport="nba" profile={draftOnlyProfile}/>:<PublicNbaPage model={evidenceModel} {renderedLinks} />}

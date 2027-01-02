@@ -267,6 +267,73 @@ const sourcedPublicIdentity = {
   },
 }[player.slug];
 const publicProfileName = sourcedPublicIdentity?.name || player.name;
+const priorityProfiles = {
+  "tom-cousineau": {
+    "title": "Tom Cousineau: The Trade That Led to Jim Kelly",
+    "description": "Buffalo drafted Tom Cousineau No. 1 in 1979, then dealt his rights to Cleveland for a package that included the 1983 pick used on Jim Kelly.",
+    "lede": "Buffalo obtained the 1979 first overall selection in the O.J. Simpson trade, drafted Cousineau, and later traded his rights to Cleveland. The 1983 first-rounder Buffalo received became Jim Kelly.",
+    "links": [
+      {
+        "slug": "1978-second-round-pick-38-scott-hutchinson-san-francisco-49ers-1978",
+        "label": "1978 O.J. Simpson trade"
+      },
+      {
+        "slug": "1983-first-round-pick-14-jim-kelly-edward-cleveland-browns-1982",
+        "label": "1982 Cousineau rights trade"
+      }
+    ]
+  },
+  "bryce-brown": {
+    "title": "Bryce Brown: Eagles Draft Pick and Bills Trade",
+    "description": "Bryce Brown was selected with Philadelphia’s No. 229 pick in 2012, then traded to Buffalo in 2014. See the Asante Samuel deal and Brown’s trade returns.",
+    "lede": "Philadelphia obtained the pick used on Bryce Brown in the 2012 Asante Samuel deal. In 2014 the Eagles traded Brown and No. 237 to Buffalo for No. 224 and a conditional future pick. These are distinct transactions.",
+    "links": [
+      {
+        "slug": "asante-samuel-philadelphia-eagles-2012",
+        "label": "2012 Asante Samuel trade"
+      },
+      {
+        "slug": "bryce-brown-and-2014-7th-round-pick-237th-overall-seantrel-henderson-philadelphi",
+        "label": "2014 Brown trade"
+      }
+    ]
+  },
+  "joe-delamielleure": {
+    "title": "Joe DeLamielleure: Bills Draft and Browns Trade",
+    "description": "Buffalo used a pick acquired from Miami to draft Hall of Famer Joe DeLamielleure in 1973, then traded him to Cleveland in 1980.",
+    "lede": "The Bills acquired Miami’s 1973 first-round pick in 1972 and selected Joe DeLamielleure at No. 26. Buffalo subsequently traded the guard to Cleveland in September 1980 for two draft choices.",
+    "links": [
+      {
+        "slug": "1973-first-round-pick-26-joe-delamielleure-miami-dolphins-1972",
+        "label": "1972 draft-pick exchange"
+      },
+      {
+        "slug": "1981-second-round-pick-49-chris-williams-albany-cleveland-browns-1980",
+        "label": "1980 Cleveland trade"
+      }
+    ]
+  },
+  "randy-moss": {
+    "title": "Randy Moss Trades: Raiders, Patriots and Vikings",
+    "description": "Trace Randy Moss’s 2005 move to Oakland, the 2007 fourth-round trade to New England and the 2010 return to Minnesota. Compare actual costs and grades.",
+    "lede": "The archive follows three actual Randy Moss transfers: the Vikings sent him to Oakland in 2005; the Raiders moved him to New England for a fourth-round selection in 2007; the Patriots traded him back to Minnesota in 2010.",
+    "links": [
+      {
+        "slug": "napoleon-harris-2005-1st-round-pick-7th-overall-troy-williamson-las-vegas-oaklan",
+        "label": "2005 Raiders trade"
+      },
+      {
+        "slug": "2007-4th-round-pick-110th-overall-new-england-patriots-2007",
+        "label": "2007 Patriots trade"
+      },
+      {
+        "slug": "randy-moss-new-england-patriots-2010",
+        "label": "2010 Vikings trade"
+      }
+    ]
+  }
+};
+const priorityProfile = duplicateNameCount===1 ? priorityProfiles[player.slug] : null;
 
 const duplicateDisambiguator =
   duplicateNameCount > 1 ? ` (${yearSpan})` : "";
@@ -329,7 +396,7 @@ const profileSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   name: profileHeading,
-  description,
+  description: priorityProfile?.description || description,
   url: pageUrl,
   mainEntity: {
     "@type": "Person",
@@ -388,8 +455,8 @@ const tradeCards = [...relatedTrades].sort(
 ---
 
 <BaseLayout
-  title={draftProfile?publicProfileName+(draftProfile.disambiguation?" ("+draftProfile.disambiguation+")":"")+" NFL Draft Grades and Trade History | TradeVerdicts":title}
-  description={draftProfile?publicProfileName+" NFL draft grades and linked trade history, with team classes, transaction details and verdicts.":description}
+  title={priorityProfile?priorityProfile.title+" | TradeVerdicts":draftProfile?publicProfileName+(draftProfile.disambiguation?" ("+draftProfile.disambiguation+")":"")+" NFL Draft Grades and Trade History | TradeVerdicts":title}
+  description={priorityProfile?priorityProfile.description:draftProfile?publicProfileName+" NFL draft grades and linked trade history, with team classes, transaction details and verdicts.":description}
   indexEligible={playerEligibility.indexEligible}
   adEligible={playerEligibility.adEligible}
 >
@@ -429,6 +496,7 @@ const tradeCards = [...relatedTrades].sort(
         )}
       </p>
 
+      {priorityProfile && <div class="hero-summary"><p>{priorityProfile.lede}</p><p>Read the related verdicts: {priorityProfile.links.map((link,i)=><>{i>0?" · ":""}<a href={`/trades/${link.slug}/`}>{link.label}</a></>)}.</p></div>}
       {sourcedPublicIdentity && (
         <p class="hero-summary">
           {sourcedPublicIdentity.note}{" "}

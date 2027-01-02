@@ -1,1 +1,1 @@
-export const legacyDraftRevision = "0bd104079c7fc51b3702b949bd61cc13834d0590d85ab387b59f86d3a6f94ffe";
+export const legacyDraftRevision = "2205f8f82da96ac85ff9f640b274b672d07353a13d37dad7a09713872f6ec46a";

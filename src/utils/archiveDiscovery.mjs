@@ -41,5 +41,5 @@ export function pairSummary(rows,keys,gradeOrder,gradeFn,yearFn){
   wins[winner]++;if(gap>gaps[winner]){gaps[winner]=gap;largest[winner]=t;}
  }
  const peak=decades.size>1?[...decades].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]:null;
- return {wins,ties,comparable,largest,peak,first:years.length?Math.min(...years):null,last:years.length?Math.max(...years):null};
+ return {wins,ties,comparable,uncompared:rows.length-comparable,largest,peak,first:years.length?Math.min(...years):null,last:years.length?Math.max(...years):null};
 }

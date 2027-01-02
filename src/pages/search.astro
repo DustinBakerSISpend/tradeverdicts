@@ -9,6 +9,7 @@ const publicTrades=(Array.isArray(tradesData)?tradesData:tradesData.trades||[]).
 
 <BaseLayout
   title="Search TradeVerdicts"
+  description="Search the NFL trade archive by player, franchise, season or date."
   indexEligible={false}
   adEligible={false}
 >
@@ -151,6 +152,8 @@ const publicTrades=(Array.isArray(tradesData)?tradesData:tradesData.trades||[]).
       ["phoenix cardinals", "arizona cardinals"],
       ["st louis cardinals", "arizona cardinals"],
       ["new york titans", "new york jets"],
+      ["decatur staleys", "chicago bears"],
+      ["chicago staleys", "chicago bears"],
       ["vikes", "minnesota vikings"],
       ["niners", "san francisco 49ers"],
       ["bucs", "tampa bay buccaneers"],
@@ -514,7 +517,7 @@ function escapeHtml(value) {
         return (
           textMatcher(item.searchText, query.q) &&
           textMatcher(item.searchText, query.player) &&
-          textMatcher(item.searchText, query.team) &&
+          (["decatur staleys","chicago staleys"].includes(normalizeBasic(query.team)) && Array.isArray(item.teams) ? item.teams.includes("chicago-bears") : textMatcher(item.searchText, query.team)) &&
           matchesYear(item, query.year) &&
           matchesMonth(item, query.month) &&
           matchesDate(item, query.date)

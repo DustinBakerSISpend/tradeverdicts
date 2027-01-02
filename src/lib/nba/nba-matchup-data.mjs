@@ -11,6 +11,7 @@ import players from "../../data/nba/players.json" with {type:"json"};
 import { buildPrivateRouteModels } from "../../lib/nba/build-private-route-models.mjs";
 import { buildPrivateTradeDetailView } from "../../lib/nba/build-private-trade-detail-view.mjs";
 import { getTeamLogoSeason } from "../../utils/teamLogos.mjs";
+import { getPairGradeInsights } from "../../utils/teamPairInsights.mjs";
 
 // Reuse the same public-facing detail projection as NBA trade pages. Archive
 // trades remain noindex; no route, publication, ad or launch eligibility changes.
@@ -160,3 +161,17 @@ export const pairs = [...pairsByKey.values()]
 
 export const nbaPairSlug=pair=>pair.first+"--"+pair.second;
 export const nbaPairPath=pair=>"/nba/team-to-team-trade-history/"+nbaPairSlug(pair)+"/";
+
+// Compare the two selected franchises only. A third club's grade is not a
+// head-to-head result. Ambiguous lineage or missing grades stay uncompared.
+export function getNbaPairInsights(pair) {
+  const rows = pair.trades.map(trade => {
+    const grades = {};
+    for (const franchise of [pair.first,pair.second]) {
+      const matches = (trade.view?.grades || []).filter(g => normalizeToCurrentFranchise(g.slug) === franchise);
+      if (matches.length === 1) grades[franchise] = matches[0].grade;
+    }
+    return {...trade,tradeDate:trade.date,grades};
+  });
+  return getPairGradeInsights(rows,pair.first,pair.second);
+}

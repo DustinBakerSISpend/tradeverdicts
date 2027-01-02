@@ -13,6 +13,9 @@ import LeagueExplorer from "../components/LeagueExplorer.astro";
 import { createPlayerDirectoryRows } from "../utils/playerDirectory.js";
 import EditorialFeature from "../components/EditorialFeature.astro";
 import yearEndArticle from "../data/editorial/biggest-sports-trades-2026.json";
+import worstNFLArticle from "../data/editorial/worst-nfl-trades-2026.json";
+import qbResearchArticle from "../data/editorial/nfl-first-round-qb-trade-up-study.json";
+import tradeDownResearchArticle from "../data/editorial/nfl-draft-trade-down-study.json";
 import nflDraftArticle from "../data/editorial/best-nfl-team-draft-classes-since-2000.json";
 import TeamLogo from "../components/TeamLogo.astro";
 import TeamLogoStrip from "../components/TeamLogoStrip.astro";
@@ -357,7 +360,7 @@ const anglePreviewRows=angleLinks.map((angle,i)=>{
       </section>
 
 
-      <div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div>
+      <div class="home-year-end-features"><div class="home-cross-sport-editorial" id="2026-year-end-rankings"><EditorialFeature article={yearEndArticle} compact={true}/></div><div id="2026-worst-nfl-trades"><EditorialFeature article={worstNFLArticle} compact={true}/></div></div>
       <section class="content-grid home-primary-grid">
         <div class="main-col">
           <section class="section-block">
@@ -368,9 +371,10 @@ const anglePreviewRows=angleLinks.map((angle,i)=>{
 
             <RecentVerdictLedger league="nfl" rows={[...(featuredTrade&&featuredTrade.tradeDate>=(recentVerdicts[0]?.trade.tradeDate||"")?[{trade:featuredTrade,label:featuredHeadline,verdict:getVerdictLabel(featuredTrade)}]:[]),...recentVerdicts].map(item=>({date:item.trade.tradeDate,dateLabel:formatDate(item.trade.tradeDate),href:"/trades/"+item.trade.slug+"/",title:item.label,grades:getVisibleGrades(item.trade),verdict:cleanReaderCopy(item.verdict)}))} />
           </section>
+            <EditorialFeature article={tradeDownResearchArticle} compact={true}/>
         </div>
         <aside class="side-col">
-          <EditorialFeature />
+          <EditorialFeature article={qbResearchArticle} compact={true}/><EditorialFeature />
           {draftEnabled("nfl")&&<div class="home-secondary-editorial" id="draft-rankings"><EditorialFeature article={nflDraftArticle} compact={true}/></div>}
         </aside>
       </section>

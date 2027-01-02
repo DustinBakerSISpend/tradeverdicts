@@ -8,11 +8,25 @@ import { buildPrivateRouteModels } from "../../../lib/nba/build-private-route-mo
 import { buildPrivatePageRenderContext } from "../../../lib/nba/build-private-page-render-context.mjs";
 
 const models = buildPrivateRouteModels({ trades, players, teams }).models;
-const model = models.find((entry) => entry.path === "/nba/trades/");
-if (!model) throw new Error("Missing private route model: /nba/trades/");
+const baseModel = models.find((entry) => entry.path === "/nba/trades/");
+if (!baseModel) throw new Error("Missing private route model: /nba/trades/");
+const activeIds=new Set(baseModel.links.map(l=>l.entityId));
+const active = trades.filter(t=>activeIds.has(t.id));
+const years=active.map(t=>String(t.tradeDate).slice(0,4)).filter(y=>/^\d{4}$/.test(y)).sort();
+const model={...baseModel,heading:"NBA Trade History and Grades",title:"NBA Trade History and Grades | TradeVerdicts",description:"Browse "+active.length.toLocaleString("en-US")+" documented NBA trades from "+years[0]+" to "+years.at(-1)+", with team verdicts, trade assets, draft links and historical context."};
+const featuredPaths=[
+ ['/nba/trades/los-angeles-lakers-trade-1997-01-10-0138/','1997: Robert Horry and Cedric Ceballos'],
+ ['/nba/trades/boston-celtics-2004-02-19-3bea906e25bd/','2004: Rasheed Wallace to Detroit'],
+ ['/nba/trades/boston-celtics-2007-06-28-0e85e8b69d4d/','2007: Ray Allen and Jeff Green'],
+ ['/nba/trades/boston-celtics-2017-08-22-8b43983999b9/','2017: Kyrie Irving and Isaiah Thomas'],
+ ['/nba/trades/cleveland-cavaliers-trade-2022-09-03-0196/','2022: Donovan Mitchell to Cleveland'],
+ ['/nba/trades/boston-celtics-2023-10-01-8fd56a119377/','2023: Jrue Holiday to Boston']
+];
+const featured=featuredPaths.filter(([path])=>models.some(m=>m.path===path&&m.privacy.indexEligible));
+const archiveOverview={featured};
 
 const renderContext = buildPrivatePageRenderContext(models, trades);
 const pagination = paginateArchive(sortTradeArchiveLinks(renderContext.renderLinks(model)),1);
 const renderedLinks = pagination.rows;
 ---
-<PublicNbaPage {model} {renderedLinks} archivePagination={{...pagination,base:"/nba/trades/"}} />
+<PublicNbaPage {model} {renderedLinks} archivePagination={{...pagination,base:"/nba/trades/"}} {archiveOverview} />

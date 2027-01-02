@@ -50,6 +50,17 @@ const yearTrades = trades.filter(isActiveNbaTrade)
     right.date.localeCompare(left.date) ||
     left.slug.localeCompare(right.slug),
   );
+// Count distinct transaction participation, not player acquisitions; an archived deal can include more than two teams.
+const activeBySlug = new Map(teams.map(team => [team.slug,team]));
+const participation = new Map();
+for (const trade of yearTrades) {
+  for (const slug of new Set(trade.teamSlugs)) {
+    if (!activeBySlug.has(slug)) continue;
+    participation.set(slug,(participation.get(slug)||0)+1);
+  }
+}
+const busyClubs = [...participation.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5);
+const reviewedCount = yearTrades.filter(trade => logoLaunchLedger.tradeRoutes?.[trade.slug]?.indexEligible===true && logoLaunchLedger.tradeRoutes?.[trade.slug]?.publicationReady===true).length;
 const launchPolicy = getNbaRoutePolicy({
   path: Astro.url.pathname,
   routeType: "browse_by_year_detail",
@@ -59,7 +70,7 @@ const launchPolicy = getNbaRoutePolicy({
 
 <BaseLayout
   title={`${year} NBA Trades | Trade Verdicts`}
-  description={`Browse ${yearTrades.length} NBA trades from ${year}.`}
+  description={`Explore ${yearTrades.length} NBA trades in ${year}, with transaction dates, teams, compensation and linked TradeVerdicts analysis.`}
   indexEligible={launchPolicy.indexEligible}
   adEligible={launchPolicy.adEligible}
   robots={launchPolicy.robots}
@@ -86,6 +97,12 @@ const launchPolicy = getNbaRoutePolicy({
       ← All transaction years
     </a>
 
+    {yearTrades.length >= 20 && <section class="year-ledger" aria-label="Transaction year in figures">
+      <h2>{year} in the archive</h2>
+      <p>{yearTrades.length} recorded deals span {participation.size} distinct team identities. {reviewedCount} transactions have qualified for our detailed search archive. These figures reflect the records currently catalogued, not an independently certified league-wide total.</p>
+      <h3>Most active team identities in these records</h3>
+      <ul>{busyClubs.map(([slug,count])=><li>{activeBySlug.get(slug)?.active===true?<a href={`/nba/teams/${slug}/`}>{formatNbaTeamName(slug,teams)}</a>:<span>{formatNbaTeamName(slug,teams)}</span>}<strong>{count} trades</strong></li>)}</ul>
+    </section>}
     <div class="trade-list">
       {yearTrades.map((trade) => (
         <a class="trade-card" href={`/nba/trades/${trade.slug}/`}>
@@ -102,6 +119,13 @@ const launchPolicy = getNbaRoutePolicy({
 </BaseLayout>
 
 <style>
+  .year-ledger { margin: 24px 0; padding: 18px 0; border-block: 1px solid currentColor; }
+  .year-ledger h2,.year-ledger h3 { margin: 0 0 8px; }
+  .year-ledger p { max-width: 760px; line-height: 1.6; }
+  .year-ledger ul { list-style: none; padding: 0; margin: 8px 0 0; max-width: 600px; }
+  .year-ledger li { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #7775; }
+  .year-ledger a { text-decoration: underline; text-underline-offset:3px; }
+
   :global(body) {
     background:
       radial-gradient(circle at 50% -8rem, rgba(55, 82, 112, 0.18), transparent 44rem),
